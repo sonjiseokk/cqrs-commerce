@@ -5,6 +5,24 @@
                           "item":  "eclipse-temurin:17-jdk Docker image",
                           "imageId":  "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
                           "reason":  "backend requires JDK 17"
+                      },
+                      {
+                          "item":  "Node.js portable",
+                          "version":  "22.19.0",
+                          "location":  "evaluator/tools/node-v22.19.0-win-x64",
+                          "reason":  "frontend pinned runtime"
+                      },
+                      {
+                          "item":  "pnpm via Corepack",
+                          "version":  "10.14.0",
+                          "location":  "evaluator/tools/corepack-home",
+                          "reason":  "frontend pinned package manager"
+                      },
+                      {
+                          "item":  "frontend/evaluator dependencies",
+                          "version":  "lockfile pinned",
+                          "location":  "work/frontend/reference/node_modules and evaluator/3. frontend-evaluator/node_modules",
+                          "reason":  "frontend and Playwright execution"
                       }
                   ],
     "preexisting":  {
