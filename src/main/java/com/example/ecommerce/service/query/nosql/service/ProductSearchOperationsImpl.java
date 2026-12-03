@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
@@ -83,6 +84,56 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         Query query = new Query(finalCriteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query(new Criteria().ne("status", "DELETED"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt"))
+                .limit(limit);
+
+        log.debug("MongoDB findNewProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query(new Criteria().ne("status", "DELETED"))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(limit);
+
+        log.debug("MongoDB findPopularProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findByCategory(Long categoryId, boolean includeSubcategories, Pageable pageable) {
+        Criteria categoryCriteria;
+        if (includeSubcategories) {
+            categoryCriteria = new Criteria().orOperator(
+                    Criteria.where("categories.id").is(categoryId),
+                    Criteria.where("categories.parent.id").is(categoryId)
+            );
+        } else {
+            categoryCriteria = Criteria.where("categories.id").is(categoryId);
+        }
+
+        Criteria finalCriteria = new Criteria().andOperator(
+                Criteria.where("status").ne("DELETED"),
+                categoryCriteria
+        );
+
+        Query query = new Query(finalCriteria).with(pageable);
+
+        log.debug("MongoDB findByCategory query: {}", query);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
