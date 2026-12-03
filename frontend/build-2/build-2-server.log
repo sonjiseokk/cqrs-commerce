@@ -1,0 +1,285 @@
+오전 5:20:25 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.1.5  ready in 297 ms
+
+  ➜  Local:   http://127.0.0.1:4390/
+오전 5:20:27 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page=undefined loading=true error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:27 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+오전 5:20:27 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:28 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page= {"items":[{"id":"ORD-1020","customerName":"정현우","status":"COMPLETED","amount":117500,"orderedAt":"2026-07-24T10:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1048","customerName":"김민수","status":"PAID","amount":17900,"orderedAt":"2026-07-24T09:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1019","customerName":"한소희","status":"CANCELLED","amount":131200,"orderedAt":"2026-07-23T11:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1047","customerName":"이서연","status":"PREPARING","amount":31600,"orderedAt":"2026-07-23T10:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1018","customerName":"오진호","status":"PAID","amount":144900,"orderedAt":"2026-07-22T12:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1046","customerName":"박진우","status":"SHIPPING","amount":45300,"orderedAt":"2026-07-22T11:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1017","customerName":"김나현","status":"PREPARING","amount":158600,"orderedAt":"2026-07-21T13:12:00.000Z","channel":"11번가","version":12},{"id":"ORD-1045","customerName":"최유진","status":"COMPLETED","amount":59000,"orderedAt":"2026-07-21T12:12:00.000Z","channel":"11번가","version":12}],"total":48,"page":1,"pageSize":8} loading=false error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:28 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:28 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:38 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page=undefined loading=true error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:38 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+오전 5:20:38 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:38 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page= {"items":[{"id":"ORD-1020","customerName":"정현우","status":"COMPLETED","amount":117500,"orderedAt":"2026-07-24T10:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1048","customerName":"김민수","status":"PAID","amount":17900,"orderedAt":"2026-07-24T09:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1019","customerName":"한소희","status":"CANCELLED","amount":131200,"orderedAt":"2026-07-23T11:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1047","customerName":"이서연","status":"PREPARING","amount":31600,"orderedAt":"2026-07-23T10:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1018","customerName":"오진호","status":"PAID","amount":144900,"orderedAt":"2026-07-22T12:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1046","customerName":"박진우","status":"SHIPPING","amount":45300,"orderedAt":"2026-07-22T11:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1017","customerName":"김나현","status":"PREPARING","amount":158600,"orderedAt":"2026-07-21T13:12:00.000Z","channel":"11번가","version":12},{"id":"ORD-1045","customerName":"최유진","status":"COMPLETED","amount":59000,"orderedAt":"2026-07-21T12:12:00.000Z","channel":"11번가","version":12}],"total":48,"page":1,"pageSize":8} loading=false error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:38 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:38 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:48 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page=undefined loading=true error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:48 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+오전 5:20:48 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:48 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page= {"items":[{"id":"ORD-1020","customerName":"정현우","status":"COMPLETED","amount":117500,"orderedAt":"2026-07-24T10:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1048","customerName":"김민수","status":"PAID","amount":17900,"orderedAt":"2026-07-24T09:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1019","customerName":"한소희","status":"CANCELLED","amount":131200,"orderedAt":"2026-07-23T11:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1047","customerName":"이서연","status":"PREPARING","amount":31600,"orderedAt":"2026-07-23T10:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1018","customerName":"오진호","status":"PAID","amount":144900,"orderedAt":"2026-07-22T12:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1046","customerName":"박진우","status":"SHIPPING","amount":45300,"orderedAt":"2026-07-22T11:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1017","customerName":"김나현","status":"PREPARING","amount":158600,"orderedAt":"2026-07-21T13:12:00.000Z","channel":"11번가","version":12},{"id":"ORD-1045","customerName":"최유진","status":"COMPLETED","amount":59000,"orderedAt":"2026-07-21T12:12:00.000Z","channel":"11번가","version":12}],"total":48,"page":1,"pageSize":8} loading=false error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:48 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:48 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:58 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page=undefined loading=true error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:58 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+오전 5:20:58 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:20:58 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page= {"items":[{"id":"ORD-1020","customerName":"정현우","status":"COMPLETED","amount":117500,"orderedAt":"2026-07-24T10:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1048","customerName":"김민수","status":"PAID","amount":17900,"orderedAt":"2026-07-24T09:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1019","customerName":"한소희","status":"CANCELLED","amount":131200,"orderedAt":"2026-07-23T11:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1047","customerName":"이서연","status":"PREPARING","amount":31600,"orderedAt":"2026-07-23T10:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1018","customerName":"오진호","status":"PAID","amount":144900,"orderedAt":"2026-07-22T12:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1046","customerName":"박진우","status":"SHIPPING","amount":45300,"orderedAt":"2026-07-22T11:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1017","customerName":"김나현","status":"PREPARING","amount":158600,"orderedAt":"2026-07-21T13:12:00.000Z","channel":"11번가","version":12},{"id":"ORD-1045","customerName":"최유진","status":"COMPLETED","amount":59000,"orderedAt":"2026-07-21T12:12:00.000Z","channel":"11번가","version":12}],"total":48,"page":1,"pageSize":8} loading=false error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:58 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:20:58 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:21:08 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page=undefined loading=true error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:21:08 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+오전 5:21:08 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
+오전 5:21:08 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <OrderTable page= {"items":[{"id":"ORD-1020","customerName":"정현우","status":"COMPLETED","amount":117500,"orderedAt":"2026-07-24T10:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1048","customerName":"김민수","status":"PAID","amount":17900,"orderedAt":"2026-07-24T09:12:00.000Z","channel":"자사몰","version":12},{"id":"ORD-1019","customerName":"한소희","status":"CANCELLED","amount":131200,"orderedAt":"2026-07-23T11:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1047","customerName":"이서연","status":"PREPARING","amount":31600,"orderedAt":"2026-07-23T10:12:00.000Z","channel":"스마트스토어","version":12},{"id":"ORD-1018","customerName":"오진호","status":"PAID","amount":144900,"orderedAt":"2026-07-22T12:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1046","customerName":"박진우","status":"SHIPPING","amount":45300,"orderedAt":"2026-07-22T11:12:00.000Z","channel":"쿠팡","version":12},{"id":"ORD-1017","customerName":"김나현","status":"PREPARING","amount":158600,"orderedAt":"2026-07-21T13:12:00.000Z","channel":"11번가","version":12},{"id":"ORD-1045","customerName":"최유진","status":"COMPLETED","amount":59000,"orderedAt":"2026-07-21T12:12:00.000Z","channel":"11번가","version":12}],"total":48,"page":1,"pageSize":8} loading=false error-message=undefined  ... > 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:21:08 [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <AppShell modal-open=false > 
+  at <OrdersView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+오전 5:21:08 [vite] (client) [Unhandled rejection] ReferenceError: defineProps is not defined
+ > setup src/components/OrderTable.vue:7:14
+    5  |  import StatusBadge from "@/components/StatusBadge.vue"
+    6  |  
+    7  |  const props = defineProps<{
+       |                ^
+    8  |    page: OrdersPage | undefined
+    9  |    loading: boolean
+ > callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:199:18
+ > setupStatefulComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8214:24
+ > setupComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:8176:35
+ > mountComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6084:6
+ > processComponent node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:6050:8
+ > patch node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5544:10
+ > mountChildren node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5795:6
+ > mountElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5711:6
+ > processElement node_modules/.pnpm/@vue+runtime-core@3.5.40/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:5666:6
+
