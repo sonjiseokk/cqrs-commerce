@@ -90,5 +90,18 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         return new PageImpl<>(content, pageable, totalItems);
     }
+
+    @Override
+    public Page<ProductDocument> searchProductsByCategory(List<Long> categoryIds, Pageable pageable) {
+        Query query = new Query(Criteria.where("categories.id").in(categoryIds)).with(pageable);
+
+        log.debug("MongoDB category query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
 }
 

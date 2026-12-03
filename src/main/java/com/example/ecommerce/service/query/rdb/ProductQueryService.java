@@ -74,4 +74,10 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.ListProducts query) {
+        // RDB 조회는 기존 getProducts 로직이 카테고리 필터를 지원하므로 위임한다.
+        return getProducts(query);
+    }
 }

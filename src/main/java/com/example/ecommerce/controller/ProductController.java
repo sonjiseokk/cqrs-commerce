@@ -15,6 +15,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Slf4j
 @RequestMapping("/api/v1/products")
@@ -57,6 +59,56 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최근 등록된 상품 상위 5개를 조회합니다. (NoSQL 조회)
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수 기준 인기 상품 상위 5개를 조회합니다. (NoSQL 조회)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category?category=1&category=2&page=1&perPage=10
+     * <p>
+     * 카테고리에 속한 상품 목록을 페이징하여 조회합니다. (NoSQL 조회)
+     */
+    @GetMapping("/category")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(@ModelAttribute ProductRequest.ListRequest request) {
+        ProductQuery.ListProducts query = productRequestMapper.toListQueryCommand(request);
+
+        ProductResponse.GetProductList response = queryHandler.getProductsByCategory(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품 목록을 성공적으로 조회했습니다."
+        ));
     }
 
     /**
