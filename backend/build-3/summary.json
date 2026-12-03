@@ -1,0 +1,53 @@
+﻿{
+    "test":  "backend",
+    "candidate":  "build-3",
+    "commit":  "fe023edec5d89b7ff0dffdf1c0a17088a51f9cfd",
+    "ancestryVerified":  true,
+    "dependencyPreparation":  {
+                                  "exitCode":  0,
+                                  "log":  "dependencies.log",
+                                  "network":  "enabled"
+                              },
+    "commands":  [
+                     {
+                         "command":  "./gradlew compileJava",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "CODE-FAIL",
+                         "log":  "compileJava.log"
+                     },
+                     {
+                         "command":  "./gradlew compileTestJava",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "CODE-FAIL",
+                         "log":  "compileTestJava.log"
+                     },
+                     {
+                         "command":  "./gradlew test",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "CODE-FAIL",
+                         "log":  "test.log"
+                     }
+                 ],
+    "tests":  [
+                  {
+                      "name":  "EcommerceApplicationTests.contextLoads",
+                      "passed":  false,
+                      "classification":  "NOT-RUN",
+                      "detail":  "compileJava failed"
+                  }
+              ],
+    "failureClassification":  "CODE-FAIL",
+    "tools":  {
+                  "java":  "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+                  "gradleWrapper":  "8.14",
+                  "dockerImage":  "eclipse-temurin:17-jdk"
+              },
+    "execution":  {
+                      "network":  "none",
+                      "cpus":  4,
+                      "memory":  "8g"
+                  }
+}

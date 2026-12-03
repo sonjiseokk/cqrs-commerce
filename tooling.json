@@ -1,0 +1,15 @@
+﻿{
+    "recordedAt":  "2026-12-04T03:23:26.7442380+09:00",
+    "installed":  [
+                      {
+                          "item":  "eclipse-temurin:17-jdk Docker image",
+                          "imageId":  "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
+                          "reason":  "backend requires JDK 17"
+                      }
+                  ],
+    "preexisting":  {
+                        "docker":  "27.5.1",
+                        "git":  "git version 2.45.1.windows.1",
+                        "gh":  "gh version 2.105.0 (2026-11-17)"
+                    }
+}

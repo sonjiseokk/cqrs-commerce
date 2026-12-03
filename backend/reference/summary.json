@@ -1,0 +1,53 @@
+﻿{
+    "test":  "backend",
+    "candidate":  "reference",
+    "commit":  "e9f09d51aa26ea006b1077a58730c954b03daa23",
+    "ancestryVerified":  true,
+    "dependencyPreparation":  {
+                                  "exitCode":  0,
+                                  "log":  "dependencies.log",
+                                  "network":  "enabled"
+                              },
+    "commands":  [
+                     {
+                         "command":  "./gradlew compileJava",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "compileJava.log"
+                     },
+                     {
+                         "command":  "./gradlew compileTestJava",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "compileTestJava.log"
+                     },
+                     {
+                         "command":  "./gradlew test",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "SHARED-INFRA",
+                         "log":  "test.log"
+                     }
+                 ],
+    "tests":  [
+                  {
+                      "name":  "EcommerceApplicationTests.contextLoads",
+                      "passed":  false,
+                      "classification":  "SHARED-INFRA",
+                      "detail":  "PostgreSQL connection refused; identical in reference"
+                  }
+              ],
+    "failureClassification":  "SHARED-INFRA",
+    "tools":  {
+                  "java":  "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+                  "gradleWrapper":  "8.14",
+                  "dockerImage":  "eclipse-temurin:17-jdk"
+              },
+    "execution":  {
+                      "network":  "none",
+                      "cpus":  4,
+                      "memory":  "8g"
+                  }
+}
