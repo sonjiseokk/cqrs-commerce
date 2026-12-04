@@ -13,13 +13,15 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
-import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +38,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +94,60 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // 최신 상품 10개 조회 (createdAt 기준 내림차순)
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"))
+                .limit(10);
+
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // 인기 상품 10개 조회 (rating.count 기준 내림차순, count가 null이면 제외)
+        Query query = new Query(Criteria.where("status").is("ACTIVE")
+                        .and("rating.count").exists(true).gt(0))
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "rating.count"))
+                .limit(10);
+
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Pageable pageable = query.getPagination().toPageable();
+
+        // 카테고리 ID로 필터링 + 페이징
+        Query mongoQuery = new Query(Criteria.where("status").is("ACTIVE")
+                        .and("categories.id").is(query.getCategoryId()))
+                .with(pageable)
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+
+        long totalItems = mongoTemplate.count(mongoQuery.skip(0).limit(0), ProductDocument.class, "products");
+        List<ProductDocument> documents = mongoTemplate.find(mongoQuery, ProductDocument.class, "products");
+
+        List<ProductDto.ProductSummary> productSummaries = documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages((int) Math.ceil((double) totalItems / pageable.getPageSize()))
+                .currentPage(pageable.getPageNumber() + 1)
+                .perPage(pageable.getPageSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

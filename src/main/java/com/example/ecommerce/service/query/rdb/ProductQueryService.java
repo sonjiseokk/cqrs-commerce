@@ -8,6 +8,7 @@ import com.example.ecommerce.repository.ProductRepository;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import lombok.RequiredArgsConstructor;
@@ -73,5 +74,27 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Page<ProductDto.ProductSummary> result = productQueryRepository.getCategoriesProducts(
+                List.of(query.getCategoryId()),
+                CategoryQuery.CategoryProducts.builder()
+                        .request(query.getPagination())
+                        .build()
+        );
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages((int) result.getTotalPages())
+                .currentPage(result.getNumber() + 1)
+                .perPage(result.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
     }
 }
