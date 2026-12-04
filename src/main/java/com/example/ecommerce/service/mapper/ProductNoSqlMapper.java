@@ -1,7 +1,9 @@
 package com.example.ecommerce.service.mapper;
 
+import com.example.ecommerce.service.dto.CategoryDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import lombok.extern.slf4j.Slf4j;
@@ -275,5 +277,33 @@ public class ProductNoSqlMapper {
                 .name(tagInfo.getName())
                 .slug(tagInfo.getSlug())
                 .build();
+    }
+
+    /**
+     * CategoryDocument -> CategoryDto.Detail 변환
+     * - NoSQL 카테고리별 Product 조회 API 응답의 category 필드용
+     */
+    public CategoryDto.Detail toCategoryDetailDto(CategoryDocument categoryDocument) {
+        if (categoryDocument == null) {
+            return null;
+        }
+
+        CategoryDto.Detail.DetailBuilder builder = CategoryDto.Detail.builder()
+                .id(categoryDocument.getId())
+                .name(categoryDocument.getName())
+                .slug(categoryDocument.getSlug())
+                .description(categoryDocument.getDescription())
+                .level(categoryDocument.getLevel())
+                .imageUrl(categoryDocument.getImageUrl());
+
+        if (categoryDocument.getParent() != null) {
+            builder.parent(CategoryDto.ParentCategory.builder()
+                    .id(categoryDocument.getParent().getId())
+                    .name(categoryDocument.getParent().getName())
+                    .slug(categoryDocument.getParent().getSlug())
+                    .build());
+        }
+
+        return builder.build();
     }
 }
