@@ -19,7 +19,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +42,10 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
+
+    private static final String ACTIVE_STATUS = "ACTIVE";
+    private static final int TOP_PRODUCT_LIMIT = 5;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +101,62 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        Query query = new Query(Criteria.where("status").is(ACTIVE_STATUS))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "id"))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> productDocuments = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        Query query = new Query(Criteria.where("status").is(ACTIVE_STATUS))
+                .with(Sort.by(Sort.Order.desc("rating.average"), Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> productDocuments = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int perPage) {
+        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), perPage,
+                Sort.by(Sort.Direction.DESC, "createdAt"));
+
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("status").is(ACTIVE_STATUS),
+                Criteria.where("categories.id").is(categoryId)
+        );
+
+        Query countQuery = new Query(criteria);
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(criteria).with(pageable);
+        List<ProductDocument> productDocuments = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        int totalPages = (int) Math.ceil((double) totalItems / perPage);
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(page)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

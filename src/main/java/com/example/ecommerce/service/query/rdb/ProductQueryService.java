@@ -74,4 +74,13 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    /**
+     * 카테고리별 상품 조회는 NoSQL(ProductNoSqlQueryService) 전용 API로 제공됩니다.
+     * RDB 구현체에서는 사용하지 않습니다.
+     */
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int perPage) {
+        throw new UnsupportedOperationException("Category-based product lookup is served by the NoSQL query service.");
+    }
 }
