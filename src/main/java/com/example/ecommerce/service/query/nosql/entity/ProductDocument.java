@@ -60,6 +60,11 @@ public class ProductDocument {
     // 리뷰 요약 정보
     private RatingSummary rating;
 
+    // 인기도 관련 필드
+    private Integer popularCount;      // 인기도 (구매수 기반)
+    private Integer purchaseCount;     // 구매 수
+    private Integer viewCount;         // 조회수
+
     // 중첩 문서들의 정의
     @Data
     @Builder

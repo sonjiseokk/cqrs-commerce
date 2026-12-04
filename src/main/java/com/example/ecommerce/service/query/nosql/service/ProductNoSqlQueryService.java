@@ -1,6 +1,5 @@
 package com.example.ecommerce.service.query.nosql.service;
 
-
 import com.example.ecommerce.common.ResourceNotFoundException;
 import com.example.ecommerce.controller.dto.ProductResponse;
 import com.example.ecommerce.service.dto.PaginationDto;
@@ -24,7 +23,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -90,12 +88,58 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+    public List<ProductDto.ProductSummary> getPopularProducts(ProductQuery.PopularProducts query) {
+        int limit = query.getLimit() != null ? query.getLimit() : 10;
+
+        List<ProductDocument> productDocuments = productDocumentOperations.findPopularProducts(limit);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+    public List<ProductDto.ProductSummary> getNewProducts(ProductQuery.NewProducts query) {
+        int limit = query.getLimit() != null ? query.getLimit() : 10;
+
+        List<ProductDocument> productDocuments = productDocumentOperations.findNewProducts(limit);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.ProductsByCategory query) {
+        Long categoryId = query.getCategoryId();
+        PaginationDto.PaginationRequest pagination = query.getPagination();
+
+        if (categoryId == null) {
+            throw new ResourceNotFoundException("category", "null");
+        }
+
+        Pageable pageable = pagination.toPageable();
+        Page<ProductDocument> productDocuments = productDocumentOperations.findProductsByCategory(categoryId, pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

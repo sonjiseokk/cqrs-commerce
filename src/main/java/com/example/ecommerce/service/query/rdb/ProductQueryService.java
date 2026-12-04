@@ -66,12 +66,36 @@ public class ProductQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
+    public List<ProductDto.ProductSummary> getNewProducts(ProductQuery.NewProducts query) {
         return productQueryRepository.getNewProducts();
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
+    public List<ProductDto.ProductSummary> getPopularProducts(ProductQuery.PopularProducts query) {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.ProductsByCategory query) {
+        Long categoryId = query.getCategoryId();
+        PaginationDto.PaginationRequest pagination = query.getPagination();
+
+        if (categoryId == null) {
+            throw new ResourceNotFoundException("category", "null");
+        }
+
+        Page<ProductDto.ProductSummary> result = queryRepository.searchByCategory(categoryId, pagination.toPageable());
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages((int) result.getTotalPages())
+                .currentPage(result.getNumber())
+                .perPage(result.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
     }
 }

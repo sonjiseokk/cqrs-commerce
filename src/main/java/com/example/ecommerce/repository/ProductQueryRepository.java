@@ -669,4 +669,105 @@ public class ProductQueryRepository {
         return orders.toArray(new OrderSpecifier[0]);
     }
 
+    /**
+     * 카테고리별 상품 조회
+     */
+    public Page<ProductDto.ProductSummary> searchByCategory(Long categoryId, Pageable pageable) {
+        // 1. 특정 카테고리에 속한 Product ID 리스트
+        List<Long> productIds = queryFactory
+                .select(product.id)
+                .from(product)
+                .join(productCategory).on(product.id.eq(productCategory.product.id))
+                .where(productCategory.category.id.eq(categoryId))
+                .fetch();
+
+        if (productIds.isEmpty()) {
+            return Page.empty(pageable);
+        }
+
+        // 2. Product 목록 조회
+        List<Product> products = queryFactory
+                .selectFrom(product)
+                .where(product.id.in(productIds))
+                .orderBy(product.createdAt.desc())
+                .offset(pageable.getOffset())
+                .limit(pageable.getPageSize())
+                .fetch();
+
+        // 3. productIds 에 속한 모든 이미지 flat 조회
+        List<ProductImage> productImages = queryFactory.select(productImage)
+                .from(productImage)
+                .where(productImage.product.id.in(products.stream().map(Product::getId).toList()))
+                .fetch();
+
+        // 4. productId 기준으로 primary image 매핑
+        Map<Long, ProductImage> imageMap = productImages.stream()
+                .collect(Collectors.groupingBy(
+                        img -> img.getProduct().getId(),
+                        Collectors.collectingAndThen(Collectors.toList(), imgs -> {
+                            return imgs.stream()
+                                    .filter(ProductImage::isPrimary)
+                                    .findFirst()
+                                    .orElse(imgs.get(0));
+                        })
+                ));
+
+        // 5. productIds 에 속한 모든 리뷰 flat 조회
+        List<Review> reviews = queryFactory.selectFrom(review)
+                .leftJoin(review.product, product)
+                .where(review.product.id.in(products.stream().map(Product::getId).toList()))
+                .fetch();
+
+        // 6. productId 기준으로 리뷰 그룹화
+        Map<Long, List<Review>> reviewMap = reviews.stream()
+                .collect(Collectors.groupingBy(r -> r.getProduct().getId()));
+
+        // 7. DTO 변환
+        List<ProductDto.ProductSummary> content = products.stream()
+                .map(p -> {
+                    List<Review> productReviews = reviewMap.getOrDefault(p.getId(), List.of());
+                    double avgRating = productReviews.stream().mapToDouble(Review::getRating).average().orElse(0.0);
+                    int reviewCount = productReviews.size();
+                    ProductImage image = imageMap.get(p.getId());
+
+                    return ProductDto.ProductSummary.builder()
+                            .id(p.getId())
+                            .name(p.getName())
+                            .slug(p.getSlug())
+                            .shortDescription(p.getShortDescription())
+                            .basePrice(p.getPrice().getBasePrice())
+                            .salePrice(p.getPrice().getSalePrice())
+                            .currency(p.getPrice().getCurrency())
+                            .primaryImage(image != null ? ProductDto.ImageSummary.builder()
+                                    .url(image.getUrl())
+                                    .altText(image.getAltText())
+                                    .build() : null)
+                            .brand(ProductDto.BrandSummary.builder()
+                                    .id(p.getBrand().getId())
+                                    .name(p.getBrand().getName())
+                                    .build())
+                            .seller(ProductDto.SellerSummary.builder()
+                                    .id(p.getSeller().getId())
+                                    .name(p.getSeller().getName())
+                                    .build())
+                            .rating(avgRating)
+                            .reviewCount(reviewCount)
+                            .inStock(p.getStatus() == com.example.ecommerce.entity.ProductStatus.ACTIVE)
+                            .status(p.getStatus().name())
+                            .createdAt(p.getCreatedAt())
+                            .build();
+                })
+                .toList();
+
+        // 8. 전체 카운트
+        long totalCount = queryFactory
+                .select(product.count())
+                .from(product)
+                .join(productCategory).on(product.id.eq(productCategory.product.id))
+                .where(productCategory.category.id.eq(categoryId))
+                .fetchOne();
+
+        return new PageImpl<>(content, pageable, totalCount);
+    }
+
 }

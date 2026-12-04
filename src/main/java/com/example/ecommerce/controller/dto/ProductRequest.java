@@ -1,5 +1,6 @@
 package com.example.ecommerce.controller.dto;
 
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -59,8 +60,11 @@ public class ProductRequest {
     @AllArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ListRequest {
+        @Builder.Default
         private Integer page = 1;
+        @Builder.Default
         private Integer perPage = 10;
+        @Builder.Default
         private String sort = "created_at:desc";
         private String status;
         private BigDecimal minPrice;
@@ -153,5 +157,37 @@ public class ProductRequest {
         private boolean isPrimary;
         private Integer displayOrder;
         private Long optionId;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class PopularRequest {
+        @Builder.Default
+        private Integer limit = 10;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class NewRequest {
+        @Builder.Default
+        private Integer limit = 10;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CategoryRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
     }
 }
