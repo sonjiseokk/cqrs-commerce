@@ -89,13 +89,72 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     }
 
-    @Override
+@Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        ProductQuery.LatestProducts query = ProductQuery.LatestProducts.builder()
+                .pagination(PaginationDto.PaginationRequest.builder().page(1).size(10).build())
+                .build();
+        Page<ProductDocument> documents = productSearchOperations.findLatestProducts(query);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        ProductQuery.PopularProducts query = ProductQuery.PopularProducts.builder()
+                .pagination(PaginationDto.PaginationRequest.builder().page(1).size(10).build())
+                .build();
+        Page<ProductDocument> documents = productSearchOperations.findPopularProducts(query);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
-}
+
+    @Override
+    public ProductResponse.GetProductList getPopularProducts(ProductQuery.PopularProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(query);
+
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return toGetProductList(productDocuments, items);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getLatestProducts(ProductQuery.LatestProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findLatestProducts(query);
+
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return toGetProductList(productDocuments, items);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getCategoryProducts(ProductQuery.CategoryProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(query);
+
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return toGetProductList(productDocuments, items);
+    }
+
+    private ProductResponse.GetProductList toGetProductList(Page<ProductDocument> productDocuments,
+                                                           List<ProductDto.ProductSummary> items) {
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
