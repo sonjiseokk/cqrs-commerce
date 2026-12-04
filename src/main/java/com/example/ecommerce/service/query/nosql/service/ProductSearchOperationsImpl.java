@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -83,6 +84,63 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         Query query = new Query(finalCriteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    /**
+     * 인기 상품 조회
+     * - status=ACTIVE 필터링
+     * - rating.average DESC, rating.count DESC 정렬
+     * - limit 만큼만 조회
+     */
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query();
+        query.addCriteria(Criteria.where("status").is("ACTIVE"));
+        query.with(Sort.by(
+                Sort.Order.desc("rating.average"),
+                Sort.Order.desc("rating.count")
+        ));
+        query.limit(limit);
+
+        log.debug("MongoDB popular products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    /**
+     * 최신 상품 조회
+     * - status=ACTIVE 필터링
+     * - createdAt DESC 정렬
+     * - limit 만큼만 조회
+     */
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query();
+        query.addCriteria(Criteria.where("status").is("ACTIVE"));
+        query.with(Sort.by(Sort.Direction.DESC, "createdAt"));
+        query.limit(limit);
+
+        log.debug("MongoDB new products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * - categories.id 매칭
+     * - Pageable 기반 페이징
+     */
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Query query = new Query(Criteria.where("categories.id").is(categoryId)).with(pageable);
+
+        log.debug("MongoDB category products query: {}", query);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
