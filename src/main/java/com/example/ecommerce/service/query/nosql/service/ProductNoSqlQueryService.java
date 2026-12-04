@@ -98,4 +98,78 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
     }
+
+    @Override
+    public ProductResponse.PopularProducts getPopularProducts(ProductQuery.PopularProducts query) {
+        Pageable pageable = query.getPagination().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return buildPaginationResponse(productSummaries, productDocuments);
+    }
+
+    @Override
+    public ProductResponse.NewestProducts getNewestProducts(ProductQuery.NewestProducts query) {
+        Pageable pageable = query.getPagination().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findNewestProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return buildNewestPaginationResponse(productSummaries, productDocuments);
+    }
+
+    @Override
+    public ProductResponse.CategoryProductsResponse getCategoryProducts(ProductQuery.CategoryProducts query) {
+        Pageable pageable = query.getPagination().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findByCategoryId(query.getCategoryId(), pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        return buildCategoryPaginationResponse(productSummaries, productDocuments);
+    }
+
+    private ProductResponse.PopularProducts buildPaginationResponse(List<ProductDto.ProductSummary> items, Page<ProductDocument> productDocuments) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+        return ProductResponse.PopularProducts.builder()
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.NewestProducts buildNewestPaginationResponse(List<ProductDto.ProductSummary> items, Page<ProductDocument> productDocuments) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+        return ProductResponse.NewestProducts.builder()
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.CategoryProductsResponse buildCategoryPaginationResponse(List<ProductDto.ProductSummary> items, Page<ProductDocument> productDocuments) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+        return ProductResponse.CategoryProductsResponse.builder()
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private PaginationDto.PaginationInfo buildPaginationInfo(Page<ProductDocument> productDocuments) {
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getSize();
+
+        return PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+    }
 }

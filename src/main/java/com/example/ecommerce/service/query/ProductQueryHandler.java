@@ -13,4 +13,10 @@ public interface ProductQueryHandler {
     List<ProductDto.ProductSummary> getNewProducts();
 
     List<ProductDto.ProductSummary> getPopularProducts();
+
+    ProductResponse.PopularProducts getPopularProducts(ProductQuery.PopularProducts query);
+
+    ProductResponse.NewestProducts getNewestProducts(ProductQuery.NewestProducts query);
+
+    ProductResponse.CategoryProductsResponse getCategoryProducts(ProductQuery.CategoryProducts query);
 }

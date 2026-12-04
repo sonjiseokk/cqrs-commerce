@@ -74,4 +74,55 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public ProductResponse.PopularProducts getPopularProducts(ProductQuery.PopularProducts query) {
+        Page<ProductDto.ProductSummary> result = productQueryRepository.getPopularProducts(query.getPagination());
+        return buildPaginationResponse(result);
+    }
+
+    @Override
+    public ProductResponse.NewestProducts getNewestProducts(ProductQuery.NewestProducts query) {
+        Page<ProductDto.ProductSummary> result = productQueryRepository.getNewestProducts(query.getPagination());
+        return buildNewestPaginationResponse(result);
+    }
+
+    @Override
+    public ProductResponse.CategoryProductsResponse getCategoryProducts(ProductQuery.CategoryProducts query) {
+        Page<ProductDto.ProductSummary> result = productQueryRepository.getCategoryProducts(query.getCategoryId(), query.getPagination());
+        return buildCategoryPaginationResponse(result);
+    }
+
+    private ProductResponse.PopularProducts buildPaginationResponse(Page<ProductDto.ProductSummary> result) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(result);
+        return ProductResponse.PopularProducts.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.NewestProducts buildNewestPaginationResponse(Page<ProductDto.ProductSummary> result) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(result);
+        return ProductResponse.NewestProducts.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.CategoryProductsResponse buildCategoryPaginationResponse(Page<ProductDto.ProductSummary> result) {
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(result);
+        return ProductResponse.CategoryProductsResponse.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private PaginationDto.PaginationInfo buildPaginationInfo(Page<ProductDto.ProductSummary> result) {
+        return PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages((int) result.getTotalPages())
+                .currentPage(result.getNumber() + 1)
+                .perPage(result.getSize())
+                .build();
+    }
 }

@@ -154,4 +154,40 @@ public class ProductRequest {
         private Integer displayOrder;
         private Long optionId;
     }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class PopularProductsRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class NewestProductsRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CategoryProductsRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
+    }
 }

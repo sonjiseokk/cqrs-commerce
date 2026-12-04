@@ -90,5 +90,30 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         return new PageImpl<>(content, pageable, totalItems);
     }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        Query query = new Query().with(pageable);
+        long total = mongoTemplate.count(query, ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
+    }
+
+    @Override
+    public Page<ProductDocument> findNewestProducts(Pageable pageable) {
+        Query query = new Query().with(pageable);
+        long total = mongoTemplate.count(query, ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
+    }
+
+    @Override
+    public Page<ProductDocument> findByCategoryId(Long categoryId, Pageable pageable) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE")
+                .and("categories.id").in(categoryId)).with(pageable);
+        long total = mongoTemplate.count(query, ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
+    }
 }
 

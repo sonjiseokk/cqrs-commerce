@@ -37,5 +37,38 @@ public interface ProductRequestMapper {
     ProductCommand.CreateImage toCreateImageCommand(ProductRequest.ImageDto request, Long productId);
 
     ProductCommand.DeleteImage toDeleteImageCommand(Long productId, Long imageId);
+
+    @Mapping(target = "pagination", source = "request", qualifiedByName = "toPaginationRequest")
+    ProductQuery.PopularProducts toPopularProductsQuery(ProductRequest.PopularProductsRequest request);
+
+    @Mapping(target = "pagination", source = "request", qualifiedByName = "toPaginationRequest")
+    ProductQuery.NewestProducts toNewestProductsQuery(ProductRequest.NewestProductsRequest request);
+
+    @Mapping(target = "pagination", source = "request", qualifiedByName = "toPaginationRequest")
+    ProductQuery.CategoryProducts toCategoryProductsQuery(Long categoryId, ProductRequest.CategoryProductsRequest request);
+
+    @Named("toPaginationRequest")
+    default PaginationDto.PaginationRequest toPaginationRequest(ProductRequest.PopularProductsRequest request) {
+        return PaginationDto.PaginationRequest.builder()
+                .page(request.getPage())
+                .size(request.getPerPage())
+                .build();
+    }
+
+    @Named("toPaginationRequest")
+    default PaginationDto.PaginationRequest toPaginationRequest(ProductRequest.NewestProductsRequest request) {
+        return PaginationDto.PaginationRequest.builder()
+                .page(request.getPage())
+                .size(request.getPerPage())
+                .build();
+    }
+
+    @Named("toPaginationRequest")
+    default PaginationDto.PaginationRequest toPaginationRequest(ProductRequest.CategoryProductsRequest request) {
+        return PaginationDto.PaginationRequest.builder()
+                .page(request.getPage())
+                .size(request.getPerPage())
+                .build();
+    }
 }
 

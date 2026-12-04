@@ -44,4 +44,34 @@ public class ProductResponse {
         private List<CategoryDto.FeaturedCategory> featuredCategories;
     }
 
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class PopularProducts {
+        private List<ProductDto.ProductSummary> items;
+        private PaginationDto.PaginationInfo pagination;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class NewestProducts {
+        private List<ProductDto.ProductSummary> items;
+        private PaginationDto.PaginationInfo pagination;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class CategoryProductsResponse {
+        private List<ProductDto.ProductSummary> items;
+        private PaginationDto.PaginationInfo pagination;
+    }
+
 }

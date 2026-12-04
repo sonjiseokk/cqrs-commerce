@@ -60,6 +60,10 @@ public class ProductDocument {
     // 리뷰 요약 정보
     private RatingSummary rating;
 
+    // 인기 지표 (조회수, 판매량 등)
+    private Integer viewCount;
+    private Integer salesCount;
+
     // 중첩 문서들의 정의
     @Data
     @Builder

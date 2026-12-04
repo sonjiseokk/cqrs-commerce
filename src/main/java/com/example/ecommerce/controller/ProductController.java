@@ -192,4 +192,59 @@ public class ProductController {
                 "상품 이미지가 성공적으로 삭제되었습니다."
         ));
     }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 인기 있는 상품을 조회합니다. (조회수/판매량 기반)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(@ModelAttribute ProductRequest.PopularProductsRequest request) {
+        ProductQuery.PopularProducts query = productRequestMapper.toPopularProductsQuery(request);
+
+        ProductResponse.PopularProducts response = queryHandler.getPopularProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/newest
+     * <p>
+     * 최신 등록된 상품을 조회합니다.
+     */
+    @GetMapping("/newest")
+    public ResponseEntity<ApiResponse<?>> getNewestProducts(@ModelAttribute ProductRequest.NewestProductsRequest request) {
+        ProductQuery.NewestProducts query = productRequestMapper.toNewestProductsQuery(request);
+
+        ProductResponse.NewestProducts response = queryHandler.getNewestProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리의 상품을 조회합니다.
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getCategoryProducts(@PathVariable Long categoryId,
+                                                              @ModelAttribute ProductRequest.CategoryProductsRequest request) {
+        ProductQuery.CategoryProducts query = productRequestMapper.toCategoryProductsQuery(categoryId, request);
+
+        ProductResponse.CategoryProductsResponse response = queryHandler.getCategoryProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리 상품을 성공적으로 조회했습니다."
+        ));
+    }
 }
