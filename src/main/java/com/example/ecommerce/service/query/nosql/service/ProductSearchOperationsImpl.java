@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
@@ -89,6 +90,54 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        Query countQuery = new Query(Criteria.where("status").is("ACTIVE"));
+        long total = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .skip((long) pageable.getPageNumber() * pageable.getPageSize())
+                .limit(pageable.getPageSize());
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
+    }
+
+    @Override
+    public Page<ProductDocument> findLatestProducts(Pageable pageable) {
+        Query countQuery = new Query(Criteria.where("status").is("ACTIVE"));
+        long total = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt"))
+                .skip((long) pageable.getPageNumber() * pageable.getPageSize())
+                .limit(pageable.getPageSize());
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Query countQuery = new Query(new Criteria().andOperator(
+                Criteria.where("status").is("ACTIVE"),
+                Criteria.where("categories.id").is(categoryId)
+        ));
+        long total = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(new Criteria().andOperator(
+                Criteria.where("status").is("ACTIVE"),
+                Criteria.where("categories.id").is(categoryId)
+        ))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt"))
+                .skip((long) pageable.getPageNumber() * pageable.getPageSize())
+                .limit(pageable.getPageSize());
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+        return new PageImpl<>(content, pageable, total);
     }
 }
 

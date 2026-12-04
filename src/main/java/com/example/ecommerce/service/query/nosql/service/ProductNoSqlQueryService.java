@@ -19,7 +19,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -97,5 +99,41 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
+    }
+
+    public ProductResponse.GetProductList getPopularProducts(int page, int perPage) {
+        Pageable pageable = PageRequest.of(page - 1, perPage, Sort.by(Sort.Direction.DESC, "rating.count"));
+        Page<ProductDocument> result = productSearchOperations.findPopularProducts(pageable);
+        return toGetProductListResponse(result);
+    }
+
+    public ProductResponse.GetProductList getLatestProducts(int page, int perPage) {
+        Pageable pageable = PageRequest.of(page - 1, perPage, Sort.by(Sort.Direction.DESC, "createdAt"));
+        Page<ProductDocument> result = productSearchOperations.findLatestProducts(pageable);
+        return toGetProductListResponse(result);
+    }
+
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int perPage) {
+        Pageable pageable = PageRequest.of(page - 1, perPage, Sort.by(Sort.Direction.DESC, "createdAt"));
+        Page<ProductDocument> result = productSearchOperations.findProductsByCategory(categoryId, pageable);
+        return toGetProductListResponse(result);
+    }
+
+    private ProductResponse.GetProductList toGetProductListResponse(Page<ProductDocument> productDocuments) {
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo pagination = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(items)
+                .pagination(pagination)
+                .build();
     }
 }

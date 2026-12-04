@@ -8,6 +8,7 @@ import com.example.ecommerce.service.command.ProductCommandHandler;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +24,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -76,6 +78,43 @@ public class ProductController {
                 response,
                 "상품 상세 정보를 성공적으로 조회했습니다."
         ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int perPage) {
+        ProductResponse.GetProductList response = productNoSqlQueryService.getPopularProducts(page, perPage);
+        return ResponseEntity.ok(ApiResponse.success(response, "인기 상품을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/latest
+     */
+    @GetMapping("/latest")
+    public ResponseEntity<ApiResponse<?>> getLatestProducts(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int perPage) {
+        ProductResponse.GetProductList response = productNoSqlQueryService.getLatestProducts(page, perPage);
+        return ResponseEntity.ok(ApiResponse.success(response, "최신 상품을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category/{categoryId}
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int perPage) {
+        ProductResponse.GetProductList response = productNoSqlQueryService.getProductsByCategory(categoryId, page, perPage);
+        return ResponseEntity.ok(ApiResponse.success(response, "카테고리별 상품을 성공적으로 조회했습니다."));
     }
 
     /**
