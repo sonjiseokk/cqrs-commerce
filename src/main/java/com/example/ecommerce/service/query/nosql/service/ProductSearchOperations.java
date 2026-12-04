@@ -10,4 +10,10 @@ import java.util.List;
 public interface ProductSearchOperations {
 
     Page<ProductDocument> searchProductsByConditions(ProductQuery.ListProducts query);
+
+    List<ProductDocument> findPopularProducts(Integer limit);
+
+    List<ProductDocument> findNewProducts(Integer limit);
+
+    Page<ProductDocument> findProductsByCategory(ProductQuery.GetProductsByCategory query);
 }

@@ -91,11 +91,52 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getNewProducts(null);
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getNewProducts(Integer limit) {
+        List<ProductDocument> productDocuments = productSearchOperations.findNewProducts(limit);
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(null);
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getPopularProducts(Integer limit) {
+        List<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(limit);
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(query);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

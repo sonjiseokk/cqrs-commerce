@@ -90,5 +90,51 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         return new PageImpl<>(content, pageable, totalItems);
     }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(Integer limit) {
+        int defaultLimit = limit != null ? limit : 10;
+        Query query = new Query()
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "averageRating"))
+                .limit(defaultLimit);
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(Integer limit) {
+        int defaultLimit = limit != null ? limit : 10;
+        Query query = new Query()
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"))
+                .limit(defaultLimit);
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Pageable pageable = query.getPagination() != null ? query.getPagination().toPageable() : PageRequest.of(0, 10);
+        Long categoryId = query.getCategoryId();
+        Boolean includeSubcategories = query.getIncludeSubcategories() != null ? query.getIncludeSubcategories() : true;
+
+        List<Criteria> criteriaList = new ArrayList<>();
+        criteriaList.add(Criteria.where("categoryIds").is(categoryId));
+
+        if (includeSubcategories) {
+            // 하위 카테고리 포함 로직은 실제 구현 시 카테고리 계층 구조에 따라 조정 필요
+            // 현재는 상위 카테고리 ID 만 사용
+        }
+
+        Criteria finalCriteria = new Criteria();
+        if (!criteriaList.isEmpty()) {
+            finalCriteria.andOperator(criteriaList.toArray(new Criteria[0]));
+        }
+
+        Query mongoQuery = new Query(finalCriteria).with(pageable);
+        log.debug("Category query: {}", mongoQuery);
+
+        long totalItems = mongoTemplate.count(mongoQuery.skip(0).limit(0), ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(mongoQuery, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
 }
 

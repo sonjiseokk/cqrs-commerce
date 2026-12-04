@@ -74,4 +74,31 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public List<ProductDto.ProductSummary> getNewProducts(Integer limit) {
+        return productQueryRepository.getNewProducts(limit);
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getPopularProducts(Integer limit) {
+        return productQueryRepository.getPopularProducts(limit);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Page<ProductDto.ProductSummary> result = queryRepository.searchByCategory(query);
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages((int) result.getTotalPages())
+                .currentPage(result.getNumber())
+                .perPage(result.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
+    }
 }
