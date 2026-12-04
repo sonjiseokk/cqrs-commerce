@@ -6,6 +6,7 @@ import com.example.ecommerce.controller.dto.ProductResponse;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
@@ -13,6 +14,7 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +38,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +94,81 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        List<ProductDocument> documents = productSearchOperations.findNewProducts(5);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        List<ProductDocument> documents = productSearchOperations.findPopularProducts(5);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query) {
+        // MongoDB에서 카테고리 정보 조회
+        com.example.ecommerce.service.query.nosql.entity.CategoryDocument categoryDocument =
+                categoryDocumentRepository.findById(query.getCategoryId())
+                        .orElseThrow(() -> new ResourceNotFoundException("category", query.getCategoryId()));
+
+        // 카테고리 정보 DTO 변환
+        com.example.ecommerce.service.dto.CategoryDto.Detail categoryDetail =
+                toCategoryDetail(categoryDocument);
+
+        // MongoDB에서 해당 카테고리에 속한 Product 조회 (페이징)
+        Pageable pageable = query.getRequest().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findByCategoryId(query.getCategoryId(), pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(categoryDetail)
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    /**
+     * CategoryDocument를 CategoryDto.Detail로 변환
+     */
+    private com.example.ecommerce.service.dto.CategoryDto.Detail toCategoryDetail(
+            com.example.ecommerce.service.query.nosql.entity.CategoryDocument categoryDocument) {
+
+        com.example.ecommerce.service.dto.CategoryDto.ParentCategory parent = null;
+        if (categoryDocument.getParent() != null) {
+            parent = com.example.ecommerce.service.dto.CategoryDto.ParentCategory.builder()
+                    .id(categoryDocument.getParent().getId())
+                    .name(categoryDocument.getParent().getName())
+                    .slug(categoryDocument.getParent().getSlug())
+                    .build();
+        }
+
+        return com.example.ecommerce.service.dto.CategoryDto.Detail.builder()
+                .id(categoryDocument.getId())
+                .name(categoryDocument.getName())
+                .slug(categoryDocument.getSlug())
+                .description(categoryDocument.getDescription())
+                .level(categoryDocument.getLevel())
+                .imageUrl(categoryDocument.getImageUrl())
+                .parent(parent)
+                .build();
     }
 }

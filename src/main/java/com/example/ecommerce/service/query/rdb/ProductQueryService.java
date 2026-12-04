@@ -8,6 +8,7 @@ import com.example.ecommerce.repository.ProductRepository;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import lombok.RequiredArgsConstructor;
@@ -73,5 +74,21 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query) {
+        // RDB 기반 카테고리별 Product 조회는 CategoryQueryService에서 처리하므로
+        // 이 메소드는 NoSQL 기반 ProductNoSqlQueryService에서 주로 사용됩니다.
+        // RDB fallback용으로 빈 결과 반환
+        return ProductResponse.CategoryProducts.builder()
+                .items(List.of())
+                .pagination(PaginationDto.PaginationInfo.builder()
+                        .totalItems(0)
+                        .totalPages(0)
+                        .currentPage(1)
+                        .perPage(0)
+                        .build())
+                .build();
     }
 }
