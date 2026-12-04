@@ -8,12 +8,15 @@ import com.example.ecommerce.service.command.ProductCommandHandler;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +26,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -190,6 +194,70 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 조회 수/구매량을 기반으로 인기 있는 상품 목록을 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "20") int limit) {
+        List<ProductDto.ProductSummary> products = productNoSqlQueryService.getPopularProducts();
+        
+        // limit 파라미터가 기본값과 다른 경우 재조회
+        if (limit != 20) {
+            products = productNoSqlQueryService.getPopularProducts(limit);
+        }
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/latest
+     * <p>
+     * 등록일 기준으로 최신 상품 목록을 조회합니다.
+     */
+    @GetMapping("/latest")
+    public ResponseEntity<ApiResponse<?>> getLatestProducts(
+            @RequestParam(defaultValue = "20") int limit) {
+        List<ProductDto.ProductSummary> products = productNoSqlQueryService.getNewProducts();
+        
+        // limit 파라미터가 기본값과 다른 경우 재조회
+        if (limit != 20) {
+            products = productNoSqlQueryService.getNewProducts(limit);
+        }
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품 목록을 조회합니다.
+     * sortBy: latest(최신순), popular(인기순)
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "latest") String sortBy,
+            @RequestParam(defaultValue = "20") int limit) {
+        List<ProductDto.ProductSummary> products = productNoSqlQueryService.getProductsByCategory(categoryId, sortBy, limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "카테고리별 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 }

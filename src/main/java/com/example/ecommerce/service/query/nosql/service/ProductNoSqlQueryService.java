@@ -17,25 +17,27 @@ import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepos
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int DEFAULT_LIMIT = 20;
+    
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final ProductDocumentRepository productDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -67,7 +69,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     public ProductDto.ProductDetail getProduct(ProductQuery.GetProduct query) {
         Long productId = query.getProductId();
 
-        // MongoDB에서 상품 정보 조회 (Aggregation을 이용한 단일 쿼리로 조인)
+        // MongoDB 에서 상품 정보 조회 (Aggregation 을 이용한 단일 쿼리로 조인)
         ProductDocument productDocument = productDocumentOperations.findProductDocumentWithReferences(productId);
 
         // 없는 경우 예외 처리
@@ -75,12 +77,12 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
             throw new ResourceNotFoundException("product", productId);
         }
 
-        // MongoDB에서 Seller 정보 조회
+        // MongoDB 에서 Seller 정보 조회
         SellerDocument sellerDocument = sellerDocumentRepository.findById(productDocument.getSeller().getId()).orElseThrow(
                 () -> new ResourceNotFoundException("SellerDocument", productDocument.getSeller().getId())
         );
 
-        // MongoDB에서 Brand 정보 조회
+        // MongoDB 에서 Brand 정보 조회
         BrandDocument brandDocument = brandDocumentRepository.findById(productDocument.getBrand().getId()).orElseThrow(
                 () -> new ResourceNotFoundException("SellerDocument", productDocument.getBrand().getId())
         );
@@ -91,11 +93,51 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getNewProducts(DEFAULT_LIMIT);
+    }
+    
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        Pageable pageable = PageRequest.of(0, limit);
+        List<ProductDocument> productDocuments = productDocumentRepository.findByOrderByCreatedAtDesc(pageable);
+        
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(DEFAULT_LIMIT);
+    }
+    
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        Pageable pageable = PageRequest.of(0, limit);
+        List<ProductDocument> productDocuments = productDocumentRepository.findTopByOrderByViewCountDescPurchaseCountDesc(pageable);
+        
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+    
+    /**
+     * 카테고리별 상품 조회
+     * @param categoryId 카테고리 ID
+     * @param sortBy 정렬 기준 (latest, popular)
+     * @param limit 조회 개수
+     * @return 상품 목록
+     */
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId, String sortBy, int limit) {
+        Pageable pageable = PageRequest.of(0, limit);
+        List<ProductDocument> productDocuments;
+        
+        if ("popular".equalsIgnoreCase(sortBy)) {
+            productDocuments = productDocumentRepository.findByCategoryIdOrderByViewCountDescPurchaseCountDesc(categoryId, pageable);
+        } else {
+            productDocuments = productDocumentRepository.findByCategoriesIdOrderByCreatedAtDesc(categoryId, pageable);
+        }
+        
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
