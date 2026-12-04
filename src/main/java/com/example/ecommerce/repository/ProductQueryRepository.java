@@ -302,6 +302,32 @@ public class ProductQueryRepository {
                 .limit(pageable.getPageSize())
                 .fetch();
 
+        return buildProductSummaryPage(productIds, pageable);
+    }
+
+    public Page<ProductDto.ProductSummary> searchByCategory(Long categoryId, Pageable pageable) {
+        // 정렬 기준 추출
+        OrderSpecifier<?>[] orderSpecifiers = toOrderSpecifiers(pageable.getSort());
+
+        // 1. 특정 카테고리에 속한 Product ID 리스트
+        List<Long> productIds = queryFactory
+                .select(product.id)
+                .from(product)
+                .join(productCategory).on(product.id.eq(productCategory.product.id))
+                .where(productCategory.category.id.eq(categoryId))
+                .orderBy(orderSpecifiers)
+                .offset(pageable.getOffset())
+                .limit(pageable.getPageSize())
+                .fetch();
+
+        return buildProductSummaryPage(productIds, pageable);
+    }
+
+    private Page<ProductDto.ProductSummary> buildProductSummaryPage(List<Long> productIds, Pageable pageable) {
+        if (productIds.isEmpty()) {
+            return new PageImpl<>(List.of(), pageable, 0);
+        }
+
         // 2. product 기본 조회 (price, detail, seller, brand)
         List<Product> products = queryFactory
                 .selectFrom(product)
@@ -389,7 +415,7 @@ public class ProductQueryRepository {
                 .select(product.countDistinct())
                 .from(product)
                 .join(productCategory).on(product.id.eq(productCategory.product.id))
-                .where(productCategory.category.id.in(categoryIds))
+                .where(productCategory.category.id.in(productIds))
                 .fetchOne();
 
         return new PageImpl<>(content, pageable, total);
