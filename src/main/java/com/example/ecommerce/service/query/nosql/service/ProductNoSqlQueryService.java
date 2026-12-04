@@ -20,6 +20,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +40,10 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
+
+    private static final String ACTIVE_STATUS = "ACTIVE";
+    private static final int TOP_PRODUCT_LIMIT = 5;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +99,69 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        Query query = new Query(Criteria.where("status").is(ACTIVE_STATUS))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // rating 이 null 인 문서도 조회 대상에 포함되도록 null-safe 정렬 (nulls last)
+        Query query = new Query(Criteria.where("status").is(ACTIVE_STATUS))
+                .with(Sort.by(
+                        Sort.Order.desc("rating.count"),
+                        Sort.Order.desc("rating.average"),
+                        Sort.Order.desc("id")))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int perPage) {
+        int safePage = Math.max(page, 1);
+        int safePerPage = Math.max(perPage, 1);
+
+        Query countQuery = new Query(
+                Criteria.where("status").is(ACTIVE_STATUS)
+                        .and("categories.id").is(categoryId));
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(
+                Criteria.where("status").is(ACTIVE_STATUS)
+                        .and("categories.id").is(categoryId))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .skip((long) (safePage - 1) * safePerPage)
+                .limit(safePerPage);
+
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        List<ProductDto.ProductSummary> productSummaries = documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        int totalPages = (int) Math.ceil((double) totalItems / safePerPage);
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(safePage)
+                .perPage(safePerPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }
