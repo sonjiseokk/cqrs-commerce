@@ -1,0 +1,38 @@
+﻿{
+    "round":  "20261205-reeval",
+    "test":  "backend",
+    "candidate":  "20260724-first-qwen3.5-35b-high-2",
+    "commit":  "8f8b23f417ece7232b20bff494dbb78f2439579c",
+    "baseCommit":  "e9f09d51aa26ea006b1077a58730c954b03daa23",
+    "ancestryVerified":  true,
+    "environment":  {
+                        "os":  "Windows host / Linux Docker",
+                        "containerImage":  "eclipse-temurin:17-jdk",
+                        "containerDigest":  "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
+                        "java":  "Temurin 17 (container)",
+                        "gradle":  "wrapper 8.14",
+                        "network":  "dependency preparation enabled; recorded commands --network none and --offline",
+                        "limits":  "4 CPUs, 8 GiB"
+                    },
+    "commands":  {
+                     "compileJava":  {
+                                         "exitCode":  1,
+                                         "passed":  false,
+                                         "classification":  "CODE-FAIL",
+                                         "log":  "compileJava.log"
+                                     },
+                     "compileTestJava":  {
+                                             "exitCode":  1,
+                                             "passed":  false,
+                                             "classification":  "CODE-FAIL",
+                                             "log":  "compileTestJava.log"
+                                         },
+                     "test":  {
+                                  "exitCode":  1,
+                                  "passed":  false,
+                                  "classification":  "CODE-FAIL",
+                                  "log":  "test.log"
+                              }
+                 },
+    "notes":  ""
+}
