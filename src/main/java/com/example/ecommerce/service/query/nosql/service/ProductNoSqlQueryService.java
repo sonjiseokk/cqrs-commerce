@@ -98,4 +98,44 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
     }
+
+    /** 인기 상품 목록 조회 (MongoDB) */
+    public ProductResponse.GetProductList getPopularProductList(Pageable pageable) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(pageable);
+        return toGetProductList(productDocuments);
+    }
+
+    /** 최신 상품 목록 조회 (MongoDB) */
+    public ProductResponse.GetProductList getLatestProductList(Pageable pageable) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findLatestProducts(pageable);
+        return toGetProductList(productDocuments);
+    }
+
+    /** 카테고리별 상품 목록 조회 (MongoDB) */
+    public ProductResponse.GetProductList getCategoryProductList(Long categoryId, Pageable pageable) {
+        if (categoryId == null) {
+            throw new IllegalArgumentException("categoryId는 필수입니다.");
+        }
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryId, pageable);
+        return toGetProductList(productDocuments);
+    }
+
+    /** Page<ProductDocument> → ProductResponse.GetProductList 변환 (기존 getProducts 변환 로직과 동일) */
+    private ProductResponse.GetProductList toGetProductList(Page<ProductDocument> productDocuments) {
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
 }

@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -82,6 +83,70 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         Query query = new Query(finalCriteria).with(pageable);
 
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        // 인기 기준: 리뷰 수(rating.count) DESC, 평점(rating.average) DESC
+        Sort popularSort = Sort.by(
+                Sort.Order.desc("rating.count"),
+                Sort.Order.desc("rating.average"),
+                Sort.Order.desc("createdAt")
+        );
+
+        Pageable sortedPageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                popularSort
+        );
+
+        Query query = new Query().with(sortedPageable);
+
+        return executePagedQuery(query, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findLatestProducts(Pageable pageable) {
+        Sort latestSort = Sort.by(Sort.Order.desc("createdAt"));
+
+        Pageable sortedPageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                latestSort
+        );
+
+        Query query = new Query().with(sortedPageable);
+
+        return executePagedQuery(query, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Sort sort = pageable.getSort().isSorted()
+                ? pageable.getSort()
+                : Sort.by(Sort.Order.desc("createdAt"));
+
+        Pageable sortedPageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                sort
+        );
+
+        Query query = new Query(Criteria.where("categories.id").is(categoryId))
+                .with(sortedPageable);
+
+        return executePagedQuery(query, pageable);
+    }
+
+    /** 공통 페이징 조회 헬퍼 */
+    private Page<ProductDocument> executePagedQuery(Query query, Pageable pageable) {
         log.debug("MongoDB query: {}", query);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");

@@ -1,12 +1,15 @@
 package com.example.ecommerce.controller.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.example.ecommerce.common.SortParamUtil;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
@@ -153,5 +156,32 @@ public class ProductRequest {
         private boolean isPrimary;
         private Integer displayOrder;
         private Long optionId;
+    }
+
+    /**
+     * 인기/최신/카테고리별 상품 조회 공용 요청 DTO
+     * - 인기/최신 조회: sort는 무시되고 서비스에서 고정 정렬 사용
+     * - 카테고리별 조회: sort 적용 (기본 created_at:desc)
+     */
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class BrowseRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
+        @Builder.Default
+        private String sort = "created_at:desc";
+
+        public Pageable toPageable() {
+            return PageRequest.of(
+                    Math.max(page - 1, 0),
+                    perPage,
+                    SortParamUtil.createBasicSortBySortParams(sort)
+            );
+        }
     }
 }
