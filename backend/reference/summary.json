@@ -11,28 +11,30 @@
                         "containerDigest":  "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
                         "java":  "Temurin 17 (container)",
                         "gradle":  "wrapper 8.14",
-                        "network":  "dependency preparation enabled; recorded commands --network none and --offline",
-                        "limits":  "4 CPUs, 8 GiB"
+                        "network":  "online",
+                        "limits":  "4 CPUs, 8 GiB",
+                        "gradleUserHome":  "shared Docker volume reeval-20261205-gradle-online-final"
                     },
     "commands":  {
                      "compileJava":  {
                                          "exitCode":  0,
                                          "passed":  true,
-                                         "classification":  null,
+                                         "classification":  "PASS",
                                          "log":  "compileJava.log"
                                      },
                      "compileTestJava":  {
                                              "exitCode":  0,
                                              "passed":  true,
-                                             "classification":  null,
+                                             "classification":  "PASS",
                                              "log":  "compileTestJava.log"
                                          },
                      "test":  {
                                   "exitCode":  1,
                                   "passed":  false,
                                   "classification":  "SHARED-INFRA",
-                                  "log":  "test.log"
+                                  "log":  "test.log",
+                                  "rootCause":  "java.net.ConnectException at Net.java:-2"
                               }
                  },
-    "notes":  "test failure matches reference: PostgreSQL connection refused in EcommerceApplicationTests.contextLoads; classified SHARED-INFRA"
+    "notes":  ""
 }

@@ -11,8 +11,9 @@
                         "containerDigest":  "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
                         "java":  "Temurin 17 (container)",
                         "gradle":  "wrapper 8.14",
-                        "network":  "dependency preparation enabled; recorded commands --network none and --offline",
-                        "limits":  "4 CPUs, 8 GiB"
+                        "network":  "online",
+                        "limits":  "4 CPUs, 8 GiB",
+                        "gradleUserHome":  "shared Docker volume reeval-20261205-gradle-online-final"
                     },
     "commands":  {
                      "compileJava":  {
@@ -22,17 +23,18 @@
                                          "log":  "compileJava.log"
                                      },
                      "compileTestJava":  {
-                                             "exitCode":  1,
+                                             "exitCode":  null,
                                              "passed":  false,
-                                             "classification":  "CODE-FAIL",
+                                             "classification":  "NOT-RUN",
                                              "log":  "compileTestJava.log"
                                          },
                      "test":  {
-                                  "exitCode":  1,
+                                  "exitCode":  null,
                                   "passed":  false,
-                                  "classification":  "CODE-FAIL",
-                                  "log":  "test.log"
+                                  "classification":  "NOT-RUN",
+                                  "log":  "test.log",
+                                  "rootCause":  null
                               }
                  },
-    "notes":  ""
+    "notes":  "Built specified commit 9ed625f671995ac5895acd68e538c7178482baf9 unchanged."
 }
