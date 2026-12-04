@@ -74,4 +74,9 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId) {
+        return productQueryRepository.getProductsByCategory(categoryId);
+    }
 }
