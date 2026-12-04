@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -83,6 +84,44 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         Query query = new Query(finalCriteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("_id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // rating 필드가 없는 문서는 MongoDB 정렬에서 누락 필드가 최하위로 처리되므로 별도 null 처리가 필요 없다.
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(
+                        Sort.Order.desc("rating.count"),
+                        Sort.Order.desc("rating.average"),
+                        Sort.Order.desc("_id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("categories.id").is(categoryId),
+                Criteria.where("status").is("ACTIVE")
+        );
+
+        Query query = new Query(criteria).with(pageable);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
