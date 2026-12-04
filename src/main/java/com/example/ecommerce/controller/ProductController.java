@@ -5,15 +5,19 @@ import com.example.ecommerce.controller.dto.*;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +27,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -75,6 +80,63 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 상세 정보를 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/products/new
+     * <p>
+     * 최신 등록 상품 상위 5개를 조회합니다.
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/products/popular
+     * <p>
+     * 리뷰 수가 많은 상품 상위 5개를 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품을 페이징으로 조회합니다.
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        PaginationDto.PaginationRequest pagination = PaginationDto.PaginationRequest.builder()
+                .page(page)
+                .size(size)
+                .build();
+
+        ProductResponse.GetProductList response = productNoSqlQueryService.getProductsByCategory(categoryId, pagination);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품을 성공적으로 조회했습니다."
         ));
     }
 
