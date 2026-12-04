@@ -2,6 +2,7 @@ package com.example.ecommerce.service.query.nosql.service;
 
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
+import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -22,6 +23,7 @@ import java.util.List;
 public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
     private final MongoTemplate mongoTemplate;
+    private final ProductDocumentRepository productDocumentRepository;
 
     @Override
     public Page<ProductDocument> searchProductsByConditions(ProductQuery.ListProducts command) {
@@ -89,6 +91,21 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts() {
+        return productDocumentRepository.findTop5ByOrderByRatingCountDesc();
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts() {
+        return productDocumentRepository.findTop5ByOrderByCreatedAtDesc();
+    }
+
+    @Override
+    public List<ProductDocument> findProductsByCategory(Long categoryId) {
+        return productDocumentRepository.findByCategoryId(categoryId);
     }
 }
 

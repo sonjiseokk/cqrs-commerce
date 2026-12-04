@@ -91,11 +91,27 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        List<ProductDocument> productDocuments = productSearchOperations.findNewProducts();
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        List<ProductDocument> productDocuments = productSearchOperations.findPopularProducts();
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    public List<ProductDto.ProductSummary> getCategoryProducts(Long categoryId) {
+        List<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryId);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

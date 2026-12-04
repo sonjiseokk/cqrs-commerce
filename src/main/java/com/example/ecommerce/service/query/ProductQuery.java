@@ -36,4 +36,10 @@ public class ProductQuery {
     public static class GetProduct {
         private Long productId;
     }
+
+    @Data
+    @Builder
+    public static class GetCategoryProducts {
+        private Long categoryId;
+    }
 }

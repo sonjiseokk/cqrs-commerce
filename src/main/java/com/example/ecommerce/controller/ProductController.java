@@ -192,4 +192,52 @@ public class ProductController {
                 "상품 이미지가 성공적으로 삭제되었습니다."
         ));
     }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수를 기준으로 인기 있는 상품을 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> products = queryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "인기 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 등록일이 최신순으로 상품을 조회합니다.
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> products = queryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리의 상품을 조회합니다.
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getCategoryProducts(@PathVariable Long categoryId) {
+        List<ProductDto.ProductSummary> products = queryHandler.getCategoryProducts(categoryId);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "카테고리별 상품을 성공적으로 조회했습니다."
+        ));
+    }
 }
