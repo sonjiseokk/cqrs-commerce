@@ -75,6 +75,19 @@ public class ProductDMEHandler extends ProductDocumentModelEventHandler {
             document.setUpdatedAt(parseTimestampToLocalDateTime(data.get("updated_at")));
         }
 
+        // 인기 지표 필드 처리 (기본값 0)
+        if (data.containsKey("view_count")) {
+            document.setViewCount(getLongValue(data, "view_count"));
+        } else {
+            document.setViewCount(0L);
+        }
+
+        if (data.containsKey("sales_count")) {
+            document.setSalesCount(getLongValue(data, "sales_count"));
+        } else {
+            document.setSalesCount(0L);
+        }
+
         // 판매자 정보 설정
         if (data.containsKey("seller_id") && data.get("seller_id") != null) {
             Long sellerId = getLongValue(data, "seller_id");

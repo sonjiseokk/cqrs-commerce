@@ -74,4 +74,9 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, PaginationDto.PaginationRequest paginationRequest) {
+        throw new UnsupportedOperationException("카테고리별 조회는 NoSQL 서비스를 사용하세요");
+    }
 }
