@@ -24,13 +24,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int FEATURED_PRODUCT_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -91,11 +92,15 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return productSearchOperations.findLatestProducts(FEATURED_PRODUCT_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return productSearchOperations.findPopularProducts(FEATURED_PRODUCT_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

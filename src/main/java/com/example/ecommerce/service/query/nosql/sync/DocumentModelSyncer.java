@@ -26,6 +26,13 @@ public class DocumentModelSyncer {
     @KafkaListener(topics = {
             "product-events",
             "product-option-events",
+            "product-option-group-events",
+            "product-price-events",
+            "product-detail-events",
+            "product-image-events",
+            "product-category-events",
+            "product-tag-events",
+            "review-events",
             "seller-events",
             "brand-events",
             "tag-events",
