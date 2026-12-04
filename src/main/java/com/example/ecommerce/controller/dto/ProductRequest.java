@@ -1,6 +1,8 @@
 package com.example.ecommerce.controller.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -59,8 +61,16 @@ public class ProductRequest {
     @AllArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ListRequest {
+        @Min(1)
+        @Builder.Default
         private Integer page = 1;
+
+        @Min(1)
+        @Max(100)
+        @Builder.Default
         private Integer perPage = 10;
+
+        @Builder.Default
         private String sort = "created_at:desc";
         private String status;
         private BigDecimal minPrice;
