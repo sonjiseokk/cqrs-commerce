@@ -19,10 +19,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,11 +35,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int DEFAULT_LIMIT = 10;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final ProductDocumentRepository productDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +98,77 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getNewProducts(DEFAULT_LIMIT);
+    }
+
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        Pageable pageable = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "createdAt"));
+        List<ProductDocument> products = productDocumentRepository.findByOrderByCreatedAtDesc(pageable);
+        
+        return products.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(DEFAULT_LIMIT);
+    }
+
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        Pageable pageable = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "createdAt"));
+        
+        // 인기 점수 계산: viewCount * 1 + salesCount * 10 + rating.average * 100
+        List<ProductDocument> allProducts = productDocumentRepository.findAll(pageable).getContent();
+        
+        return allProducts.stream()
+                .map(product -> {
+                    long viewScore = product.getViewCount() != null ? product.getViewCount() : 0L;
+                    long salesScore = product.getSalesCount() != null ? product.getSalesCount() * 10L : 0L;
+                    double ratingScore = product.getRating() != null && product.getRating().getAverage() != null 
+                            ? product.getRating().getAverage() * 100L 
+                            : 0L;
+                    
+                    long popularityScore = viewScore + salesScore + (long) ratingScore;
+                    return new ProductWithScore(product, popularityScore);
+                })
+                .sorted(Comparator.comparingLong(ProductWithScore::getPopularityScore).reversed())
+                .limit(limit)
+                .map(ProductWithScore::getProduct)
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+    }
+
+    // 인기 점수 계산용 내부 클래스
+    private static class ProductWithScore {
+        private final ProductDocument product;
+        private final long popularityScore;
+
+        public ProductWithScore(ProductDocument product, long popularityScore) {
+            this.product = product;
+            this.popularityScore = popularityScore;
+        }
+
+        public ProductDocument getProduct() {
+            return product;
+        }
+
+        public long getPopularityScore() {
+            return popularityScore;
+        }
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId, int limit) {
+        if (categoryId == null) {
+            return List.of();
+        }
+
+        Pageable pageable = PageRequest.of(0, limit);
+        List<ProductDocument> products = productDocumentRepository.findByCategoriesId(categoryId, pageable);
+
+        return products.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 }

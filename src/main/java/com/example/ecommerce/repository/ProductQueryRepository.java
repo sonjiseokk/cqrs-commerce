@@ -669,4 +669,135 @@ public class ProductQueryRepository {
         return orders.toArray(new OrderSpecifier[0]);
     }
 
+    // 최신 상품 조회 (limit 파라미터 지원)
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        // 1. product 기본 조회 (price, detail, seller, brand)
+        List<Product> products = queryFactory
+                .selectFrom(product)
+                .leftJoin(product.price, productPrice).fetchJoin()
+                .leftJoin(product.detail, productDetail).fetchJoin()
+                .leftJoin(product.seller, seller).fetchJoin()
+                .leftJoin(product.brand, brand).fetchJoin()
+                .orderBy(product.createdAt.desc(), product.id.desc())
+                .limit(limit)
+                .fetch();
+
+        return buildProductSummaries(products);
+    }
+
+    // 인기 상품 조회 (limit 파라미터 지원)
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        // 1. 상위 N 개의 리뷰 많은 productIds 조회
+        List<Long> productIds = queryFactory
+                .select(review.product.id)
+                .from(review)
+                .groupBy(review.product.id)
+                .orderBy(review.count().desc())
+                .limit(limit)
+                .fetch();
+
+        if (productIds.isEmpty()) return List.of();
+
+        // 2. 실제 Product 조회
+        List<Product> products = queryFactory.select(product)
+                .from(product)
+                .where(product.id.in(productIds))
+                .fetch();
+
+        return buildProductSummaries(products);
+    }
+
+    // 카테고리별 상품 조회
+    public List<ProductDto.ProductSummary> findByCategoryId(Long categoryId, Pageable pageable) {
+        if (categoryId == null) {
+            return List.of();
+        }
+
+        // 1. 카테고리 ID 로 Product 조회
+        List<Product> products = queryFactory
+                .selectFrom(product)
+                .leftJoin(product.price, productPrice).fetchJoin()
+                .leftJoin(product.detail, productDetail).fetchJoin()
+                .leftJoin(product.seller, seller).fetchJoin()
+                .leftJoin(product.brand, brand).fetchJoin()
+                .leftJoin(product.categories, productCategory)
+                .where(productCategory.category.id.eq(categoryId))
+                .orderBy(product.createdAt.desc())
+                .offset(pageable.getOffset())
+                .limit(pageable.getPageSize())
+                .fetch();
+
+        return buildProductSummaries(products);
+    }
+
+    // Product 목록을 ProductSummary 로 변환하는 공통 메서드
+    private List<ProductDto.ProductSummary> buildProductSummaries(List<Product> products) {
+        if (products.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> productIds = products.stream().map(Product::getId).toList();
+
+        // 리뷰 조회
+        List<Review> reviews = queryFactory
+                .selectFrom(review)
+                .where(review.product.id.in(productIds))
+                .fetch();
+        Map<Long, List<Review>> reviewMap = reviews.stream()
+                .collect(Collectors.groupingBy(r -> r.getProduct().getId()));
+
+        // 이미지 조회
+        List<ProductImage> productImages = queryFactory
+                .selectFrom(productImage)
+                .where(productImage.product.id.in(productIds))
+                .orderBy(productImage.displayOrder.asc())
+                .fetch();
+        Map<Long, ProductImage> imageMap = productImages.stream()
+                .collect(Collectors.groupingBy(
+                        img -> img.getProduct().getId(),
+                        Collectors.collectingAndThen(Collectors.toList(), imgs ->
+                                imgs.stream()
+                                        .filter(ProductImage::isPrimary)
+                                        .findFirst()
+                                        .orElse(imgs.get(0))
+                        )
+                ));
+
+        return products.stream()
+                .map(p -> {
+                    List<Review> productReviews = reviewMap.getOrDefault(p.getId(), List.of());
+                    double avgRating = productReviews.stream().mapToDouble(Review::getRating).average().orElse(0.0);
+                    int reviewCount = productReviews.size();
+                    ProductImage image = imageMap.get(p.getId());
+
+                    return ProductDto.ProductSummary.builder()
+                            .id(p.getId())
+                            .name(p.getName())
+                            .slug(p.getSlug())
+                            .shortDescription(p.getShortDescription())
+                            .basePrice(p.getPrice().getBasePrice())
+                            .salePrice(p.getPrice().getSalePrice())
+                            .currency(p.getPrice().getCurrency())
+                            .primaryImage(image != null ? ProductDto.ImageSummary.builder()
+                                    .url(image.getUrl())
+                                    .altText(image.getAltText())
+                                    .build() : null)
+                            .brand(ProductDto.BrandSummary.builder()
+                                    .id(p.getBrand().getId())
+                                    .name(p.getBrand().getName())
+                                    .build())
+                            .seller(ProductDto.SellerSummary.builder()
+                                    .id(p.getSeller().getId())
+                                    .name(p.getSeller().getName())
+                                    .build())
+                            .rating(avgRating)
+                            .reviewCount(reviewCount)
+                            .inStock(p.getStatus() == ProductStatus.ACTIVE)
+                            .status(p.getStatus().name())
+                            .createdAt(p.getCreatedAt())
+                            .build();
+                })
+                .toList();
+    }
+
 }

@@ -15,6 +15,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Slf4j
 @RequestMapping("/api/v1/products")
@@ -190,6 +192,68 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/products/popular
+     * <p>
+     * 조회 수, 판매량, 평가 점수를 기반으로 인기 있는 상품을 조회합니다.
+     *
+     * @param limit 조회할 개수 (기본값: 10)
+     * @return 인기 상품 목록
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> products = queryHandler.getPopularProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "인기 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/products/latest
+     * <p>
+     * 등록일 기준 최신 상품을 조회합니다.
+     *
+     * @param limit 조회할 개수 (기본값: 10)
+     * @return 최신 상품 목록
+     */
+    @GetMapping("/latest")
+    public ResponseEntity<ApiResponse<?>> getLatestProducts(
+            @RequestParam(defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> products = queryHandler.getNewProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품을 조회합니다.
+     *
+     * @param categoryId 카테고리 ID
+     * @param limit 조회할 개수 (기본값: 10)
+     * @return 카테고리별 상품 목록
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> products = queryHandler.getProductsByCategory(categoryId, limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                products,
+                "카테고리별 상품을 성공적으로 조회했습니다."
         ));
     }
 }

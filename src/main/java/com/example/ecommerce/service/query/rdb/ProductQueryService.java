@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -73,5 +75,24 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        return productQueryRepository.getNewProducts(limit);
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        return productQueryRepository.getPopularProducts(limit);
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId, int limit) {
+        if (categoryId == null) {
+            return List.of();
+        }
+        PageRequest pageable = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "createdAt"));
+        return productQueryRepository.findByCategoryId(categoryId, pageable);
     }
 }
