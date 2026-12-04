@@ -19,7 +19,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -97,5 +99,80 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getPopularProducts(ProductQuery.ListPopularProducts query) {
+        Pageable pageable = buildPageable(query.getPagination(), "rating.count", Sort.Direction.DESC);
+
+        Page<ProductDocument> productDocuments = productSearchOperations.searchPopularProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getLatestProducts(ProductQuery.ListLatestProducts query) {
+        Pageable pageable = buildPageable(query.getPagination(), "createdAt", Sort.Direction.DESC);
+
+        Page<ProductDocument> productDocuments = productSearchOperations.searchLatestProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.ListProductsByCategory query) {
+        Pageable pageable = buildPageable(query.getPagination(), "createdAt", Sort.Direction.DESC);
+
+        Page<ProductDocument> productDocuments = productSearchOperations.searchProductsByCategory(
+                query.getCategoryId(), pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private Pageable buildPageable(PaginationDto.PaginationRequest pagination, String defaultSortField, Sort.Direction defaultDirection) {
+        if (pagination == null) {
+            return PageRequest.of(0, 10, Sort.by(defaultDirection, defaultSortField));
+        }
+        return PageRequest.of(
+                pagination.getPage() - 1,
+                pagination.getSize(),
+                Sort.by(defaultDirection, defaultSortField)
+        );
+    }
+
+    private PaginationDto.PaginationInfo buildPaginationInfo(Page<ProductDocument> page) {
+        return PaginationDto.PaginationInfo.builder()
+                .totalItems((int) page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .currentPage(page.getNumber() + 1)
+                .perPage(page.getNumberOfElements())
+                .build();
     }
 }
