@@ -13,18 +13,14 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
-import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -48,7 +44,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
         long totalItems = productDocuments.getTotalElements();
         int totalPages = productDocuments.getTotalPages();
         int currentPage = productDocuments.getNumber() + 1;
-        int perPage = productDocuments.getNumberOfElements();
+        int perPage = productDocuments.getSize();
 
         PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
                 .totalItems((int) totalItems)
@@ -91,11 +87,55 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getLatestProducts(5);
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(5);
+    }
+
+    public List<ProductDto.ProductSummary> getLatestProducts(int limit) {
+        validateLimit(limit);
+        return toProductSummaries(productSearchOperations.findLatestProducts(limit));
+    }
+
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        validateLimit(limit);
+        return toProductSummaries(productSearchOperations.findPopularProducts(limit));
+    }
+
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId,
+                                                                PaginationDto.PaginationRequest pagination) {
+        Page<ProductDocument> products = productSearchOperations.findProductsByCategory(
+                categoryId,
+                pagination.toPageable());
+        return toProductListResponse(products);
+    }
+
+    private List<ProductDto.ProductSummary> toProductSummaries(List<ProductDocument> products) {
+        return products.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    private ProductResponse.GetProductList toProductListResponse(Page<ProductDocument> products) {
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) products.getTotalElements())
+                .totalPages(products.getTotalPages())
+                .currentPage(products.getNumber() + 1)
+                .perPage(products.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(toProductSummaries(products.getContent()))
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private void validateLimit(int limit) {
+        if (limit < 1 || limit > 100) {
+            throw new IllegalArgumentException("limit must be between 1 and 100");
+        }
     }
 }

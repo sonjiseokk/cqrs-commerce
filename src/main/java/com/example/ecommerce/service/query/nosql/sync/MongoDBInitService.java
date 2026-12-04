@@ -40,6 +40,22 @@ public class MongoDBInitService {
             mongoTemplate.createCollection(ProductDocument.class);
             log.info("Created products collection");
         }
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index()
+                        .on("createdAt", Sort.Direction.DESC)
+                        .on("_id", Sort.Direction.DESC)
+                        .named("product_latest_idx"));
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index()
+                        .on("rating.count", Sort.Direction.DESC)
+                        .on("rating.average", Sort.Direction.DESC)
+                        .on("_id", Sort.Direction.DESC)
+                        .named("product_popular_idx"));
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index()
+                        .on("categories.id", Sort.Direction.ASC)
+                        .on("createdAt", Sort.Direction.DESC)
+                        .named("product_category_idx"));
     }
 
     private void initSellerCollection() {
