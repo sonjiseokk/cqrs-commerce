@@ -286,6 +286,141 @@ Authorization: Bearer {token}
 }
 ```
 
+### 인기 상품 목록 조회
+
+**GET /api/v1/products/popular**
+
+인기 상품 목록을 조회합니다. NoSQL(MongoDB)에서 조회하며, **리뷰 수(`rating.count`) 내림차순**으로 정렬됩니다.
+
+- 정렬은 고정되어 있어 `sort` 파라미터를 받지 않습니다.
+- 리뷰가 없는 상품(`rating.count`가 1 미만)은 목록에서 제외됩니다.
+- 삭제된 상품(`status = DELETED`)은 제외됩니다.
+- RDB로 최초 저장 후 CDC(Kafka)를 통해 MongoDB에 동기화되므로, **이벤트추얼 컨시스턴시**입니다 (RDB 쓰기 직후에는 반영 지연 가능).
+
+**요청 파라미터**
+```
+?page=1&perPage=10
+```
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| page | int | 아니오 (기본값: 1) | 페이지 번호 (1-based) |
+| perPage | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
+
+**응답 모델 (성공 - 200 OK)**
+
+`data.items`는 상품 목록 조회와 동일한 `ProductSummary` 배열이며, `data.pagination`은 공통 페이지네이션 형식입니다.
+
+```json
+{
+ "success": true,
+ "data": {
+  "items": [
+    {
+      "id": 123,
+      "name": "슈퍼 편안한 소파",
+      "slug": "super-comfortable-sofa",
+      "short_description": "최고급 소재로 만든 편안한 소파",
+      "base_price": 599000,
+      "sale_price": 499000,
+      "currency": "KRW",
+      "primary_image": {
+        "url": "https://example.com/images/sofa1.jpg",
+        "alt_text": "브라운 소파 정면"
+      },
+      "brand": {
+        "id": 2,
+        "name": "편안가구"
+      },
+      "seller": {
+        "id": 1,
+        "name": "홈퍼니처"
+      },
+      "rating": 4.7,
+      "review_count": 128,
+      "in_stock": true,
+      "status": "ACTIVE",
+      "created_at": "2025-04-10T09:30:00Z"
+    }
+  ],
+  "pagination": {
+    "total_items": 128,
+    "total_pages": 13,
+    "current_page": 1,
+    "per_page": 10
+  }
+ },
+ "message": "인기 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 최신 상품 목록 조회
+
+**GET /api/v1/products/new**
+
+최신 상품 목록을 조회합니다. NoSQL(MongoDB)에서 조회하며, **생성일(`createdAt`) 내림차순**으로 정렬됩니다.
+
+- 정렬은 고정되어 있어 `sort` 파라미터를 받지 않습니다.
+- 삭제된 상품(`status = DELETED`)은 제외됩니다.
+- RDB로 최초 저장 후 CDC(Kafka)를 통해 MongoDB에 동기화되므로, **이벤트추얼 컨시스턴시**입니다 (RDB 쓰기 직후에는 반영 지연 가능).
+
+**요청 파라미터**
+```
+?page=1&perPage=10
+```
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| page | int | 아니오 (기본값: 1) | 페이지 번호 (1-based) |
+| perPage | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
+
+**응답 모델 (성공 - 200 OK)**
+
+`data.items`는 상품 목록 조회와 동일한 `ProductSummary` 배열이며, `data.pagination`은 공통 페이지네이션 형식입니다.
+
+```json
+{
+ "success": true,
+ "data": {
+  "items": [
+    {
+      "id": 456,
+      "name": "미니 책상",
+      "slug": "mini-desk",
+      "short_description": "작은 공간에 딱 맞는 미니 책상",
+      "base_price": 129000,
+      "sale_price": null,
+      "currency": "KRW",
+      "primary_image": {
+        "url": "https://example.com/images/desk1.jpg",
+        "alt_text": "미니 책상 정면"
+      },
+      "brand": {
+        "id": 3,
+        "name": "우드스토리"
+      },
+      "seller": {
+        "id": 1,
+        "name": "홈퍼니처"
+      },
+      "rating": null,
+      "review_count": null,
+      "in_stock": true,
+      "status": "ACTIVE",
+      "created_at": "2025-04-12T15:20:00Z"
+    }
+  ],
+  "pagination": {
+    "total_items": 56,
+    "total_pages": 6,
+    "current_page": 1,
+    "per_page": 10
+  }
+ },
+ "message": "최신 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
 ### 상품 상세 조회
 
 **GET /api/products/{id}**
@@ -787,9 +922,15 @@ Authorization: Bearer {token}
 
 ### 특정 카테고리의 상품 목록 조회
 
-**GET /api/categories/{id}/products**
+**GET /api/v1/categories/{categoryId}/products**
 
 특정 카테고리에 속한 상품 목록을 조회합니다.
+
+> **NoSQL(MongoDB) 기반 조회**
+> - RDB에서 최초 저장 후 CDC(Kafka)를 통해 MongoDB에 동기화되므로 **이벤트추얼 컨시스턴시**입니다 (RDB 쓰기 직후에는 반영 지연 가능).
+> - `includeSubcategories=true`일 때 요청 카테고리를 포함해 **전체 하위 서브트리**(직계 1레벨이 아닌 모든 레벨)의 상품을 조회합니다.
+> - 카테고리 ID가 존재하지 않으면 **404 RESOURCE_NOT_FOUND**를 반환합니다.
+> - **Breaking change**: 기존 `size` 파라미터를 `perPage`로 표준화했습니다. `size`를 사용하던 클라이언트는 기본값(10)으로 동작합니다.
 
 **요청 파라미터**
 ```
@@ -798,10 +939,10 @@ Authorization: Bearer {token}
 
 | 파라미터 | 타입 | 필수 여부 | 설명 |
 |---------|------|----------|------|
-| page | int | 아니오 (기본값: 1) | 페이지 번호 |
+| page | int | 아니오 (기본값: 1) | 페이지 번호 (1-based) |
 | perPage | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
-| sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc} |
-| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 |
+| sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc}. 허용 필드: `created_at`, `price`(기본가 기준), `name` — 그 외 필드는 400 |
+| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 (true일 때 전체 서브트리 포함) |
 
 **응답 모델 (성공 - 200 OK)**
 ```json

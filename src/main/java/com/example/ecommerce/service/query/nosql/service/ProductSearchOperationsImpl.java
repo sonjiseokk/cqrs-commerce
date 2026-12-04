@@ -90,5 +90,50 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         return new PageImpl<>(content, pageable, totalItems);
     }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        // 인기 지표: 리뷰 수(rating.count) — 리뷰 없는 상품은 제외, DELETED도 제외
+        Query query = new Query(
+                Criteria.where("status").ne("DELETED")
+                        .and("rating.count").gte(1)
+        ).with(pageable);
+
+        log.debug("MongoDB popular products query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findNewProducts(Pageable pageable) {
+        Query query = new Query(
+                Criteria.where("status").ne("DELETED")
+        ).with(pageable);
+
+        log.debug("MongoDB new products query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Query query = new Query(
+                Criteria.where("status").ne("DELETED")
+                        .and("categories.id").in(categoryIds)
+        ).with(pageable);
+
+        log.debug("MongoDB category products query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
 }
 

@@ -6,6 +6,7 @@ import com.example.ecommerce.controller.dto.ProductResponse;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
+import com.example.ecommerce.service.query.ProductNoSqlQueryHandler;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
@@ -19,7 +20,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,7 +33,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ProductNoSqlQueryService implements ProductQueryHandler {
+public class ProductNoSqlQueryService implements ProductQueryHandler, ProductNoSqlQueryHandler {
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -41,26 +44,35 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
         Page<ProductDocument> productDocuments = productSearchOperations.searchProductsByConditions(query);
 
-        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
-                .map(productNoSqlMapper::toProductSummaryDto)
-                .toList();
+        return toGetProductList(productDocuments);
+    }
 
-        long totalItems = productDocuments.getTotalElements();
-        int totalPages = productDocuments.getTotalPages();
-        int currentPage = productDocuments.getNumber() + 1;
-        int perPage = productDocuments.getNumberOfElements();
+    @Override
+    public ProductResponse.GetProductList getPopularProductList(PaginationDto.PaginationRequest request) {
+        // 정렬 고정: 리뷰 수(rating.count) 내림차순, 동점이면 id 내림차순 (요청 sort 무시)
+        Pageable pageable = PageRequest.of(
+                request.getPage() - 1,
+                request.getSize(),
+                Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id"))
+        );
 
-        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
-                .totalItems((int) totalItems)
-                .totalPages(totalPages)
-                .currentPage(currentPage)
-                .perPage(perPage)
-                .build();
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(pageable);
 
-        return ProductResponse.GetProductList.builder()
-                .items(productSummaries)
-                .pagination(paginationInfo)
-                .build();
+        return toGetProductList(productDocuments);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getNewProductList(PaginationDto.PaginationRequest request) {
+        // 정렬 고정: 생성일(createdAt) 내림차순, 동점이면 id 내림차순 (요청 sort 무시)
+        Pageable pageable = PageRequest.of(
+                request.getPage() - 1,
+                request.getSize(),
+                Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))
+        );
+
+        Page<ProductDocument> productDocuments = productSearchOperations.findNewProducts(pageable);
+
+        return toGetProductList(productDocuments);
     }
 
     @Override
@@ -97,5 +109,31 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
+    }
+
+    // -------------------------------------------------------------------------
+    // Helper
+    // -------------------------------------------------------------------------
+
+    /**
+     * Page&lt;ProductDocument&gt; → GetProductList 응답 공통 빌더
+     * (currentPage 1-based, perPage는 요청 페이지 사이즈)
+     */
+    private ProductResponse.GetProductList toGetProductList(Page<ProductDocument> productDocuments) {
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.getContent().stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }
