@@ -11,9 +11,12 @@ import com.example.ecommerce.service.query.ProductQueryHandler;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +26,9 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+
+    @Qualifier("noSqlProductQuery")
+    private final ProductQueryHandler noSqlQueryHandler;
 
     /**
      * 상품 등록
@@ -190,6 +196,38 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최신 등록 순으로 상품을 조회합니다. (NoSql)
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = noSqlQueryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 평점 순으로 인기 상품을 조회합니다. (NoSql)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = noSqlQueryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 }

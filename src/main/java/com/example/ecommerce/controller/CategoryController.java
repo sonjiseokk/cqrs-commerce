@@ -8,6 +8,7 @@ import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.CategoryQueryHandler;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/categories")
 public class CategoryController {
+    @Qualifier("noSqlCategoryQuery")
     private final CategoryQueryHandler categoryQueryHandler;
     private final CategoryRequestMapper categoryRequestMapper;
 
