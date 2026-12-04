@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -86,6 +87,35 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "createdAt"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Criteria criteria = Criteria.where("categories.id").in(categoryIds);
+        Query query = new Query(criteria).with(pageable);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);

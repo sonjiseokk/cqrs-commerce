@@ -5,6 +5,8 @@ import com.example.ecommerce.service.dto.ProductDto;
 
 import java.util.List;
 
+import static com.example.ecommerce.service.query.CategoryQuery.CategoryProducts;
+
 public interface ProductQueryHandler {
     ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query);
 
@@ -13,4 +15,6 @@ public interface ProductQueryHandler {
     List<ProductDto.ProductSummary> getNewProducts();
 
     List<ProductDto.ProductSummary> getPopularProducts();
+
+    ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query);
 }

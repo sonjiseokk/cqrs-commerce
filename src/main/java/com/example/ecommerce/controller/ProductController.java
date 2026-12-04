@@ -5,7 +5,9 @@ import com.example.ecommerce.controller.dto.*;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import jakarta.validation.Valid;
@@ -14,6 +16,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -190,6 +194,64 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최신 등록 상품을 조회합니다.
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 인기 상품을 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품을 조회합니다.
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getCategoryProducts(
+            @PathVariable Long categoryId,
+            @RequestParam(required = false, defaultValue = "true") boolean includeSubCategories,
+            @ModelAttribute PaginationDto.PaginationRequest request) {
+
+        CategoryQuery.CategoryProducts query = CategoryQuery.CategoryProducts.builder()
+                .categoryId(categoryId)
+                .includeSubCategories(includeSubCategories)
+                .request(request)
+                .build();
+
+        ProductResponse.CategoryProducts response = queryHandler.getCategoryProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품을 성공적으로 조회했습니다."
         ));
     }
 }

@@ -8,6 +8,8 @@ import com.example.ecommerce.repository.ProductRepository;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
+import com.example.ecommerce.service.query.CategoryQueryHandler;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +31,7 @@ public class ProductQueryService implements ProductQueryHandler {
     private final ProductQueryRepository queryRepository;
     private final ProductMapper productMapper;
     private final ProductQueryRepository productQueryRepository;
+    private final CategoryQueryHandler categoryQueryHandler;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -73,5 +76,10 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query) {
+        return categoryQueryHandler.getCategoryProducts(query);
     }
 }
