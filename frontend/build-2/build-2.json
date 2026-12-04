@@ -1,0 +1,564 @@
+{
+  "candidate": "build-2",
+  "harnessVersion": "45-v2-event-contract-1",
+  "candidateRoot": "C:\\Workspace\\Model-Test-ITCEN\\20261204-glm5.3-flash-orig/work/frontend/build-2",
+  "generatedAt": "2026-12-04T03:19:31.709Z",
+  "tests": [
+    {
+      "id": "E1",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": false
+        }
+      ],
+      "observations": [
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": null,
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "regressions": [],
+      "errors": [
+        "ReferenceError: defineProps is not defined",
+        "TypeError: Cannot read properties of undefined (reading 'length')",
+        "TypeError: Cannot read properties of undefined (reading 'length')"
+      ],
+      "diagnosticStatus": "PRECONDITION-FAIL",
+      "failure": {
+        "message": "PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered",
+        "stack": "Error: PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered\n    at precondition (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:52:18)\n    at waitFor (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:64:3)\n    at mountFresh (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:150:3)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:220:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E2",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": false
+        }
+      ],
+      "observations": [
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": null,
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "regressions": [],
+      "errors": [
+        "ReferenceError: defineProps is not defined",
+        "TypeError: Cannot read properties of undefined (reading 'length')",
+        "TypeError: Cannot read properties of undefined (reading 'length')"
+      ],
+      "diagnosticStatus": "PRECONDITION-FAIL",
+      "failure": {
+        "message": "PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered",
+        "stack": "Error: PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered\n    at precondition (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:52:18)\n    at waitFor (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:64:3)\n    at mountFresh (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:150:3)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:220:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E3",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": false
+        }
+      ],
+      "observations": [
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": null,
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "regressions": [],
+      "errors": [
+        "ReferenceError: defineProps is not defined",
+        "TypeError: Cannot read properties of undefined (reading 'length')",
+        "TypeError: Cannot read properties of undefined (reading 'length')"
+      ],
+      "diagnosticStatus": "PRECONDITION-FAIL",
+      "failure": {
+        "message": "PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered",
+        "stack": "Error: PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered\n    at precondition (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:52:18)\n    at waitFor (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:64:3)\n    at mountFresh (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:150:3)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:220:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E4",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": false
+        }
+      ],
+      "observations": [
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": null,
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "regressions": [],
+      "errors": [
+        "ReferenceError: defineProps is not defined",
+        "TypeError: Cannot read properties of undefined (reading 'length')",
+        "TypeError: Cannot read properties of undefined (reading 'length')"
+      ],
+      "diagnosticStatus": "PRECONDITION-FAIL",
+      "failure": {
+        "message": "PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered",
+        "stack": "Error: PRECONDITION-CONTRACT: actual OrdersView first list fetch rendered\n    at precondition (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:52:18)\n    at waitFor (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:64:3)\n    at mountFresh (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:150:3)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts:220:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+    "test":  "frontend",
+    "candidate":  "build-1",
+    "commit":  "3de634f914fcfa1f41228a1473415fb9797ab142",
+    "ancestryVerified":  true,
+    "commands":  [
+                     {
+                         "command":  "pnpm check",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "check.log"
+                     },
+                     {
+                         "command":  "pnpm typecheck",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "typecheck.log"
+                     },
+                     {
+                         "command":  "pnpm test:unit",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "unit.log"
+                     },
+                     {
+                         "command":  "pnpm build",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "build.log"
+                     },
+                     {
+                         "command":  "private Playwright baseline",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "baseline.log"
+                     },
+                     {
+                         "command":  "private Playwright benchmark",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "benchmark.log"
+                     }
+                 ],
+    "tests":  [
+                  {
+                      "name":  "baseline-B1",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B2",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B3",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B4",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B5",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B6",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B7",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "baseline-B8",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "benchmark-1",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "benchmark-2",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "benchmark-3",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "benchmark-4",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "C1",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "U1",
+                      "status":  "CONTRACT-FAIL",
+                      "classification":  "CONTRACT-FAIL"
+                  },
+                  {
+                      "name":  "U2",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "S1",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "S2",
+                      "status":  "PASS",
+                      "classification":  "PASS"
+                  },
+                  {
+                      "name":  "E1",
+                      "status":  "CONTRACT-FAIL",
+                      "classification":  "CONTRACT-FAIL"
+                  },
+                  {
+                      "name":  "E2",
+                      "status":  "CONTRACT-FAIL",
+                      "classification":  "CONTRACT-FAIL"
+                  },
+                  {
+                      "name":  "E3",
+                      "status":  "CONTRACT-FAIL",
+                      "classification":  "CONTRACT-FAIL"
+                  },
+                  {
+                      "name":  "E4",
+                      "status":  "CONTRACT-FAIL",
+                      "classification":  "CONTRACT-FAIL"
+                  }
+              ],
+    "failureClassification":  "CONTRACT-FAIL",
+    "tools":  {
+                  "node":  "22.19.0",
+                  "pnpm":  "10.14.0",
+                  "playwright":  "1.61.1",
+                  "chrome":  "158.0.8127.108"
+              }
+}

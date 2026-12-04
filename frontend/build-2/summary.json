@@ -1,0 +1,164 @@
+{
+    "test":  "frontend",
+    "candidate":  "build-2",
+    "commit":  "f088c464bba52538a34702e0593236ad84c8412d",
+    "ancestryVerified":  true,
+    "commands":  [
+                     {
+                         "command":  "pnpm check",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "check.log"
+                     },
+                     {
+                         "command":  "pnpm typecheck",
+                         "exitCode":  2,
+                         "passed":  false,
+                         "classification":  "CODE-FAIL",
+                         "log":  "typecheck.log"
+                     },
+                     {
+                         "command":  "pnpm test:unit",
+                         "exitCode":  0,
+                         "passed":  true,
+                         "classification":  "PASS",
+                         "log":  "unit.log"
+                     },
+                     {
+                         "command":  "pnpm build",
+                         "exitCode":  2,
+                         "passed":  false,
+                         "classification":  "CODE-FAIL",
+                         "log":  "build.log"
+                     },
+                     {
+                         "command":  "private Playwright baseline",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "NOT-RUN",
+                         "log":  "baseline.log"
+                     },
+                     {
+                         "command":  "private Playwright benchmark",
+                         "exitCode":  1,
+                         "passed":  false,
+                         "classification":  "NOT-RUN",
+                         "log":  "benchmark.log"
+                     }
+                 ],
+    "tests":  [
+                  {
+                      "name":  "baseline-B1",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B2",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B3",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B4",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B5",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B6",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B7",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "baseline-B8",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "benchmark-1",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "benchmark-2",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "benchmark-3",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "benchmark-4",
+                      "status":  "NOT-RUN",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "C1",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "U1",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "U2",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "S1",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "S2",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "E1",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "E2",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "E3",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  },
+                  {
+                      "name":  "E4",
+                      "status":  "HARNESS-ERROR",
+                      "classification":  "NOT-RUN"
+                  }
+              ],
+    "failureClassification":  "CODE-FAIL",
+    "tools":  {
+                  "node":  "22.19.0",
+                  "pnpm":  "10.14.0",
+                  "playwright":  "1.61.1",
+                  "chrome":  "158.0.8127.108"
+              }
+}

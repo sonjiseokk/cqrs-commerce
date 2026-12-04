@@ -1,0 +1,11 @@
+{
+  "candidate": "build-3",
+  "reason": "failed",
+  "unhandledErrors": [],
+  "suiteErrors": [
+    {
+      "file": "C:/Workspace/Model-Test-ITCEN/20261204-glm5.3-flash-orig/evaluator/runtime/adversarial.test.ts",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+COMMAND: C:\Workspace\Model-Test-ITCEN\20261204-glm5.3-flash-orig\evaluator\tools\node-v22.19.0-win-x64\node.EXE C:\Workspace\Model-Test-ITCEN\20261204-glm5.3-flash-orig\evaluator\runtime\browser-probe.cjs reference http://127.0.0.1:4390 C:\Workspace\Model-Test-ITCEN\20261204-glm5.3-flash-orig\evaluator\qa\browser\reference.json
+C1 CONTRACT-FAIL
+U1 CONTRACT-FAIL
+U2 CONTRACT-FAIL
+S1 PASS
+S2 CONTRACT-FAIL
