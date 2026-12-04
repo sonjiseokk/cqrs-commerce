@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -81,6 +82,60 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         }
 
         Query query = new Query(finalCriteria).with(pageable);
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // soft delete 제외 + 리뷰가 있는 상품만 (rating이 null이면 desc 정렬 위치가 불확실)
+        Query query = new Query(new Criteria()
+                .andOperator(
+                        Criteria.where("status").ne("DELETED"),
+                        Criteria.where("rating.count").gt(0)
+                ));
+        query.with(Sort.by(
+                Sort.Order.desc("rating.count"),
+                Sort.Order.desc("createdAt")));
+        query.limit(limit);
+
+        log.debug("MongoDB query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query(Criteria.where("status").ne("DELETED"));
+        query.with(Sort.by(
+                Sort.Order.desc("createdAt"),
+                Sort.Order.desc("id")));
+        query.limit(limit);
+
+        log.debug("MongoDB query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        if (categoryIds == null || categoryIds.isEmpty()) {
+            return new PageImpl<>(List.of(), pageable, 0);
+        }
+
+        Criteria criteria = new Criteria()
+                .andOperator(
+                        Criteria.where("status").ne("DELETED"),
+                        Criteria.where("categories.id").in(categoryIds)
+                );
+
+        Query query = new Query(criteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
 
