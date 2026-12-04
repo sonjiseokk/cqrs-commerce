@@ -3,16 +3,21 @@ package com.example.ecommerce.service.query.nosql.service;
 
 import com.example.ecommerce.common.ResourceNotFoundException;
 import com.example.ecommerce.controller.dto.ProductResponse;
+import com.example.ecommerce.service.dto.CategoryDto;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
+import com.example.ecommerce.service.query.ProductNoSqlQueryHandler;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -30,12 +36,13 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ProductNoSqlQueryService implements ProductQueryHandler {
+public class ProductNoSqlQueryService implements ProductQueryHandler, ProductNoSqlQueryHandler {
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +98,103 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getNewProducts(5);
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(5);
+    }
+
+    // ------------------------- NoSQL 전용 조회 (ProductNoSqlQueryHandler) -------------------------
+
+    @Override
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        int safeLimit = Math.min(Math.max(limit, 1), 50);
+
+        List<ProductDocument> documents = productSearchOperations.findPopularProducts(safeLimit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        int safeLimit = Math.min(Math.max(limit, 1), 50);
+
+        List<ProductDocument> documents = productSearchOperations.findNewProducts(safeLimit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query) {
+        Long categoryId = query.getCategoryId();
+
+        // 카테고리 존재 확인
+        CategoryDocument categoryDocument = categoryDocumentRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException("category", categoryId));
+
+        // 하위 카테고리 ID 수집 (BFS)
+        List<Long> categoryIds = collectAllCategoryIds(categoryId, query.isIncludeSubCategories());
+
+        // 상품 조회
+        Pageable pageable = query.getRequest().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryIds, pageable);
+
+        // DTO 변환
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        // 페이징 정보
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        // 카테고리 정보
+        CategoryDto.Detail categoryDetail = productNoSqlMapper.toCategoryDetailDto(categoryDocument);
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(categoryDetail)
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    // -----------------------------------------Helper Method----------------------------------------------
+
+    /**
+     * BFS로 부모 카테고리 + 모든 하위 카테고리 ID를 수집.
+     * CategoryDocument.children은 1단계만 저장하므로 parent.id 기반 반복 조회로 전체 후손을 수집한다.
+     */
+    private List<Long> collectAllCategoryIds(Long rootCategoryId, boolean includeSubCategories) {
+        if (!includeSubCategories) {
+            return List.of(rootCategoryId);
+        }
+
+        List<Long> allIds = new ArrayList<>();
+        allIds.add(rootCategoryId);
+
+        List<Long> currentLevel = List.of(rootCategoryId);
+        while (!currentLevel.isEmpty()) {
+            List<CategoryDocument> children = categoryDocumentRepository.findByParentIdIn(currentLevel);
+            if (children.isEmpty()) {
+                break;
+            }
+            List<Long> childIds = children.stream()
+                    .map(CategoryDocument::getId)
+                    .toList();
+            allIds.addAll(childIds);
+            currentLevel = childIds;
+        }
+
+        return allIds;
     }
 }

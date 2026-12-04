@@ -15,4 +15,7 @@ public interface CategoryDocumentRepository extends MongoRepository<CategoryDocu
 
     @Query("{'parent.id': ?0}")
     List<CategoryDocument> findByParentId(Long parentId);
+
+    @Query("{'parent.id': {$in: ?0}}")
+    List<CategoryDocument> findByParentIdIn(List<Long> parentIds);
 }
