@@ -329,4 +329,17 @@ public class ProductDto {
         private BigDecimal salePrice;
         private String currency;
     }
+
+    /**
+     * Category 상품 목록 조회 결과
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CategoryProductsResult {
+        private CategoryDto.Detail category;
+        private List<ProductSummary> items;
+        private PaginationDto.PaginationInfo pagination;
+    }
 }

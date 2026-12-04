@@ -13,4 +13,16 @@ public interface ProductQueryHandler {
     List<ProductDto.ProductSummary> getNewProducts();
 
     List<ProductDto.ProductSummary> getPopularProducts();
+
+    default List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        throw new UnsupportedOperationException("Not supported by this handler");
+    }
+
+    default List<ProductDto.ProductSummary> getLatestProducts(int limit) {
+        throw new UnsupportedOperationException("Not supported by this handler");
+    }
+
+    default ProductDto.CategoryProductsResult getCategoryProducts(ProductQuery.GetCategoryProducts query) {
+        throw new UnsupportedOperationException("Not supported by this handler");
+    }
 }

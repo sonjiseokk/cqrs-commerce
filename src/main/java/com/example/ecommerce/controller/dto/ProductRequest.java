@@ -154,4 +154,17 @@ public class ProductRequest {
         private Integer displayOrder;
         private Long optionId;
     }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CategoryRequest {
+        private Long categoryId;
+        @Builder.Default
+        private boolean includeSubCategories = true;
+        private Integer page;
+        private Integer size;
+        private String sort;
+    }
 }
