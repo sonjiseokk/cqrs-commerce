@@ -5,9 +5,11 @@ import com.example.ecommerce.controller.dto.*;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -57,6 +60,69 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 인기 상품 조회 (NoSQL)
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수 기준으로 상위 limit 개의 인기 상품을 MongoDB에서 조회합니다.
+     *
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "5") int limit) {
+        var response = productNoSqlQueryService.getPopularProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회 (NoSQL)
+     * GET /api/v1/products/new
+     * <p>
+     * 생성일(createdAt) 기준으로 상위 limit 개의 최신 상품을 MongoDB에서 조회합니다.
+     *
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts(
+            @RequestParam(defaultValue = "5") int limit) {
+        var response = productNoSqlQueryService.getNewProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회 (NoSQL)
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품 목록을 MongoDB에서 페이징 조회합니다.
+     * includeSubCategories=true인 경우 직속 서브카테고리의 상품도 함께 조회합니다.
+     *
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "false") boolean includeSubCategories,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int perPage) {
+        PaginationDto.PaginationRequest paginationRequest = PaginationDto.PaginationRequest.builder()
+                .page(page)
+                .size(perPage)
+                .build();
+
+        var response = productNoSqlQueryService.getProductsByCategory(categoryId, includeSubCategories, paginationRequest);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품 목록을 성공적으로 조회했습니다."
+        ));
     }
 
     /**
