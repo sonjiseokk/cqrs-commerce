@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -91,11 +92,44 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        List<ProductDocument> documents = productSearchOperations.searchNewProducts(5);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        List<ProductDocument> documents = productSearchOperations.searchPopularProducts(5);
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size);
+        Page<ProductDocument> productDocuments = productSearchOperations.searchProductsByCategory(categoryId, pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

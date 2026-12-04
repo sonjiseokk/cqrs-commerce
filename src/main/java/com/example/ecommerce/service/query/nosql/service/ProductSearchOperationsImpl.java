@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -86,6 +87,43 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> searchNewProducts(int limit) {
+        Criteria criteria = Criteria.where("status").is("ACTIVE");
+
+        Query query = new Query(criteria)
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> searchPopularProducts(int limit) {
+        Criteria criteria = Criteria.where("status").is("ACTIVE")
+                .and("rating.count").gte(1);
+
+        Query query = new Query(criteria)
+                .with(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "rating.count", "rating.average"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> searchProductsByCategory(Long categoryId, Pageable pageable) {
+        Criteria criteria = Criteria.where("status").is("ACTIVE")
+                .and("categories.id").is(categoryId);
+
+        Query countQuery = new Query(criteria).skip(0).limit(0);
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(criteria).with(pageable);
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);

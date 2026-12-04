@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -73,5 +75,31 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size);
+        Page<ProductDto.ProductSummary> result = productQueryRepository.getCategoriesProducts(
+                List.of(categoryId),
+                com.example.ecommerce.service.query.CategoryQuery.CategoryProducts.builder()
+                        .request(PaginationDto.PaginationRequest.builder()
+                                .page(page)
+                                .size(size)
+                                .build())
+                        .build()
+        );
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages((int) result.getTotalPages())
+                .currentPage(result.getNumber() + 1)
+                .perPage(result.getSize())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
     }
 }
