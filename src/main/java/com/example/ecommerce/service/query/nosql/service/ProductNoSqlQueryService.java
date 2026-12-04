@@ -13,24 +13,22 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
-import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int FEATURED_PRODUCT_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -48,7 +46,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
         long totalItems = productDocuments.getTotalElements();
         int totalPages = productDocuments.getTotalPages();
         int currentPage = productDocuments.getNumber() + 1;
-        int perPage = productDocuments.getNumberOfElements();
+        int perPage = productDocuments.getSize();
 
         PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
                 .totalItems((int) totalItems)
@@ -91,11 +89,26 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return productSearchOperations.findLatestProducts(FEATURED_PRODUCT_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return productSearchOperations.findPopularProducts(FEATURED_PRODUCT_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    public ProductResponse.GetProductList getProductsByCategory(
+            Long categoryId,
+            PaginationDto.PaginationRequest pagination) {
+        ProductQuery.ListProducts query = ProductQuery.ListProducts.builder()
+                .category(List.of(categoryId))
+                .pagination(pagination)
+                .build();
+
+        return getProducts(query);
     }
 }

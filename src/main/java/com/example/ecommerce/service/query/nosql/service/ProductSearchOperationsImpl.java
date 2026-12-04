@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -34,27 +34,27 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         }
 
         if (command.getMinPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").gte(command.getMinPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").gte(command.getMinPrice()));
         }
 
         if (command.getMaxPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").lte(command.getMaxPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").lte(command.getMaxPrice()));
         }
 
         if (command.getCategory() != null && !command.getCategory().isEmpty()) {
-            criteriaList.add(Criteria.where("categoryIds").in(command.getCategory()));
+            criteriaList.add(Criteria.where("categories.id").in(command.getCategory()));
         }
 
         if (command.getSeller() != null) {
-            criteriaList.add(Criteria.where("sellerId").is(command.getSeller()));
+            criteriaList.add(Criteria.where("seller.id").is(command.getSeller()));
         }
 
         if (command.getBrand() != null) {
-            criteriaList.add(Criteria.where("brandId").is(command.getBrand()));
+            criteriaList.add(Criteria.where("brand.id").is(command.getBrand()));
         }
 
         if (command.getInStock() != null) {
-            criteriaList.add(Criteria.where("inStock").is(command.getInStock()));
+            criteriaList.add(Criteria.where("status").is(command.getInStock() ? "ACTIVE" : "OUT_OF_STOCK"));
         }
 
         if (command.getSearch() != null && !command.getSearch().isEmpty()) {
@@ -62,7 +62,7 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
                     Criteria.where("name").regex(command.getSearch(), "i"),
                     Criteria.where("shortDescription").regex(command.getSearch(), "i"),
                     Criteria.where("fullDescription").regex(command.getSearch(), "i"),
-                    Criteria.where("materials").regex(command.getSearch(), "i")
+                    Criteria.where("detail.materials").regex(command.getSearch(), "i")
             );
             criteriaList.add(searchCriteria);
         }
@@ -80,15 +80,40 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
             finalCriteria.andOperator(criteriaList.toArray(new Criteria[0]));
         }
 
-        Query query = new Query(finalCriteria).with(pageable);
+        Query countQuery = new Query(finalCriteria);
+        Query query = new Query(finalCriteria)
+                .with(pageable)
+                .with(Sort.by(Sort.Direction.DESC, "id"));
 
         log.debug("MongoDB query: {}", query);
 
-        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
 
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findLatestProducts(int limit) {
+        Query query = Query.query(Criteria.where("status").ne("DELETED"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "id"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("status").ne("DELETED"),
+                Criteria.where("rating.count").gt(0)
+        );
+        Query query = Query.query(criteria)
+                .with(Sort.by(Sort.Direction.DESC, "rating.count", "rating.average", "id"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
     }
 }
 
