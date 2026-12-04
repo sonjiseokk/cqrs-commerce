@@ -8,12 +8,15 @@ import com.example.ecommerce.service.command.ProductCommandHandler;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +26,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -114,6 +118,38 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품이 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회 (NoSQL)
+     * GET /api/v1/products/nosql/new
+     * <p>
+     * MongoDB read model에서 최신 상품 5개를 조회합니다.
+     */
+    @GetMapping("/nosql/new")
+    public ResponseEntity<ApiResponse<?>> getNewProductsFromNoSql() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회 (NoSQL)
+     * GET /api/v1/products/nosql/popular
+     * <p>
+     * MongoDB read model에서 리뷰 수 기준 인기 상품 5개를 조회합니다.
+     */
+    @GetMapping("/nosql/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProductsFromNoSql() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 

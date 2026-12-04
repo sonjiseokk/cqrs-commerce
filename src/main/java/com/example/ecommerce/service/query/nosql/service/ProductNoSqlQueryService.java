@@ -20,6 +20,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,11 +35,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int TOP_PRODUCT_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +98,31 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("_id")))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> productDocuments = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // RDB 인기 기준(리뷰 수 상위)과 동등성 유지: rating.count desc, rating.average desc
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(
+                        Sort.Order.desc("rating.count"),
+                        Sort.Order.desc("rating.average"),
+                        Sort.Order.desc("_id")))
+                .limit(TOP_PRODUCT_LIMIT);
+
+        List<ProductDocument> productDocuments = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
