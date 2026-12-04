@@ -60,6 +60,67 @@ public class ProductController {
     }
 
     /**
+     * 인기 상품 목록 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 평점이 높은 인기 상품 목록을 조회합니다. (MongoDB)
+     *
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "10") Integer perPage) {
+        ProductQuery.PopularProducts query = productRequestMapper.toPopularProductsQuery(page, perPage);
+
+        ProductResponse.GetProductList response = queryHandler.getPopularProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 최신 상품 목록 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최신 등록 순으로 상품 목록을 조회합니다. (MongoDB)
+     *
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "10") Integer perPage) {
+        ProductQuery.NewProducts query = productRequestMapper.toNewProductsQuery(page, perPage);
+
+        ProductResponse.GetProductList response = queryHandler.getNewProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 카테고리별 상품 목록 조회
+     * GET /api/v1/products/categories/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품 목록을 조회합니다. (MongoDB)
+     *
+     */
+    @GetMapping("/categories/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "10") Integer perPage) {
+        ProductQuery.CategoryProducts query = productRequestMapper.toCategoryProductsQuery(categoryId, page, perPage);
+
+        ProductResponse.CategoryProducts response = queryHandler.getProductsByCategory(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
      * 상품 상세 조회
      * GET /api/products/{id}
      * <p>

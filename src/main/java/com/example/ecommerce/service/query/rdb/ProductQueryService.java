@@ -8,12 +8,15 @@ import com.example.ecommerce.repository.ProductRepository;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,7 +26,6 @@ import java.util.List;
 @Slf4j
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
-@Primary
 public class ProductQueryService implements ProductQueryHandler {
     private final ProductRepository productRepository;
     private final ProductQueryRepository queryRepository;
@@ -66,12 +68,63 @@ public class ProductQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return productQueryRepository.getNewProducts();
+    public ProductResponse.GetProductList getPopularProducts(ProductQuery.PopularProducts query) {
+        List<ProductDto.ProductSummary> popular = productQueryRepository.getPopularProducts();
+        return toGetProductList(popular, query.getPagination());
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return productQueryRepository.getPopularProducts();
+    public ProductResponse.GetProductList getNewProducts(ProductQuery.NewProducts query) {
+        List<ProductDto.ProductSummary> newest = productQueryRepository.getNewProducts();
+        return toGetProductList(newest, query.getPagination());
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getProductsByCategory(ProductQuery.CategoryProducts query) {
+        CategoryQuery.CategoryProducts categoryQuery = CategoryQuery.CategoryProducts.builder()
+                .categoryId(query.getCategoryId())
+                .includeSubCategories(false)
+                .request(query.getPagination())
+                .build();
+
+        Page<ProductDto.ProductSummary> result =
+                productQueryRepository.getCategoriesProducts(List.of(query.getCategoryId()), categoryQuery);
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) result.getTotalElements())
+                .totalPages(result.getTotalPages())
+                .currentPage(result.getNumber() + 1)
+                .perPage(result.getNumberOfElements())
+                .build();
+
+        return ProductResponse.CategoryProducts.builder()
+                .items(result.getContent())
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.GetProductList toGetProductList(List<ProductDto.ProductSummary> items,
+                                                            PaginationDto.PaginationRequest pagination) {
+        int page = pagination == null ? 1 : pagination.getPage();
+        int size = pagination == null ? 10 : pagination.getSize();
+
+        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), size);
+        int fromIndex = (int) Math.min(pageable.getOffset(), items.size());
+        int toIndex = (int) Math.min(pageable.getOffset() + size, items.size());
+        List<ProductDto.ProductSummary> pageContent = items.subList(fromIndex, toIndex);
+
+        Page<ProductDto.ProductSummary> resultPage = new PageImpl<>(pageContent, pageable, items.size());
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) resultPage.getTotalElements())
+                .totalPages(resultPage.getTotalPages())
+                .currentPage(resultPage.getNumber() + 1)
+                .perPage(resultPage.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(resultPage.getContent())
+                .pagination(paginationInfo)
+                .build();
     }
 }

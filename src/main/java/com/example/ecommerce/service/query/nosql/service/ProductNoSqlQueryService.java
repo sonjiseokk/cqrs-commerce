@@ -3,16 +3,19 @@ package com.example.ecommerce.service.query.nosql.service;
 
 import com.example.ecommerce.common.ResourceNotFoundException;
 import com.example.ecommerce.controller.dto.ProductResponse;
+import com.example.ecommerce.service.dto.CategoryDto;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +30,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Primary
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -36,6 +40,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -90,12 +95,70 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+    public ProductResponse.GetProductList getPopularProducts(ProductQuery.PopularProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(query);
+        return toGetProductList(productDocuments);
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+    public ProductResponse.GetProductList getNewProducts(ProductQuery.NewProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findNewProducts(query);
+        return toGetProductList(productDocuments);
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getProductsByCategory(ProductQuery.CategoryProducts query) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(query);
+
+        CategoryDocument categoryDocument = categoryDocumentRepository.findById(query.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("category", query.getCategoryId()));
+
+        CategoryDto.Detail categoryDetail = CategoryDto.Detail.builder()
+                .id(categoryDocument.getId())
+                .name(categoryDocument.getName())
+                .slug(categoryDocument.getSlug())
+                .description(categoryDocument.getDescription())
+                .level(categoryDocument.getLevel())
+                .imageUrl(categoryDocument.getImageUrl())
+                .parent(categoryDocument.getParent() == null ? null : CategoryDto.ParentCategory.builder()
+                        .id(categoryDocument.getParent().getId())
+                        .name(categoryDocument.getParent().getName())
+                        .slug(categoryDocument.getParent().getSlug())
+                        .build())
+                .build();
+
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(categoryDetail)
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private ProductResponse.GetProductList toGetProductList(Page<ProductDocument> productDocuments) {
+        List<ProductDto.ProductSummary> items = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = buildPaginationInfo(productDocuments);
+
+        return ProductResponse.GetProductList.builder()
+                .items(items)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    private PaginationDto.PaginationInfo buildPaginationInfo(Page<ProductDocument> productDocuments) {
+        return PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
     }
 }

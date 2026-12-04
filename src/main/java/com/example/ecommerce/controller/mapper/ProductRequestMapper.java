@@ -37,5 +37,33 @@ public interface ProductRequestMapper {
     ProductCommand.CreateImage toCreateImageCommand(ProductRequest.ImageDto request, Long productId);
 
     ProductCommand.DeleteImage toDeleteImageCommand(Long productId, Long imageId);
+
+    default ProductQuery.PopularProducts toPopularProductsQuery(Integer page, Integer perPage) {
+        return ProductQuery.PopularProducts.builder()
+                .pagination(PaginationDto.PaginationRequest.builder()
+                        .page(page)
+                        .size(perPage)
+                        .build())
+                .build();
+    }
+
+    default ProductQuery.NewProducts toNewProductsQuery(Integer page, Integer perPage) {
+        return ProductQuery.NewProducts.builder()
+                .pagination(PaginationDto.PaginationRequest.builder()
+                        .page(page)
+                        .size(perPage)
+                        .build())
+                .build();
+    }
+
+    default ProductQuery.CategoryProducts toCategoryProductsQuery(Long categoryId, Integer page, Integer perPage) {
+        return ProductQuery.CategoryProducts.builder()
+                .categoryId(categoryId)
+                .pagination(PaginationDto.PaginationRequest.builder()
+                        .page(page)
+                        .size(perPage)
+                        .build())
+                .build();
+    }
 }
 

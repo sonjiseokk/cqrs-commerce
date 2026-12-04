@@ -1,5 +1,6 @@
 package com.example.ecommerce.service.query.nosql.service;
 
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
@@ -8,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -81,6 +83,59 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         }
 
         Query query = new Query(finalCriteria).with(pageable);
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(ProductQuery.PopularProducts query) {
+        Pageable pageable = buildPageable(query.getPagination(), Sort.by(Sort.Direction.DESC, "rating.average"));
+
+        Criteria criteria = Criteria.where("status").is("ACTIVE");
+
+        return executeQuery(criteria, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findNewProducts(ProductQuery.NewProducts query) {
+        Pageable pageable = buildPageable(query.getPagination(), Sort.by(Sort.Direction.DESC, "createdAt"));
+
+        Criteria criteria = Criteria.where("status").is("ACTIVE");
+
+        return executeQuery(criteria, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(ProductQuery.CategoryProducts query) {
+        Pageable pageable = buildPageable(query.getPagination(), Sort.by(Sort.Direction.DESC, "createdAt"));
+
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("categories.id").is(query.getCategoryId()),
+                Criteria.where("status").is("ACTIVE")
+        );
+
+        return executeQuery(criteria, pageable);
+    }
+
+    private Pageable buildPageable(PaginationDto.PaginationRequest pagination, Sort sort) {
+        if (pagination == null) {
+            return PageRequest.of(0, 10, sort);
+        }
+        return PageRequest.of(
+                Math.max(pagination.getPage() - 1, 0),
+                pagination.getSize(),
+                sort
+        );
+    }
+
+    private Page<ProductDocument> executeQuery(Criteria criteria, Pageable pageable) {
+        Query query = new Query(criteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
 
