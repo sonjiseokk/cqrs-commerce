@@ -669,4 +669,73 @@ public class ProductQueryRepository {
         return orders.toArray(new OrderSpecifier[0]);
     }
 
+    /**
+     * 카테고리별 Product 조회 (RDB 기반)
+     */
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId, int limit) {
+        if (categoryId == null) {
+            return List.of();
+        }
+
+        // 1. 카테고리 ID 로 ProductIds 조회
+        List<Long> productIds = queryFactory
+                .select(productCategory.product.id)
+                .from(productCategory)
+                .where(productCategory.category.id.eq(categoryId))
+                .limit(limit)
+                .fetch();
+
+        if (productIds.isEmpty()) {
+            return List.of();
+        }
+
+        // 2. Product 조회
+        List<Product> products = queryFactory
+                .selectFrom(product)
+                .where(product.id.in(productIds))
+                .fetch();
+
+        // 3. ProductSummary 로 변환
+        return products.stream()
+                .map(this::toProductSummary)
+                .toList();
+    }
+
+    /**
+     * Product 엔티티를 ProductSummary 로 변환
+     */
+    private ProductDto.ProductSummary toProductSummary(Product product) {
+        ProductPrice productPrice = product.getPrice();
+        List<ProductImage> images = product.getImages();
+        ProductImage primaryImage = images.stream()
+                .filter(ProductImage::isPrimary)
+                .findFirst()
+                .orElse(images.isEmpty() ? null : images.get(0));
+
+        return ProductDto.ProductSummary.builder()
+                .id(product.getId())
+                .name(product.getName())
+                .slug(product.getSlug())
+                .shortDescription(product.getShortDescription())
+                .basePrice(productPrice != null ? productPrice.getBasePrice() : null)
+                .salePrice(productPrice != null ? productPrice.getSalePrice() : null)
+                .currency(productPrice != null ? productPrice.getCurrency() : null)
+                .primaryImage(primaryImage != null ?
+                        ProductDto.ImageSummary.builder()
+                                .url(primaryImage.getUrl())
+                                .altText(primaryImage.getAltText())
+                                .build() : null)
+                .seller(ProductDto.SellerSummary.builder()
+                        .id(product.getSeller().getId())
+                        .name(product.getSeller().getName())
+                        .build())
+                .brand(ProductDto.BrandSummary.builder()
+                        .id(product.getBrand().getId())
+                        .name(product.getBrand().getName())
+                        .build())
+                .status(product.getStatus().name())
+                .createdAt(product.getCreatedAt())
+                .build();
+    }
+
 }
