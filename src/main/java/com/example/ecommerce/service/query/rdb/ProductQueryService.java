@@ -74,4 +74,15 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public ProductResponse.GetProductList getCategoryProducts(Long categoryId, PaginationDto.PaginationRequest pagination) {
+        ProductQuery.ListProducts query = ProductQuery.ListProducts.builder()
+                .category(List.of(categoryId))
+                .status("ACTIVE")
+                .pagination(pagination)
+                .build();
+
+        return getProducts(query);
+    }
 }
