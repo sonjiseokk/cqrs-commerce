@@ -4,7 +4,13 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -41,6 +47,72 @@ public class ProductDocumentOperationsImpl implements ProductDocumentOperations 
 
             return null;
         }
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query()
+                .addCriteria(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "id"))
+                .limit(limit);
+        return mongoTemplate.find(query, ProductDocument.class);
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query()
+                .addCriteria(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(limit);
+        return mongoTemplate.find(query, ProductDocument.class);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Criteria criteria = Criteria.where("categories.id").in(categoryIds)
+                .and("status").is("ACTIVE");
+
+        // count
+        Query countQuery = new Query(criteria);
+        long total = mongoTemplate.count(countQuery, ProductDocument.class);
+
+        // content
+        Query query = new Query(criteria)
+                .with(toMongoSort(pageable.getSort()))
+                .skip(pageable.getOffset())
+                .limit(pageable.getPageSize());
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class);
+
+        return new PageImpl<>(content, pageable, total);
+    }
+
+    /**
+     * Spring Data Sort를 MongoDB Sort 필드로 매핑
+     * - price → price.basePrice
+     * - createdAt → createdAt
+     * - name → name
+     */
+    private Sort toMongoSort(Sort sort) {
+        if (sort.isUnsorted()) {
+            return Sort.by(Sort.Direction.DESC, "createdAt");
+        }
+
+        Sort.Order firstOrder = sort.getOrderFor("price") != null
+                ? sort.getOrderFor("price")
+                : sort.getOrderFor("createdAt") != null
+                        ? sort.getOrderFor("createdAt")
+                        : sort.getOrderFor("name") != null
+                                ? sort.getOrderFor("name")
+                                : sort.iterator().next();
+
+        String mappedField = switch (firstOrder.getProperty()) {
+            case "price" -> "price.basePrice";
+            case "createdAt" -> "createdAt";
+            case "name" -> "name";
+            default -> throw new IllegalArgumentException("Unsupported sort field: " + firstOrder.getProperty());
+        };
+
+        return Sort.by(firstOrder.getDirection(), mappedField);
     }
 
     // 단일 상품을 위한 MongoDB Aggregation 파이프라인 구성
