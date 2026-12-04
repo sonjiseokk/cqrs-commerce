@@ -1,0 +1,11 @@
+﻿{
+    "hostJava":  "java : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt line:2 char:1495\r\n+ ... oding utf8}; $install=[ordered]@{hostJava=(java -version 2\u003e\u00261|Out-Str ...\r\n+                                                ~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "docker":  "27.5.1",
+    "node":  "v22.14.0",
+    "pnpm":  "12.25.1",
+    "tailscale":  "1.104.7",
+    "installedForRun":  [
+                            "Docker image eclipse-temurin:17-jdk",
+                            "Docker volume glm53-gradle-cache"
+                        ]
+}

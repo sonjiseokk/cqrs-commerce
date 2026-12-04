@@ -1,0 +1,3 @@
+﻿candidate=build-1
+commit=ca18c8003fd6cef75443dfa1efd9a984383a10f9
+base=e9f09d51aa26ea006b1077a58730c954b03daa23

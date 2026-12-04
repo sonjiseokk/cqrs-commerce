@@ -1,0 +1,3 @@
+﻿candidate=worker-3
+commit=ed361ad728da06984c524c7f6166aba0b7182e8d
+base=e9f09d51aa26ea006b1077a58730c954b03daa23
