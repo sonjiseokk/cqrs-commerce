@@ -78,6 +78,21 @@ public class ProductRequest {
         private LocalDate createdTo;
     }
 
+    /**
+     * 인기/최신 Product 조회용 요청 DTO (페이징만 지원, 정렬은 고정)
+     */
+    @Data
+    @NoArgsConstructor
+    @Builder
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class SimpleListRequest {
+        @Builder.Default
+        private Integer page = 1;
+        @Builder.Default
+        private Integer perPage = 10;
+    }
+
     @Data
     @NoArgsConstructor
     @Builder

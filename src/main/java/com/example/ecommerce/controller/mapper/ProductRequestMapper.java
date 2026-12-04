@@ -26,6 +26,37 @@ public interface ProductRequestMapper {
 
     ProductQuery.GetProduct toGetProductCommand(Long productId);
 
+    default ProductQuery.GetPopularProducts toGetPopularProductsQuery(ProductRequest.SimpleListRequest request) {
+        PaginationDto.PaginationRequest pagination = toSimplePagination(request);
+        return ProductQuery.GetPopularProducts.builder()
+                .pagination(pagination)
+                .build();
+    }
+
+    default ProductQuery.GetRecentProducts toGetRecentProductsQuery(ProductRequest.SimpleListRequest request) {
+        PaginationDto.PaginationRequest pagination = toSimplePagination(request);
+        return ProductQuery.GetRecentProducts.builder()
+                .pagination(pagination)
+                .build();
+    }
+
+    default ProductQuery.GetProductsByCategory toGetProductsByCategoryQuery(Long categoryId, ProductRequest.SimpleListRequest request) {
+        PaginationDto.PaginationRequest pagination = toSimplePagination(request);
+        return ProductQuery.GetProductsByCategory.builder()
+                .categoryId(categoryId)
+                .pagination(pagination)
+                .build();
+    }
+
+    default PaginationDto.PaginationRequest toSimplePagination(ProductRequest.SimpleListRequest request) {
+        int page = request.getPage() == null ? 1 : request.getPage();
+        int size = request.getPerPage() == null ? 10 : request.getPerPage();
+        return PaginationDto.PaginationRequest.builder()
+                .page(page)
+                .size(size)
+                .build();
+    }
+
     ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
 
     ProductCommand.DeleteProduct toDeleteProductCommand(Long productId);

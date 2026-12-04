@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -87,6 +88,88 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(ProductQuery.GetPopularProducts query) {
+        // 정렬은 고정(rating 기반)하므로 pageable의 sort는 무시
+        Pageable pageable = PageRequest.of(
+                query.getPagination().getPage() - 1,
+                query.getPagination().getSize()
+        );
+
+        // DELETED 상태 제외
+        Criteria criteria = Criteria.where("status").ne("DELETED");
+
+        // 인기 정렬: rating.average desc, rating.count desc
+        Sort sort = Sort.by(
+                Sort.Order.desc("rating.average"),
+                Sort.Order.desc("rating.count"),
+                Sort.Order.desc("createdAt")
+        );
+
+        Query queryObj = new Query(criteria).with(sort).with(pageable);
+
+        log.debug("MongoDB popular products query: {}", queryObj);
+
+        long totalItems = mongoTemplate.count(queryObj.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(queryObj, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findRecentProducts(ProductQuery.GetRecentProducts query) {
+        // 정렬은 고정(createdAt desc)이므로 pageable의 sort는 무시
+        Pageable pageable = PageRequest.of(
+                query.getPagination().getPage() - 1,
+                query.getPagination().getSize()
+        );
+
+        // DELETED 상태 제외
+        Criteria criteria = Criteria.where("status").ne("DELETED");
+
+        // 최신 정렬: createdAt desc
+        Sort sort = Sort.by(Sort.Order.desc("createdAt"));
+
+        Query queryObj = new Query(criteria).with(sort).with(pageable);
+
+        log.debug("MongoDB recent products query: {}", queryObj);
+
+        long totalItems = mongoTemplate.count(queryObj.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(queryObj, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        // 정렬은 고정(createdAt desc)이므로 pageable의 sort는 무시
+        Pageable pageable = PageRequest.of(
+                query.getPagination().getPage() - 1,
+                query.getPagination().getSize()
+        );
+
+        // 카테고리 일치 + DELETED 상태 제외
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("categories.id").is(query.getCategoryId()),
+                Criteria.where("status").ne("DELETED")
+        );
+
+        // 최신 정렬: createdAt desc
+        Sort sort = Sort.by(Sort.Order.desc("createdAt"));
+
+        Query queryObj = new Query(criteria).with(sort).with(pageable);
+
+        log.debug("MongoDB products by category query: {}", queryObj);
+
+        long totalItems = mongoTemplate.count(queryObj.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(queryObj, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
     }
