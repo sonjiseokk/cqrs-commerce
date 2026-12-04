@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -85,6 +86,50 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         log.debug("MongoDB query: {}", query);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query(Criteria.where("status").ne("DELETED"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        log.debug("MongoDB findNewProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query(new Criteria().andOperator(
+                        Criteria.where("status").ne("DELETED"),
+                        Criteria.where("rating.count").gt(0)))
+                .with(Sort.by(Sort.Order.desc("rating.count")))
+                .limit(limit);
+
+        log.debug("MongoDB findPopularProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Query countQuery = new Query(new Criteria().andOperator(
+                Criteria.where("status").ne("DELETED"),
+                Criteria.where("categories.id").in(categoryIds)));
+
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(new Criteria().andOperator(
+                        Criteria.where("status").ne("DELETED"),
+                        Criteria.where("categories.id").in(categoryIds)))
+                .with(pageable);
+
+        log.debug("MongoDB findProductsByCategoryIds query: {}", query);
 
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
