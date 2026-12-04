@@ -554,6 +554,7 @@ pToDateStep.java:53)
 ep.java:53)
 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateSt
 ep.java:35)
+1 actionable task: 1 executed
 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedSt
 ep.execute(MarkSnapshottingInputsFinishedStep.java:37)
 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedSt
@@ -644,7 +645,6 @@ sk(EventFiringTaskExecuter.java:77)
 tFiringTaskExecuter.java:55)
 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(Even
 tFiringTaskExecuter.java:52)
-1 actionable task: 1 executed
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOpe
 rationWorker.execute(DefaultBuildOperationRunner.java:210)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOpe
@@ -685,4 +685,4 @@ ute(ExecutorPolicy.java:64)
 dExecutor.java:48)
 
 
-BUILD FAILED in 38s
+BUILD FAILED in 22s

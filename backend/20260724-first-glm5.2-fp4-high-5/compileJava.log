@@ -109,8 +109,6 @@ mple\ecommerce\service\query\nosql\service\ProductSearchOperationsImpl.java
 
 > Task :compileJava FAILED
 
-[Incubating] Problems report is available at: file:///workspace/build/reports/problems/problems-report.html
-
 FAILURE: Build failed with an exception.
 
 * What went wrong:
@@ -123,6 +121,8 @@ pected
   ^
   /workspace/src/main/java/com/example/ecommerce/service/query/nosql/service/Pr
 oductSearchOperationsImpl.java:175: error: illegal character: '\'
+
+[Incubating] Problems report is available at: file:///workspace/build/reports/problems/problems-report.html
   C:\Workspace\30. Project\?뚯뒪??1.backend\glm5.2-fp4\high-5\src\main\java\com\e
 xample\ecommerce\service\query\nosql\service\ProductSearchOperationsImpl.java
     ^
@@ -684,5 +684,5 @@ ute(ExecutorPolicy.java:64)
 dExecutor.java:48)
 
 
-BUILD FAILED in 33s
+BUILD FAILED in 21s
 1 actionable task: 1 executed

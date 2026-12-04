@@ -650,6 +650,7 @@ rationWorker.execute(DefaultBuildOperationRunner.java:210)
 rationWorker.execute(DefaultBuildOperationRunner.java:205)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(Defaul
 tBuildOperationRunner.java:67)
+1 actionable task: 1 executed
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(Defaul
 tBuildOperationRunner.java:60)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultB
@@ -670,7 +671,6 @@ sAction.execute(DefaultTaskExecutionGraph.java:318)
 eExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOp
 erationRef.java:85)
-1 actionable task: 1 executed
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwar
 eExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwar
@@ -685,4 +685,4 @@ ute(ExecutorPolicy.java:64)
 dExecutor.java:48)
 
 
-BUILD FAILED in 40s
+BUILD FAILED in 25s
