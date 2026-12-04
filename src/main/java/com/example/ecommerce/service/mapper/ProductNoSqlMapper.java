@@ -171,10 +171,13 @@ public class ProductNoSqlMapper {
             builder.currency(document.getPrice().getCurrency());
         }
 
-        // 리뷰 정보 설정
+        // 리뷰 정보 설정 (rating 부재 시 RDB orElse(0.0)/size()와 동일한 기본값 적용)
         if (document.getRating() != null) {
             builder.rating(document.getRating().getAverage());
             builder.reviewCount(document.getRating().getCount());
+        } else {
+            builder.rating(0.0);
+            builder.reviewCount(0);
         }
 
         // 대표 이미지 설정

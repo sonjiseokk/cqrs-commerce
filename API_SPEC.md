@@ -727,6 +727,180 @@ Authorization: Bearer {token}
 }
 ```
 
+### 신규 상품 목록 조회
+
+**GET /api/v1/products/new**
+
+최신 등록 상품 5개를 조회합니다. (NoSQL/MongoDB)
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 123,
+     "name": "슈퍼 편안한 소파",
+     "slug": "super-comfortable-sofa",
+     "short_description": "최고급 소재로 만든 편안한 소파",
+     "base_price": 599000,
+     "sale_price": 499000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/sofa1.jpg",
+       "alt_text": "브라운 소파 정면"
+     },
+     "brand": {
+       "id": 2,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.7,
+     "review_count": 128,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-04-14T09:30:00Z"
+   },
+   // ... 추가 상품 항목 (최대 5개)
+ ],
+ "message": "신규 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 인기 상품 목록 조회
+
+**GET /api/v1/products/popular**
+
+리뷰가 있는 상품 중 리뷰 수가 가장 많은 상위 5개를 조회합니다. (NoSQL/MongoDB)
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 110,
+     "name": "클래식 서재 책상",
+     "slug": "classic-study-desk",
+     "short_description": "견고한 원목으로 만든 클래식 서재 책상",
+     "base_price": 450000,
+     "sale_price": 399000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/desk1.jpg",
+       "alt_text": "클래식 서재 책상"
+     },
+     "brand": {
+       "id": 3,
+       "name": "모던홈"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.9,
+     "review_count": 50,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-02-15T14:30:00Z"
+   },
+   // ... 추가 상품 항목 (최대 5개)
+ ],
+ "message": "인기 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 카테고리별 상품 목록 조회
+
+**GET /api/v1/products/category/{categoryId}**
+
+특정 카테고리에 속한 상품 목록을 조회합니다. (NoSQL/MongoDB)
+
+**요청 파라미터**
+```
+?includeSubcategories=true&page=1&size=10&sort=created_at:desc
+```
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| categoryId | long | 예 (경로 파라미터) | 카테고리 ID |
+| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 |
+| page | int | 아니오 (기본값: 1) | 페이지 번호 |
+| size | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
+| sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc} (사용 가능 필드: createdAt, price, name) |
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": {
+   "category": {
+     "id": 5,
+     "name": "소파",
+     "slug": "sofa",
+     "description": "다양한 스타일의 소파",
+     "level": 3,
+     "image_url": "https://example.com/categories/sofa.jpg",
+     "parent": {
+       "id": 2,
+       "name": "거실 가구",
+       "slug": "living-room"
+     }
+   },
+   "items": [
+     {
+       "id": 123,
+       "name": "슈퍼 편안한 소파",
+       "slug": "super-comfortable-sofa",
+       "short_description": "최고급 소재로 만든 편안한 소파",
+       "base_price": 599000,
+       "sale_price": 499000,
+       "currency": "KRW",
+       "primary_image": {
+         "url": "https://example.com/images/sofa1.jpg",
+         "alt_text": "브라운 소파 정면"
+       },
+       "brand": {
+         "id": 2,
+         "name": "편안가구"
+       },
+       "seller": {
+         "id": 1,
+         "name": "홈퍼니처"
+       },
+       "rating": 4.7,
+       "review_count": 128,
+       "in_stock": true,
+       "status": "ACTIVE",
+       "created_at": "2025-04-10T09:30:00Z"
+     },
+     // ... 추가 상품 항목
+   ],
+   "pagination": {
+     "total_items": 45,
+     "total_pages": 5,
+     "current_page": 1,
+     "per_page": 10
+   }
+ },
+ "message": "카테고리 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+**에러 응답 예시 (404 Not Found)**
+```json
+{
+ "success": false,
+ "error": {
+   "code": "RESOURCE_NOT_FOUND",
+   "message": "요청한 카테고리를 찾을 수 없습니다."
+ }
+}
+```
+
 ## 카테고리 API
 
 ### 카테고리 목록 조회
