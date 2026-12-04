@@ -13,4 +13,6 @@ public interface ProductQueryHandler {
     List<ProductDto.ProductSummary> getNewProducts();
 
     List<ProductDto.ProductSummary> getPopularProducts();
+
+    List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId);
 }

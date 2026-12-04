@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Service
 @Slf4j
@@ -36,6 +37,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final ProductDocumentRepository productDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +93,24 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        List<ProductDocument> latestProducts = productDocumentRepository.findLatestProducts(10);
+        return latestProducts.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        List<ProductDocument> popularProducts = productDocumentRepository.findPopularProducts(10);
+        return popularProducts.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId) {
+        List<ProductDocument> categoryProducts = productDocumentRepository.findByCategoryId(categoryId, 20);
+        return categoryProducts.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

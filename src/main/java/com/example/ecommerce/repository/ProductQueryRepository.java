@@ -487,7 +487,7 @@ public class ProductQueryRepository {
     }
 
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        // 1. 상위 5개의 리뷰 많은 productIds 조회
+        // 1. 상위 5 개의 리뷰 많은 productIds 조회
         List<Long> productIds = queryFactory
                 .select(review.product.id)
                 .from(review)
@@ -516,7 +516,7 @@ public class ProductQueryRepository {
         Map<Long, List<Review>> reviewMap = reviews.stream()
                 .collect(Collectors.groupingBy(r -> r.getProduct().getId()));
 
-        // 4. productIds에 속한 모든 이미지 flat 조회
+        // 4. productIds 에 속한 모든 이미지 flat 조회
         List<ProductImage> productImages = queryFactory
                 .selectFrom(productImage)
                 .where(productImage.product.id.in(productIds))
@@ -524,7 +524,7 @@ public class ProductQueryRepository {
                 .fetch();
 
         // 4-1. productId 기준으로 그룹화
-        // primary image 우선 탐색, 없다면 1번째 이미지
+        // primary image 우선 탐색, 없다면 1 번째 이미지
         Map<Long, ProductImage> imageMap = productImages.stream()
                 .collect(Collectors.groupingBy(
                         img -> img.getProduct().getId(),
@@ -539,7 +539,7 @@ public class ProductQueryRepository {
         // 5. 다단계 조회 + Map 묶기
         List<ProductDto.ProductSummary> content = products.stream()
                 .map(p -> {
-                    // 각 Product에 맞는 리뷰
+                    // 각 Product 에 맞는 리뷰
                     List<Review> productReviews = reviewMap.getOrDefault(p.getId(), List.of());
                     double avgRating = productReviews.stream().mapToDouble(Review::getRating).average().orElse(0.0);
                     int reviewCount = productReviews.size();
@@ -577,6 +577,80 @@ public class ProductQueryRepository {
                 .toList();
 
         return content;
+    }
+
+    public List<ProductDto.ProductSummary> getProductsByCategory(Long categoryId) {
+        if (categoryId == null) return List.of();
+
+        // 1. 해당 카테고리의 productIds 조회
+        List<Long> productIds = queryFactory
+                .select(productCategory.product.id)
+                .from(productCategory)
+                .where(productCategory.category.id.eq(categoryId))
+                .fetch();
+
+        if (productIds.isEmpty()) return List.of();
+
+        // 2. 실제 Product 조회
+        List<Product> products = queryFactory.select(product)
+                .from(product)
+                .where(product.id.in(productIds))
+                .orderBy(product.createdAt.desc())
+                .limit(20)
+                .fetch();
+
+        // 3. productIds 에 속한 모든 이미지 flat 조회
+        List<ProductImage> productImages = queryFactory
+                .selectFrom(productImage)
+                .where(productImage.product.id.in(productIds))
+                .orderBy(productImage.displayOrder.asc())
+                .fetch();
+
+        // 4-1. productId 기준으로 그룹화
+        Map<Long, ProductImage> imageMap = productImages.stream()
+                .collect(Collectors.groupingBy(
+                        img -> img.getProduct().getId(),
+                        Collectors.collectingAndThen(Collectors.toList(), imgs -> {
+                            return imgs.stream()
+                                    .filter(ProductImage::isPrimary)
+                                    .findFirst()
+                                    .orElse(imgs.get(0));
+                        })
+                ));
+
+        // 5. DTO 변환
+        return products.stream()
+                .map(p -> {
+                    ProductImage image = imageMap.get(p.getId());
+
+                    return ProductDto.ProductSummary.builder()
+                            .id(p.getId())
+                            .name(p.getName())
+                            .slug(p.getSlug())
+                            .shortDescription(p.getShortDescription())
+                            .basePrice(p.getPrice().getBasePrice())
+                            .salePrice(p.getPrice().getSalePrice())
+                            .currency(p.getPrice().getCurrency())
+                            .primaryImage(image != null ? ProductDto.ImageSummary.builder()
+                                    .url(image.getUrl())
+                                    .altText(image.getAltText())
+                                    .build() : null)
+                            .brand(ProductDto.BrandSummary.builder()
+                                    .id(p.getBrand().getId())
+                                    .name(p.getBrand().getName())
+                                    .build())
+                            .seller(ProductDto.SellerSummary.builder()
+                                    .id(p.getSeller().getId())
+                                    .name(p.getSeller().getName())
+                                    .build())
+                            .rating(0.0)
+                            .reviewCount(0)
+                            .inStock(p.getStatus() == ProductStatus.ACTIVE)
+                            .status(p.getStatus().name())
+                            .createdAt(p.getCreatedAt())
+                            .build();
+                })
+                .toList();
     }
 
     // -----------------------------------------------------
