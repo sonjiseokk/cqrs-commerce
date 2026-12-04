@@ -91,11 +91,37 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // 메인 페이지 Top5 시맨틱 (RDB no-arg 정의와 일치)
+        return getNewProducts(5);
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // 메인 페이지 Top5 시맨틱 (RDB no-arg 정의와 일치)
+        return getPopularProducts(5);
+    }
+
+    /**
+     * 최신 상품 Top-N 조회 (NoSQL)
+     * createdAt desc → id desc, DELETED 제외
+     */
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        List<ProductDocument> documents = productDocumentOperations.findNewProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    /**
+     * 인기 상품 Top-N 조회 (NoSQL)
+     * rating.count desc → rating.average desc, DELETED 제외
+     */
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        List<ProductDocument> documents = productDocumentOperations.findPopularProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

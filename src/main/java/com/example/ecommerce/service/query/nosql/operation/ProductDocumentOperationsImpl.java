@@ -4,7 +4,13 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -41,6 +47,47 @@ public class ProductDocumentOperationsImpl implements ProductDocumentOperations 
 
             return null;
         }
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        // DELETED 제외 + createdAt desc → id desc (tie-break)
+        Query query = new Query(Criteria.where("status").ne("DELETED"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // DELETED 제외 + rating.count desc → rating.average desc
+        // rating 필드 누락 문서는 desc 정렬에서 자동으로 마지막에 위치 (의도적)
+        Query query = new Query(Criteria.where("status").ne("DELETED"))
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("rating.average")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findCategoryProducts(List<Long> categoryIds, Pageable pageable) {
+        // count 전용 쿼리 (Query.skip/limit이 인스턴스를 변형하므로 find 쿼리와 분리)
+        Query countQuery = new Query(categoryProductsCriteria(categoryIds));
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query query = new Query(categoryProductsCriteria(categoryIds)).with(pageable);
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    // 카테고리 상품 조회용 공통 조건 (카테고리 포함 + DELETED 제외)
+    private Criteria categoryProductsCriteria(List<Long> categoryIds) {
+        return new Criteria().andOperator(
+                Criteria.where("categories.id").in(categoryIds),
+                Criteria.where("status").ne("DELETED")
+        );
     }
 
     // 단일 상품을 위한 MongoDB Aggregation 파이프라인 구성

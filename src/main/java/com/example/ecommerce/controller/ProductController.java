@@ -8,12 +8,15 @@ import com.example.ecommerce.service.command.ProductCommandHandler;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +26,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -57,6 +61,46 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 인기 상품 목록 조회
+     * GET /api/products/popular
+     * <p>
+     * 인기 상품 Top-N을 조회합니다. (리뷰 수 기준, NoSQL)
+     *
+     * @param limit 조회 개수 (기본 10, 1~50)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(@RequestParam(required = false, defaultValue = "10") int limit) {
+        int clampedLimit = Math.max(1, Math.min(limit, 50));
+
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getPopularProducts(clampedLimit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 목록 조회
+     * GET /api/products/new
+     * <p>
+     * 최신 상품 Top-N을 조회합니다. (등록일 기준, NoSQL)
+     *
+     * @param limit 조회 개수 (기본 10, 1~50)
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts(@RequestParam(required = false, defaultValue = "10") int limit) {
+        int clampedLimit = Math.max(1, Math.min(limit, 50));
+
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getNewProducts(clampedLimit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
     }
 
     /**
