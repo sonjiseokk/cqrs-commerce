@@ -5,6 +5,7 @@ import com.example.ecommerce.controller.dto.*;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
@@ -14,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -190,6 +193,69 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 평점순으로 상위 N개의 인기 상품을 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> response = queryHandler.getPopularProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/latest
+     * <p>
+     * 생성일 역순으로 상위 N개의 최신 상품을 조회합니다.
+     */
+    @GetMapping("/latest")
+    public ResponseEntity<ApiResponse<?>> getLatestProducts(
+            @RequestParam(defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> response = queryHandler.getNewProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     * GET /api/v1/products/categories/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품 목록을 페이징 조회합니다.
+     */
+    @GetMapping("/categories/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @ModelAttribute ProductRequest.ListRequest request) {
+        PaginationDto.PaginationRequest pagination = PaginationDto.PaginationRequest.builder()
+                .page(request.getPage())
+                .size(request.getPerPage())
+                .sort(request.getSort())
+                .build();
+
+        ProductQuery.GetProductsByCategory query = ProductQuery.GetProductsByCategory.builder()
+                .categoryId(categoryId)
+                .pagination(pagination)
+                .build();
+
+        ProductResponse.CategoryProducts response = queryHandler.getProductsByCategory(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리별 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 }

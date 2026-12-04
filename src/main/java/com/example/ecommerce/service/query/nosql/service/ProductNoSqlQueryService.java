@@ -3,16 +3,19 @@ package com.example.ecommerce.service.query.nosql.service;
 
 import com.example.ecommerce.common.ResourceNotFoundException;
 import com.example.ecommerce.controller.dto.ProductResponse;
+import com.example.ecommerce.service.dto.CategoryDto;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +39,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -90,12 +94,52 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        List<ProductDocument> documents = productSearchOperations.findLatestProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        List<ProductDocument> documents = productSearchOperations.findPopularProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    @Override
+    public ProductResponse.CategoryProducts getProductsByCategory(ProductQuery.GetProductsByCategory query) {
+        Long categoryId = query.getCategoryId();
+
+        // 카테고리 정보 조회
+        CategoryDocument categoryDocument = categoryDocumentRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException("category", categoryId));
+
+        CategoryDto.Detail categoryDetail = productNoSqlMapper.toCategoryDetailDto(categoryDocument);
+
+        // 카테고리에 속한 상품 페이징 조회
+        Pageable pageable = query.getPagination().toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryId, pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(categoryDetail)
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

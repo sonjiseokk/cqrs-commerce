@@ -36,4 +36,11 @@ public class ProductQuery {
     public static class GetProduct {
         private Long productId;
     }
+
+    @Data
+    @Builder
+    public static class GetProductsByCategory {
+        private Long categoryId;
+        private PaginationDto.PaginationRequest pagination;
+    }
 }
