@@ -4,17 +4,13 @@ import com.example.ecommerce.common.ResourceNotFoundException;
 import com.example.ecommerce.controller.dto.ProductResponse;
 import com.example.ecommerce.entity.Category;
 import com.example.ecommerce.repository.CategoryRepository;
-import com.example.ecommerce.repository.ProductQueryRepository;
 import com.example.ecommerce.service.dto.CategoryDto;
-import com.example.ecommerce.service.dto.PaginationDto;
-import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.CategoryMapper;
-import com.example.ecommerce.service.mapper.ProductMapper;
 import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.CategoryQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,8 +26,7 @@ import java.util.Map;
 public class CategoryQueryService implements CategoryQueryHandler {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
-    private final ProductQueryRepository productQueryRepository;
-    private final ProductMapper productMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 모든 카테고리를 조회하는 API 메소드
@@ -69,7 +64,7 @@ public class CategoryQueryService implements CategoryQueryHandler {
         // category에 사용
         CategoryDto.Detail categoryDetail = categoryMapper.toCategoryDetail(parentCategory);
 
-        // 서브 카테고리를 포함시키는 경우
+        List<Long> categoryIds;
         if (query.isIncludeSubCategories()) {
             // 전체 카테고리 flat 조회
             List<Category> allCategories = categoryRepository.findAll();
@@ -78,26 +73,21 @@ public class CategoryQueryService implements CategoryQueryHandler {
             Map<Long, List<Category>> childrenMap = buildChildrenMap(allCategories);
 
             // 부모 + 자식 카테고리의 모든 카테고리 ID 조회
-            List<Long> collectedIds = collectSubCategoryIds(parentCategory, childrenMap);
-
-            // 카테고리 ID에 속하는 모든 Product 조회 (DTO Projection)
-            Page<ProductDto.ProductSummary> result = productQueryRepository.getCategoriesProducts(collectedIds, query);
-
-            // 페이징 정보 Build
-            PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
-                    .totalItems((int) result.getTotalElements())
-                    .totalPages((int) result.getTotalPages())
-                    .currentPage(result.getNumber())
-                    .perPage(result.getSize())
-                    .build();
-
-            return ProductResponse.CategoryProducts.builder()
-                    .category(categoryDetail)
-                    .items(result.getContent())
-                    .pagination(paginationInfo)
-                    .build();
+            categoryIds = collectSubCategoryIds(parentCategory, childrenMap);
+        } else {
+            categoryIds = List.of(parentCategory.getId());
         }
-        return null;
+
+        ProductResponse.GetProductList products = productNoSqlQueryService.getProductsByCategoryIds(
+                categoryIds,
+                query.getRequest()
+        );
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(categoryDetail)
+                .items(products.getItems())
+                .pagination(products.getPagination())
+                .build();
     }
 
     //-----------------------------------------Helper Method----------------------------------------------
@@ -133,14 +123,16 @@ public class CategoryQueryService implements CategoryQueryHandler {
     }
 
     private List<Long> collectSubCategoryIds(Category parentCategory, Map<Long, List<Category>> childrenMap) {
-        // 자식 카테고리 조회
-        List<Category> childrenList = childrenMap.getOrDefault(parentCategory.getId(), new ArrayList<>());
+        List<Long> categoryIds = new ArrayList<>();
+        collectSubCategoryIds(parentCategory, childrenMap, categoryIds);
+        return categoryIds;
+    }
 
-        // 부모 카테고리 추가
-        childrenList.add(parentCategory);
-
-        return childrenList.stream()
-                .map(Category::getId)
-                .toList();
+    private void collectSubCategoryIds(Category category,
+                                       Map<Long, List<Category>> childrenMap,
+                                       List<Long> categoryIds) {
+        categoryIds.add(category.getId());
+        childrenMap.getOrDefault(category.getId(), List.of())
+                .forEach(child -> collectSubCategoryIds(child, childrenMap, categoryIds));
     }
 }

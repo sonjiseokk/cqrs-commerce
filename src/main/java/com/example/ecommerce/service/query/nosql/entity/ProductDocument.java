@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -14,6 +16,11 @@ import java.util.List;
 import java.util.Map;
 
 @Document(collection = "products")
+@CompoundIndexes({
+        @CompoundIndex(name = "idx_products_latest", def = "{'status': 1, 'createdAt': -1, '_id': -1}"),
+        @CompoundIndex(name = "idx_products_popular", def = "{'status': 1, 'rating.count': -1, 'rating.average': -1, '_id': -1}"),
+        @CompoundIndex(name = "idx_products_category_latest", def = "{'categories._id': 1, 'status': 1, 'createdAt': -1, '_id': -1}")
+})
 @Data
 @Builder
 @NoArgsConstructor
