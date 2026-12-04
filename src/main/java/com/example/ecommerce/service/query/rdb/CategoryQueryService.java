@@ -87,7 +87,7 @@ public class CategoryQueryService implements CategoryQueryHandler {
             PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
                     .totalItems((int) result.getTotalElements())
                     .totalPages((int) result.getTotalPages())
-                    .currentPage(result.getNumber())
+                    .currentPage(result.getNumber() + 1)
                     .perPage(result.getSize())
                     .build();
 

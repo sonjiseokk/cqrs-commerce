@@ -8,11 +8,12 @@ import com.example.ecommerce.repository.ProductRepository;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
+import com.example.ecommerce.service.query.CategoryQueryHandler;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,12 +24,12 @@ import java.util.List;
 @Slf4j
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
-@Primary
 public class ProductQueryService implements ProductQueryHandler {
     private final ProductRepository productRepository;
     private final ProductQueryRepository queryRepository;
     private final ProductMapper productMapper;
     private final ProductQueryRepository productQueryRepository;
+    private final CategoryQueryHandler categoryQueryHandler;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -37,7 +38,7 @@ public class ProductQueryService implements ProductQueryHandler {
         PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
                 .totalItems((int) result.getTotalElements())
                 .totalPages((int) result.getTotalPages())
-                .currentPage(result.getNumber())
+                .currentPage(result.getNumber() + 1)
                 .perPage(result.getSize())
                 .build();
 
@@ -73,5 +74,24 @@ public class ProductQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(ProductQuery.CategoryProducts query) {
+        // ProductQuery.CategoryProducts → CategoryQuery.CategoryProducts 변환
+        CategoryQuery.CategoryProducts categoryQuery = CategoryQuery.CategoryProducts.builder()
+                .categoryId(query.getCategoryId())
+                .includeSubCategories(query.isIncludeSubCategories())
+                .request(query.getPagination())
+                .build();
+
+        // CategoryQueryHandler에 위임
+        ProductResponse.CategoryProducts result = categoryQueryHandler.getCategoryProducts(categoryQuery);
+
+        // ProductResponse.CategoryProducts → ProductResponse.GetProductList 변환
+        return ProductResponse.GetProductList.builder()
+                .items(result.getItems())
+                .pagination(result.getPagination())
+                .build();
     }
 }
