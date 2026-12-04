@@ -11,9 +11,12 @@ import com.example.ecommerce.service.query.ProductQueryHandler;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -21,6 +24,8 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ProductController {
     private final ProductQueryHandler queryHandler;
+    @Qualifier("productNoSqlQueryService")
+    private final ProductQueryHandler noSqlQueryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
 
@@ -57,6 +62,40 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수를 기준으로 인기 상품을 조회합니다. (NoSQL - MongoDB)
+     *
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(
+            @RequestParam(required = false, defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> response = noSqlQueryHandler.getPopularProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 생성일 기준으로 최신 상품을 조회합니다. (NoSQL - MongoDB)
+     *
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts(
+            @RequestParam(required = false, defaultValue = "10") int limit) {
+        List<ProductDto.ProductSummary> response = noSqlQueryHandler.getNewProducts(limit);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."));
     }
 
     /**

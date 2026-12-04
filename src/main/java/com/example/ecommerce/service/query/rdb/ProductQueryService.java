@@ -66,12 +66,16 @@ public class ProductQueryService implements ProductQueryHandler {
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return productQueryRepository.getNewProducts();
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        return productQueryRepository.getNewProducts().stream()
+                .limit(limit)
+                .toList();
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return productQueryRepository.getPopularProducts();
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        return productQueryRepository.getPopularProducts().stream()
+                .limit(limit)
+                .toList();
     }
 }
