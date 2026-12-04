@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -87,6 +88,65 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    private static final String PRODUCTS_COLLECTION = "products";
+    private static final String STATUS_ACTIVE = "ACTIVE";
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        Criteria statusCriteria = Criteria.where("status").is(STATUS_ACTIVE);
+
+        Sort sort = Sort.by(
+                Sort.Order.desc("rating.average"),
+                Sort.Order.desc("rating.count"),
+                Sort.Order.desc("createdAt")
+        );
+
+        return queryWithCount(statusCriteria, sort, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findLatestProducts(Pageable pageable) {
+        Criteria statusCriteria = Criteria.where("status").is(STATUS_ACTIVE);
+
+        Sort sort = Sort.by(Sort.Order.desc("createdAt"));
+
+        return queryWithCount(statusCriteria, sort, pageable);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("status").is(STATUS_ACTIVE),
+                Criteria.where("categories.id").is(categoryId)
+        );
+
+        Sort sort = Sort.by(Sort.Order.desc("createdAt"));
+
+        return queryWithCount(criteria, sort, pageable);
+    }
+
+    private Page<ProductDocument> queryWithCount(Criteria criteria, Sort sort, Pageable pageable) {
+        Query query = new Query(criteria)
+                .with(sort)
+                .with(pageable);
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(
+                new Query(criteria),
+                ProductDocument.class,
+                PRODUCTS_COLLECTION
+        );
+
+        List<ProductDocument> content = mongoTemplate.find(
+                query,
+                ProductDocument.class,
+                PRODUCTS_COLLECTION
+        );
 
         return new PageImpl<>(content, pageable, totalItems);
     }

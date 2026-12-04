@@ -74,4 +74,19 @@ public class ProductQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return productQueryRepository.getPopularProducts();
     }
+
+    @Override
+    public ProductResponse.GetProductList getPopularProductList(PaginationDto.PaginationRequest pagination) {
+        throw new UnsupportedOperationException("인기 상품 목록 조회는 NoSQL 구현체(ProductNoSqlQueryService)를 사용합니다.");
+    }
+
+    @Override
+    public ProductResponse.GetProductList getLatestProductList(PaginationDto.PaginationRequest pagination) {
+        throw new UnsupportedOperationException("최신 상품 목록 조회는 NoSQL 구현체(ProductNoSqlQueryService)를 사용합니다.");
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, PaginationDto.PaginationRequest pagination) {
+        throw new UnsupportedOperationException("카테고리별 상품 목록 조회는 NoSQL 구현체(ProductNoSqlQueryService)를 사용합니다.");
+    }
 }

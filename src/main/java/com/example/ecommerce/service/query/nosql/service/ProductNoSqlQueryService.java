@@ -98,4 +98,43 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
     }
+
+    @Override
+    public ProductResponse.GetProductList getPopularProductList(PaginationDto.PaginationRequest pagination) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(pagination.toPageable());
+        return toGetProductList(productDocuments);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getLatestProductList(PaginationDto.PaginationRequest pagination) {
+        Page<ProductDocument> productDocuments = productSearchOperations.findLatestProducts(pagination.toPageable());
+        return toGetProductList(productDocuments);
+    }
+
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, PaginationDto.PaginationRequest pagination) {
+        if (categoryId == null) {
+            throw new IllegalArgumentException("categoryId는 필수입니다.");
+        }
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryId, pagination.toPageable());
+        return toGetProductList(productDocuments);
+    }
+
+    private ProductResponse.GetProductList toGetProductList(Page<ProductDocument> productDocuments) {
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
 }
