@@ -36,4 +36,37 @@ public class ProductQuery {
     public static class GetProduct {
         private Long productId;
     }
+
+    /**
+     * 인기 상품 조회 Query
+     * - rating.average DESC, rating.count DESC 정렬
+     */
+    @Data
+    @Builder
+    public static class PopularProducts {
+        private PaginationDto.PaginationRequest pagination;
+    }
+
+    /**
+     * 최신 상품 조회 Query
+     * - createdAt DESC 정렬
+     */
+    @Data
+    @Builder
+    public static class RecentProducts {
+        private PaginationDto.PaginationRequest pagination;
+    }
+
+    /**
+     * 카테고리별 상품 조회 Query
+     * - categories._id 필터
+     * - sort: recent(기본) | popular
+     */
+    @Data
+    @Builder
+    public static class CategoryProducts {
+        private Long categoryId;
+        private String sort; // "recent" | "popular"
+        private PaginationDto.PaginationRequest pagination;
+    }
 }

@@ -65,13 +65,21 @@ public class ProductQueryService implements ProductQueryHandler {
         return content;
     }
 
+    // 아래 3개 API는 NoSQL(MongoDB) 기반 전용 API입니다.
+    // RDB 구현체에서는 지원하지 않으며, ProductNoSqlQueryService에서 구현됩니다.
+
     @Override
-    public List<ProductDto.ProductSummary> getNewProducts() {
-        return productQueryRepository.getNewProducts();
+    public ProductResponse.GetProductList getPopularProducts(ProductQuery.PopularProducts query) {
+        throw new UnsupportedOperationException("인기 상품 조회는 NoSQL 전용 API입니다.");
     }
 
     @Override
-    public List<ProductDto.ProductSummary> getPopularProducts() {
-        return productQueryRepository.getPopularProducts();
+    public ProductResponse.GetProductList getRecentProducts(ProductQuery.RecentProducts query) {
+        throw new UnsupportedOperationException("최신 상품 조회는 NoSQL 전용 API입니다.");
+    }
+
+    @Override
+    public ProductResponse.GetProductList getCategoryProducts(ProductQuery.CategoryProducts query) {
+        throw new UnsupportedOperationException("카테고리별 상품 조회는 NoSQL 전용 API입니다.");
     }
 }
