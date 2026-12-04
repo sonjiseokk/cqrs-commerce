@@ -9,10 +9,12 @@ import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +39,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +95,91 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return getNewProducts(5);
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return getPopularProducts(5);
+    }
+
+    /**
+     * 인기 상품 조회 (NoSQL)
+     * - rating.count DESC 정렬
+     */
+    public List<ProductDto.ProductSummary> getPopularProducts(int limit) {
+        List<ProductDocument> documents = productSearchOperations.findPopularProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    /**
+     * 최신 상품 조회 (NoSQL)
+     * - createdAt DESC 정렬
+     */
+    public List<ProductDto.ProductSummary> getNewProducts(int limit) {
+        List<ProductDocument> documents = productSearchOperations.findNewProducts(limit);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    /**
+     * 카테고리별 상품 조회 (NoSQL)
+     * - includeSubCategories=true 인 경우 자식 카테고리 ID 재귀 수집
+     */
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId,
+                                                                 boolean includeSubCategories,
+                                                                 PaginationDto.PaginationRequest pagination) {
+        // 카테고리 존재 확인
+        CategoryDocument categoryDocument = categoryDocumentRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException("category", categoryId));
+
+        // 조회 대상 카테고리 ID 목록 구성
+        List<Long> categoryIds = new ArrayList<>();
+        categoryIds.add(categoryId);
+
+        if (includeSubCategories) {
+            categoryIds.addAll(collectSubCategoryIds(categoryId));
+        }
+
+        Pageable pageable = pagination.toPageable();
+
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryIds, pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) productDocuments.getTotalElements())
+                .totalPages(productDocuments.getTotalPages())
+                .currentPage(productDocuments.getNumber() + 1)
+                .perPage(productDocuments.getNumberOfElements())
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    /**
+     * 부모 카테고리 ID 기준으로 모든 자식 카테고리 ID를 재귀적으로 수집
+     */
+    private List<Long> collectSubCategoryIds(Long parentId) {
+        List<Long> collected = new ArrayList<>();
+
+        List<CategoryDocument> children = categoryDocumentRepository.findByParentId(parentId);
+
+        for (CategoryDocument child : children) {
+            collected.add(child.getId());
+            collected.addAll(collectSubCategoryIds(child.getId()));
+        }
+
+        return collected;
     }
 }
