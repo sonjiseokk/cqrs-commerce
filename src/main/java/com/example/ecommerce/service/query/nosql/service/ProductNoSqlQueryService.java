@@ -30,7 +30,11 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@Primary
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+
+    private static final int MAIN_PAGE_PRODUCT_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -91,11 +95,19 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        List<ProductDocument> productDocuments = productSearchOperations.findNewProducts(MAIN_PAGE_PRODUCT_LIMIT);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        List<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(MAIN_PAGE_PRODUCT_LIMIT);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
