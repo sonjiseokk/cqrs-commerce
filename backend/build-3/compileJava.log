@@ -1,0 +1,171 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+/workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:62: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+        private Integer page = 1;
+                        ^
+/workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:63: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+        private Integer perPage = 10;
+                        ^
+/workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:64: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+        private String sort = "created_at:desc";
+                       ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:62: warning: Unmapped target property: "images".
+    ProductOption toProductOptionEntity(ProductDto.Option dto,
+                  ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:69: warning: Unmapped target property: "isPrimary".
+    ProductImage toProductImageEntity(ProductDto.ImageDetail dto,
+                 ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductPrice price" to "ProductDto.Price price".
+    ProductDto.ProductDetail toProductDetailDto(Product product);
+                             ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "optionGroupId". Mapping from Collection element "ProductOptionGroup optionGroups" to "ProductDto.OptionGroup optionGroups".
+    ProductDto.ProductDetail toProductDetailDto(Product product);
+                             ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "relatedProducts".
+    ProductDto.ProductDetail toProductDetailDto(Product product);
+                             ^
+/workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:168: warning: Unmapped target property: "optionGroupId".
+    ProductDto.Option toProductOptionDto(ProductOption productOption);
+                      ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductRequest.ProductPriceDto price" to "ProductDto.Price price".
+    ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionDto optionGroups[].options" to "ProductDto.Option optionGroups[].options".
+    ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionGroupDto optionGroups" to "ProductDto.OptionGroup optionGroups".
+    ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, isPrimary". Mapping from Collection element "ProductRequest.ImageDto images" to "ProductDto.ImageDetail images".
+    ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductRequest.ProductPriceDto price" to "ProductDto.Price price".
+    ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionDto optionGroups[].options" to "ProductDto.Option optionGroups[].options".
+    ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionGroupDto optionGroups" to "ProductDto.OptionGroup optionGroups".
+    ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, isPrimary". Mapping from Collection element "ProductRequest.ImageDto images" to "ProductDto.ImageDetail images".
+    ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                 ^
+/workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:37: warning: Unmapped target property: "isPrimary".
+    ProductCommand.CreateImage toCreateImageCommand(ProductRequest.ImageDto request, Long productId);
+                               ^
+/workspace/src/main/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImpl.java:105: error: method and in interface Streamable<T> cannot be applied to given types;
+                .with(Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.Direction.DESC, "id"))
+                                                               ^
+  required: Order[]
+  found:    Direction,String
+  reason: varargs mismatch; Direction cannot be converted to Order
+  where T is a type-variable:
+    T extends Object declared in interface Streamable
+/workspace/src/main/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImpl.java:115: error: method and in interface Streamable<T> cannot be applied to given types;
+                .with(Sort.by(Sort.Direction.DESC, "rating.count").and(Sort.Direction.DESC, "id"))
+                                                                  ^
+  required: Order[]
+  found:    Direction,String
+  reason: varargs mismatch; Direction cannot be converted to Order
+  where T is a type-variable:
+    T extends Object declared in interface Streamable
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+2 errors
+18 warnings
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /workspace/src/main/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImpl.java:105: error: method and in interface Streamable<T> cannot be applied to given types;
+                  .with(Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.Direction.DESC, "id"))
+                                                                 ^
+    required: Order[]
+    found:    Direction,String
+    reason: varargs mismatch; Direction cannot be converted to Order
+    where T is a type-variable:
+      T extends Object declared in interface Streamable
+  /workspace/src/main/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImpl.java:115: error: method and in interface Streamable<T> cannot be applied to given types;
+                  .with(Sort.by(Sort.Direction.DESC, "rating.count").and(Sort.Direction.DESC, "id"))
+                                                                    ^
+    required: Order[]
+    found:    Direction,String
+    reason: varargs mismatch; Direction cannot be converted to Order
+    where T is a type-variable:
+      T extends Object declared in interface Streamable
+  /workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:62: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+          private Integer page = 1;
+                          ^
+  /workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:63: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+          private Integer perPage = 10;
+                          ^
+  /workspace/src/main/java/com/example/ecommerce/controller/dto/ProductRequest.java:64: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+          private String sort = "created_at:desc";
+                         ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:62: warning: Unmapped target property: "images".
+      ProductOption toProductOptionEntity(ProductDto.Option dto,
+                    ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:69: warning: Unmapped target property: "isPrimary".
+      ProductImage toProductImageEntity(ProductDto.ImageDetail dto,
+                   ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductPrice price" to "ProductDto.Price price".
+      ProductDto.ProductDetail toProductDetailDto(Product product);
+                               ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "optionGroupId". Mapping from Collection element "ProductOptionGroup optionGroups" to "ProductDto.OptionGroup optionGroups".
+      ProductDto.ProductDetail toProductDetailDto(Product product);
+                               ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:79: warning: Unmapped target property: "relatedProducts".
+      ProductDto.ProductDetail toProductDetailDto(Product product);
+                               ^
+  /workspace/src/main/java/com/example/ecommerce/service/mapper/ProductMapper.java:168: warning: Unmapped target property: "optionGroupId".
+      ProductDto.Option toProductOptionDto(ProductOption productOption);
+                        ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductRequest.ProductPriceDto price" to "ProductDto.Price price".
+      ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionDto optionGroups[].options" to "ProductDto.Option optionGroups[].options".
+      ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionGroupDto optionGroups" to "ProductDto.OptionGroup optionGroups".
+      ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:13: warning: Unmapped target properties: "id, isPrimary". Mapping from Collection element "ProductRequest.ImageDto images" to "ProductDto.ImageDetail images".
+      ProductCommand.CreateProduct toCreateCommand(ProductRequest.Product request);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target property: "discountPercentage". Mapping from property "ProductRequest.ProductPriceDto price" to "ProductDto.Price price".
+      ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionDto optionGroups[].options" to "ProductDto.Option optionGroups[].options".
+      ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, optionGroupId". Mapping from Collection element "ProductRequest.OptionGroupDto optionGroups" to "ProductDto.OptionGroup optionGroups".
+      ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:29: warning: Unmapped target properties: "id, isPrimary". Mapping from Collection element "ProductRequest.ImageDto images" to "ProductDto.ImageDetail images".
+      ProductCommand.UpdateProduct toUpdateCommand(ProductRequest.Product request, Long productId);
+                                   ^
+  /workspace/src/main/java/com/example/ecommerce/controller/mapper/ProductRequestMapper.java:37: warning: Unmapped target property: "isPrimary".
+      ProductCommand.CreateImage toCreateImageCommand(ProductRequest.ImageDto request, Long productId);
+                                 ^
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Some input files use or override a deprecated API.
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  2 errors
+  18 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 2m 55s
+1 actionable task: 1 executed
