@@ -1,0 +1,185 @@
+{
+  "test": "frontend",
+  "candidate": "build-3",
+  "commit": "68eb8f04f468ba02ae22ceefa0e6562ce50da290",
+  "ancestryVerified": true,
+  "commands": [
+    {
+      "command": "pnpm check",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "check.log",
+      "checkout": "LF as in reference round; check-crlf-infra.log is the superseded Windows checkout run"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 2,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "typecheck.log"
+    },
+    {
+      "command": "pnpm test:unit",
+      "exitCode": 0,
+      "passed": true,
+      "classification": "PASS",
+      "log": "unit.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 2,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "build.log"
+    },
+    {
+      "command": "private Playwright baseline",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "NOT-RUN",
+      "log": "baseline.log",
+      "reason": "Playwright webServer build failed before tests ran"
+    },
+    {
+      "command": "private Playwright benchmark",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "NOT-RUN",
+      "log": "benchmark.log",
+      "reason": "Playwright webServer build failed before tests ran"
+    }
+  ],
+  "tests": [
+    {
+      "name": "baseline-B1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B3",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B4",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B5",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B6",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B7",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B8",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-3",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-4",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "C1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "U1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "U2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "S1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "S2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "E1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,"
+    },
+    {
+      "name": "E2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,"
+    },
+    {
+      "name": "E3",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,"
+    },
+    {
+      "name": "E4",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN",
+      "rawStatus": "HARNESS-ERROR",
+      "reason": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,"
+    }
+  ],
+  "failureClassification": "CODE-FAIL",
+  "tools": {
+    "node": "22.19.0",
+    "pnpm": "10.14.0",
+    "playwright": "1.61.1",
+    "chrome": "158.0.8127.108"
+  }
+}

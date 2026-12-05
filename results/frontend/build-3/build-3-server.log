@@ -1,0 +1,141 @@
+오후 10:51:01 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.1.5  ready in 667 ms
+
+  ➜  Local:   http://127.0.0.1:4390/
+(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:
+  C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/index.html
+
+  Build failed with 1 error:
+
+[31m[PARSE_ERROR] [0mIdentifier `OrderFilters` has already been declared
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m virtual-module:C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue?id=0:19:8 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m19 │[0m [38;5;249mi[0m[38;5;249mm[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m [0mOrderFilters[38;5;249m [0m[38;5;249mf[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249m@[0m[38;5;249m/[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m/[0m[38;5;249mO[0m[38;5;249mr[0m[38;5;249md[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mF[0m[38;5;249mi[0m[38;5;249ml[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mv[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m"[0m
+ [38;5;240m   │[0m        ──────┬─────  
+ [38;5;240m   │[0m              ╰─────── `OrderFilters` has already been declared here
+ [38;5;240m   │[0m 
+ [38;5;246m25 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249mt[0m[38;5;249my[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m [0mOrderFilters[38;5;249m,[0m
+ [38;5;240m   │[0m        ──────┬─────  
+ [38;5;240m   │[0m              ╰─────── It can not be redeclared here
+[38;5;246m────╯[0m
+
+    at aggregateBindingErrorsIntoJsError (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/rolldown@1.1.5/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/rolldown@1.1.5/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+    at scan (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/rolldown@1.1.5/node_modules/rolldown/dist/experimental-index.mjs:187:3)
+    at async Object.build (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30762:3)
+    at async scan (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30701:4)
+    at async file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:33703:15
+오후 10:51:02 [vite] (client) Pre-transform error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+오후 10:51:02 [vite] (client) dependencies optimized: @tanstack/vue-query, vue-router, vue
+오후 10:51:03 [vite] (client) dependencies optimized: @tabler/icons-vue, zod
+오후 10:51:03 [vite] Internal server error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+      at ScriptCompileContext.error (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:20251:11)
+      at Object.compileScript (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:25418:17)
+      at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)
+      at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)
+      at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)
+      at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)
+      at async loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)
+      at async viteTransformMiddleware (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24604:20)
+오후 10:51:13 [vite] Internal server error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+      at ScriptCompileContext.error (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:20251:11)
+      at Object.compileScript (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:25418:17)
+      at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)
+      at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)
+      at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)
+      at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)
+      at async loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)
+      at async viteTransformMiddleware (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24604:20)
+오후 10:51:23 [vite] Internal server error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+      at ScriptCompileContext.error (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:20251:11)
+      at Object.compileScript (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:25418:17)
+      at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)
+      at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)
+      at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)
+      at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)
+      at async loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)
+      at async viteTransformMiddleware (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24604:20)
+오후 10:51:33 [vite] Internal server error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+      at ScriptCompileContext.error (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:20251:11)
+      at Object.compileScript (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:25418:17)
+      at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)
+      at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)
+      at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)
+      at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)
+      at async loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)
+      at async viteTransformMiddleware (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24604:20)
+오후 10:51:43 [vite] Internal server error: [@vue/compiler-sfc] different imports aliased to same local name.
+
+C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+23 |  import {
+24 |    DEFAULT_FILTERS,
+25 |    type OrderFilters,
+   |    ^^^^^^^^^^^^^^^^^
+26 |    type OrderId,
+27 |    OrderIdSchema,
+  Plugin: vite:vue
+  File: C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue
+      at ScriptCompileContext.error (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:20251:11)
+      at Object.compileScript (C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\work\frontend\build-3\node_modules\.pnpm\@vue+compiler-sfc@3.5.40\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:25418:17)
+      at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)
+      at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)
+      at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)
+      at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)
+      at async loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)
+      at async viteTransformMiddleware (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24604:20)

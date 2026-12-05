@@ -1,0 +1,84 @@
+{
+  "candidate": "build-3",
+  "harnessVersion": "45-v2-event-contract-1",
+  "candidateRoot": "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3",
+  "generatedAt": "2026-12-05T13:48:18.663Z",
+  "tests": [
+    {
+      "id": "E1",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [],
+      "observations": [],
+      "api": [],
+      "cacheTrace": [],
+      "regressions": [],
+      "errors": [],
+      "diagnosticStatus": "RUNTIME-UNRESOLVED",
+      "failure": {
+        "message": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,",
+        "stack": "Error: [@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,\n    at ScriptCompileContext.error (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:20251:11)\n    at Object.compileScript (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:25418:17)\n    at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)\n    at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)\n    at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)\n    at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)\n    at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)\n    at loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E2",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [],
+      "observations": [],
+      "api": [],
+      "cacheTrace": [],
+      "regressions": [],
+      "errors": [],
+      "diagnosticStatus": "RUNTIME-UNRESOLVED",
+      "failure": {
+        "message": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,",
+        "stack": "Error: [@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,\n    at ScriptCompileContext.error (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:20251:11)\n    at Object.compileScript (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:25418:17)\n    at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)\n    at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)\n    at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)\n    at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)\n    at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)\n    at loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)\n    at fetchModule (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:33584:15)\n    at ModuleFetcher.fetchAndProcess (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vitest@4.1.10_@types+node@2_69fa4305aa750fb4e806aa0dd0566cfe/node_modules/vitest/dist/chunks/cli-api.BK8pd4xc.js:1134:43)"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E3",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [],
+      "observations": [],
+      "api": [],
+      "cacheTrace": [],
+      "regressions": [],
+      "errors": [],
+      "diagnosticStatus": "RUNTIME-UNRESOLVED",
+      "failure": {
+        "message": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,",
+        "stack": "Error: [@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,\n    at ScriptCompileContext.error (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:20251:11)\n    at Object.compileScript (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:25418:17)\n    at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)\n    at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)\n    at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)\n    at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)\n    at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)\n    at loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)\n    at fetchModule (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:33584:15)\n    at ModuleFetcher.fetchAndProcess (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vitest@4.1.10_@types+node@2_69fa4305aa750fb4e806aa0dd0566cfe/node_modules/vitest/dist/chunks/cli-api.BK8pd4xc.js:1134:43)"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E4",
+      "status": "HARNESS-ERROR",
+      "phase": "mount",
+      "preconditions": [],
+      "observations": [],
+      "api": [],
+      "cacheTrace": [],
+      "regressions": [],
+      "errors": [],
+      "diagnosticStatus": "RUNTIME-UNRESOLVED",
+      "failure": {
+        "message": "[@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,",
+        "stack": "Error: [@vue/compiler-sfc] different imports aliased to same local name.\n\nC:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/build-3/src/views/OrdersView.vue\n23 |  import {\n24 |    DEFAULT_FILTERS,\n25 |    type OrderFilters,\n   |    ^^^^^^^^^^^^^^^^^\n26 |    type OrderId,\n27 |    OrderIdSchema,\n    at ScriptCompileContext.error (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:20251:11)\n    at Object.compileScript (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\work\\frontend\\reference\\node_modules\\.pnpm\\@vue+compiler-sfc@3.5.40\\node_modules\\@vue\\compiler-sfc\\dist\\compiler-sfc.cjs.js:25418:17)\n    at resolveScript (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:302:36)\n    at genScriptCode (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1479:17)\n    at transformMain (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1361:53)\n    at TransformPluginContext.handler (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/@vitejs+plugin-vue@6.0.8_vi_71909b4e360d99318c5c1072569a5cbb/node_modules/@vitejs/plugin-vue/dist/index.mjs:1763:27)\n    at EnvironmentPluginContainer.transform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30201:51)\n    at loadAndTransform (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:20124:26)\n    at fetchModule (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vite@8.1.5_@types+node@26.1.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:33584:15)\n    at ModuleFetcher.fetchAndProcess (file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/work/frontend/reference/node_modules/.pnpm/vitest@4.1.10_@types+node@2_69fa4305aa750fb4e806aa0dd0566cfe/node_modules/vitest/dist/chunks/cli-api.BK8pd4xc.js:1134:43)"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    }
+  ]
+}

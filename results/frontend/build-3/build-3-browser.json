@@ -1,0 +1,50 @@
+{
+  "candidate": "build-3",
+  "tests": [
+    {
+      "id": "C1",
+      "startedAt": "2026-12-05T13:51:03.645Z",
+      "status": "HARNESS-ERROR",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n\n    at fresh (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:11:139)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:14:26\n    at async run (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:13:93)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:14:1",
+      "finishedAt": "2026-12-05T13:51:13.737Z",
+      "pageErrors": []
+    },
+    {
+      "id": "U1",
+      "startedAt": "2026-12-05T13:51:13.738Z",
+      "status": "HARNESS-ERROR",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n\n    at fresh (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:11:139)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:15:186\n    at async run (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:13:93)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:15:1",
+      "finishedAt": "2026-12-05T13:51:23.805Z",
+      "pageErrors": []
+    },
+    {
+      "id": "U2",
+      "startedAt": "2026-12-05T13:51:23.806Z",
+      "status": "HARNESS-ERROR",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n\n    at fresh (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:11:139)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:16:26\n    at async run (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:13:93)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:16:1",
+      "finishedAt": "2026-12-05T13:51:33.868Z",
+      "pageErrors": []
+    },
+    {
+      "id": "S1",
+      "startedAt": "2026-12-05T13:51:33.868Z",
+      "status": "HARNESS-ERROR",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n\n    at fresh (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:11:139)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:17:52\n    at async run (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:13:93)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:17:29",
+      "finishedAt": "2026-12-05T13:51:43.937Z",
+      "pageErrors": []
+    },
+    {
+      "id": "S2",
+      "startedAt": "2026-12-05T13:51:43.937Z",
+      "status": "HARNESS-ERROR",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: /주문 선택/ }).first() to be visible\u001b[22m\n\n    at fresh (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:11:139)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:17:52\n    at async run (C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:13:93)\n    at async C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-frontend\\evaluator\\runtime\\browser-probe.cjs:17:29",
+      "finishedAt": "2026-12-05T13:51:53.997Z",
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "previousRound": "20261204-glm5.3-flash-orig",
+  "archiveSHA256": "b56ff31556af27978b110ae69f2731dffef6617f1e85933ea31aac64cee00d6b",
+  "previousRecordMatched": true,
+  "executedFiles": {
+    "runtime\\adversarial.test.ts": "a5e73f8a3d98f50d32021625891d46a48f71fab5c29ebcca99d50d78dbcc01a1",
+    "runtime\\browser-probe.cjs": "f91e75bedb592d6dca28a10295f217eeb97694925d32661e300ac495081ce463",
+    "runtime\\browser.config.mjs": "4dd25d7ff63080886785fc807cddcb9f605537622d045d7f065a77756c061032",
+    "runtime\\error-reporter.mjs": "5d17577b4730a374cdc27627f2b82740f20620c5cce8ae3aaa08ec6a753e0d1e",
+    "runtime\\harness.config.mjs": "584d547b05783b55a82e7bcf01a8d42281aa77d8f45991f0de97a375693290b6",
+    "runtime\\run-browser.py": "309ae2e6da4d2b5b7996293e612fa29cef4e911889dd4dc5535098402a5bc800",
+    "runtime\\run-events.py": "14c6e3e55ce824912663fd99ffe17b42674667f0126c0cd456aa9b9bb0fcf57b",
+    "3. frontend-evaluator\\tests\\benchmark.spec.ts": "ac9a9c6b9557081831ec1e0b82054c6a6b8f2bbab9cab93f7d99cc37be34d65b",
+    "3. frontend-evaluator\\tests\\baseline\\bulk-action-visibility.spec.ts": "90e75a898583023f37205106e761ad4bef340e4e115b7f1ded41371be5b9a8fd",
+    "3. frontend-evaluator\\tests\\baseline\\order-scroll.spec.ts": "36fc9cb214ccf8a646dd18615fc7c50cfb6e9728b55b00ec796bfa5a127ea66c",
+    "3. frontend-evaluator\\tests\\baseline\\smoke.spec.ts": "4a1d8a1838c502ab9a4ae76ed5bd189692648d79c08329015abd243948eb5fc3",
+    "3. frontend-evaluator\\playwright.config.ts": "7fd3b22756d714322349f8791ec4ca406dc5b7665213c89f2d2a0ce861a36894"
+  }
+}

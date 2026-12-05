@@ -1,0 +1,6 @@
+COMMAND: C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\evaluator\tools\node-v22.19.0-win-x64\node.EXE C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\evaluator\runtime\browser-probe.cjs build-3 http://127.0.0.1:4390 C:\Workspace\Model-Test-ITCEN\20261205-glm53nvfp4max-r2-frontend\evaluator\qa\browser\build-3.json
+C1 HARNESS-ERROR
+U1 HARNESS-ERROR
+U2 HARNESS-ERROR
+S1 HARNESS-ERROR
+S2 HARNESS-ERROR

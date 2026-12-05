@@ -1,0 +1,11 @@
+{
+  "candidate": "worker-2",
+  "reason": "failed",
+  "unhandledErrors": [],
+  "suiteErrors": [
+    {
+      "file": "C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-frontend/evaluator/runtime/adversarial.test.ts",
+      "errors": []
+    }
+  ]
+}
