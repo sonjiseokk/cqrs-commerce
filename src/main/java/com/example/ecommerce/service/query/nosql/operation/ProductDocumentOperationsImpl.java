@@ -4,7 +4,11 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -41,6 +45,39 @@ public class ProductDocumentOperationsImpl implements ProductDocumentOperations 
 
             return null;
         }
+    }
+
+    @Override
+    public List<ProductDocument> findTopNewProducts(int limit) {
+        Query query = new Query()
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class);
+    }
+
+    @Override
+    public List<ProductDocument> findTopPopularProducts(int limit) {
+        Query query = new Query(Criteria.where("rating.count").gt(0))
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class);
+    }
+
+    @Override
+    public List<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Query query = new Query(Criteria.where("categories.id").in(categoryIds))
+                .with(pageable);
+
+        return mongoTemplate.find(query, ProductDocument.class);
+    }
+
+    @Override
+    public long countProductsByCategoryIds(List<Long> categoryIds) {
+        Query query = new Query(Criteria.where("categories.id").in(categoryIds));
+
+        return mongoTemplate.count(query, ProductDocument.class);
     }
 
     // 단일 상품을 위한 MongoDB Aggregation 파이프라인 구성
