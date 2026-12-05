@@ -1,0 +1,11 @@
+BATCH_START 
+
+> Task :compileJava
+Note: C:\TempFolder\eval-20261205-glm53nvfp4max\r2\backend\worker-2\project\src\main\java\com\example\ecommerce\service\query\nosql\sync\handler\document\ProductPriceDMEHandler.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+[Incubating] Problems report is available at: file:///C:/TempFolder/eval-20261205-glm53nvfp4max/r2/backend/worker-2/project/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 9s
+1 actionable task: 1 executed
+GRADLE_EXIT=0 
