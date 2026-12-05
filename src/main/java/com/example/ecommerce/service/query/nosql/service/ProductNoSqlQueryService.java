@@ -6,23 +6,26 @@ import com.example.ecommerce.controller.dto.ProductResponse;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.mapper.ProductNoSqlMapper;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
 import com.example.ecommerce.service.query.nosql.entity.BrandDocument;
+import com.example.ecommerce.service.query.nosql.entity.CategoryDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.SellerDocument;
 import com.example.ecommerce.service.query.nosql.operation.ProductDocumentOperations;
 import com.example.ecommerce.service.query.nosql.repository.BrandDocumentRepository;
+import com.example.ecommerce.service.query.nosql.repository.CategoryDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepository;
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +39,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final CategoryDocumentRepository categoryDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +95,47 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        return productSearchOperations.findNewProducts(5).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        return productSearchOperations.findPopularProducts(5).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+    }
+
+    public ProductResponse.CategoryProducts getCategoryProducts(CategoryQuery.CategoryProducts query) {
+        CategoryDocument category = categoryDocumentRepository.findById(query.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("category", query.getCategoryId()));
+
+        List<Long> categoryIds = new ArrayList<>();
+        categoryIds.add(category.getId());
+        if (query.isIncludeSubCategories() && category.getChildren() != null) {
+            category.getChildren().forEach(child -> categoryIds.add(child.getId()));
+        }
+
+        PaginationDto.PaginationRequest request = query.getRequest();
+        Page<ProductDocument> page = productSearchOperations.findProductsByCategoryIds(
+                categoryIds, request.toPageable());
+
+        PaginationDto.PaginationInfo pagination = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .currentPage(request.getPage())
+                .perPage(request.getSize())
+                .build();
+
+        List<ProductDto.ProductSummary> items = page.getContent().stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .collect(Collectors.toList());
+
+        return ProductResponse.CategoryProducts.builder()
+                .category(productNoSqlMapper.toCategoryDetailDto(category))
+                .items(items)
+                .pagination(pagination)
+                .build();
     }
 }
