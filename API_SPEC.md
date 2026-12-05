@@ -727,6 +727,157 @@ Authorization: Bearer {token}
 }
 ```
 
+### 인기 상품 목록 조회
+
+**GET /api/v1/products/popular**
+
+리뷰 수 기준 인기 상품 상위 5개를 조회합니다. 판매중(ACTIVE) 상품만 대상입니다. (MongoDB 조회)
+
+**요청 파라미터**
+없음
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 123,
+     "name": "슈퍼 편안한 소파",
+     "slug": "super-comfortable-sofa",
+     "short_description": "최고급 소재로 만든 편안한 소파",
+     "base_price": 599000,
+     "sale_price": 499000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/sofa1.jpg",
+       "alt_text": "브라운 소파 정면"
+     },
+     "brand": {
+       "id": 2,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.7,
+     "review_count": 128,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-04-10T09:30:00Z"
+   },
+   // ... 추가 상품 항목 (최대 5개)
+ ],
+ "message": "인기 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 신규 상품 목록 조회
+
+**GET /api/v1/products/new**
+
+최신 등록 순 신규 상품 상위 5개를 조회합니다. 판매중(ACTIVE) 상품만 대상입니다. (MongoDB 조회)
+
+**요청 파라미터**
+없음
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 456,
+     "name": "프리미엄 임팩트 드릴",
+     "slug": "premium-impact-drill",
+     "short_description": "강력한 토크의 프리미엄 드릴",
+     "base_price": 189000,
+     "sale_price": 159000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/drill1.jpg",
+       "alt_text": "임팩트 드릴 정면"
+     },
+     "brand": {
+       "id": 3,
+       "name": "파워툴즈"
+     },
+     "seller": {
+       "id": 2,
+       "name": "공구천국"
+     },
+     "rating": 4.9,
+     "review_count": 42,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-04-12T14:20:00Z"
+   },
+   // ... 추가 상품 항목 (최대 5개)
+ ],
+ "message": "신규 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 카테고리 상품 목록 조회
+
+**GET /api/v1/products/category/{categoryId}**
+
+특정 카테고리에 속한 상품 목록을 조회합니다. 판매중(ACTIVE) 상품만 대상이며, 최신 등록순으로 정렬됩니다. (MongoDB 조회, 페이징 지원)
+
+**요청 파라미터**
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| categoryId (path) | int | 예 | 카테고리 ID |
+| page | int | 아니오 (기본값: 1) | 페이지 번호 |
+| size | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": {
+   "items": [
+     {
+       "id": 123,
+       "name": "슈퍼 편안한 소파",
+       "slug": "super-comfortable-sofa",
+       "short_description": "최고급 소재로 만든 편안한 소파",
+       "base_price": 599000,
+       "sale_price": 499000,
+       "currency": "KRW",
+       "primary_image": {
+         "url": "https://example.com/images/sofa1.jpg",
+         "alt_text": "브라운 소파 정면"
+       },
+       "brand": {
+         "id": 2,
+         "name": "편안가구"
+       },
+       "seller": {
+         "id": 1,
+         "name": "홈퍼니처"
+       },
+       "rating": 4.7,
+       "review_count": 128,
+       "in_stock": true,
+       "status": "ACTIVE",
+       "created_at": "2025-04-10T09:30:00Z"
+     },
+     // ... 추가 상품 항목
+   ],
+   "pagination": {
+     "total_items": 100,
+     "total_pages": 10,
+     "current_page": 1,
+     "per_page": 10
+   }
+ },
+ "message": "카테고리 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
 ## 카테고리 API
 
 ### 카테고리 목록 조회

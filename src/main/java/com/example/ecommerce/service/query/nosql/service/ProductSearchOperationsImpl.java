@@ -8,9 +8,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.support.PageableExecutionUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -89,6 +91,37 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findTopNewProducts(int limit) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findTopPopularProducts(int limit) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> searchProductsByCategory(Long categoryId, Pageable pageable) {
+        Query query = new Query(new Criteria().andOperator(
+                        Criteria.where("categories.id").is(categoryId),
+                        Criteria.where("status").is("ACTIVE")))
+                .with(pageable);
+
+        List<ProductDocument> items = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return PageableExecutionUtils.getPage(items, pageable,
+                () -> mongoTemplate.count(Query.of(query).limit(-1).skip(-1), ProductDocument.class, "products"));
     }
 }
 

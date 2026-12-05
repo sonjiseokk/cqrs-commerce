@@ -4,10 +4,17 @@ import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductSearchDocument;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface ProductSearchOperations {
 
     Page<ProductDocument> searchProductsByConditions(ProductQuery.ListProducts query);
+
+    List<ProductDocument> findTopNewProducts(int limit);
+
+    List<ProductDocument> findTopPopularProducts(int limit);
+
+    Page<ProductDocument> searchProductsByCategory(Long categoryId, Pageable pageable);
 }

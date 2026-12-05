@@ -19,7 +19,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -91,11 +93,63 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // 판매중(ACTIVE) 상품을 최신순(createdAt desc, id desc)으로 상위 5개 조회
+        List<ProductDocument> productDocuments = productSearchOperations.findTopNewProducts(5);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // 판매중(ACTIVE) 상품을 리뷰 수(rating.count) 기준 내림차순으로 상위 5개 조회
+        List<ProductDocument> productDocuments = productSearchOperations.findTopPopularProducts(5);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    /**
+     * 특정 카테고리에 속한 판매중(ACTIVE) 상품 목록을 조회합니다.
+     * <p>
+     * MongoDB 조회이므로 Mongo 필드명(createdAt) 기준으로 Pageable을 직접 구성합니다.
+     *
+     * @param categoryId 카테고리 ID
+     * @param page       페이지 번호 (1부터 시작)
+     * @param size       페이지당 아이템 수
+     * @return 카테고리 상품 목록 (페이징 정보 포함)
+     */
+    public ProductResponse.GetProductList getCategoryProducts(String categoryId, int page, int size) {
+        Pageable pageable = PageRequest.of(
+                page - 1,
+                size,
+                Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))
+        );
+
+        Page<ProductDocument> productDocuments = productSearchOperations.searchProductsByCategory(
+                Long.parseLong(categoryId), pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }
