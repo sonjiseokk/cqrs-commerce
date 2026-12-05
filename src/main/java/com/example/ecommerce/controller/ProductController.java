@@ -15,6 +15,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Slf4j
 @RequestMapping("/api/v1/products")
@@ -57,6 +59,38 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 신상품 목록 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최근 등록된 상품 목록을 조회합니다. (최대 5건)
+     *
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "신상품 목록을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 인기 상품 목록 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수 기준 인기 상품 목록을 조회합니다. (최대 5건)
+     *
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = queryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."));
     }
 
     /**
