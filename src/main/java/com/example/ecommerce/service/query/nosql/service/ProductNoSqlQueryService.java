@@ -30,12 +30,16 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@Primary
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final String DELETED_STATUS = "DELETED";
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final ProductDocumentRepository productDocumentRepository;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +95,23 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // DELETED 상품 제외, 최신 생성순(createdAt DESC, id DESC tie-break) 상위 5개
+        List<ProductDocument> documents = productDocumentRepository
+                .findTop5ByStatusNotOrderByCreatedAtDescIdDesc(DELETED_STATUS);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // DELETED 상품 제외, 리뷰 수(rating.count) 기준 내림차순(id DESC tie-break) 상위 5개
+        List<ProductDocument> documents = productDocumentRepository
+                .findTop5ByStatusNotOrderByRating_CountDescIdDesc(DELETED_STATUS);
+
+        return documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
