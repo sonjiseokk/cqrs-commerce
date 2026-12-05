@@ -10,6 +10,7 @@
 4. [카테고리 API](#카테고리-api)
 5. [메인 페이지 API](#메인-페이지-api)
 6. [리뷰 API](#리뷰-api)
+7. [NoSQL 조회 API](#nosql-조회-api)
 
 ## 공통 응답 포맷
 
@@ -1137,6 +1138,184 @@ Authorization: Bearer {token}
  "error": {
    "code": "FORBIDDEN",
    "message": "다른 사용자의 리뷰를 삭제할 권한이 없습니다."
+ }
+}
+```
+
+## NoSQL 조회 API
+
+NoSQL(MongoDB) 조회 전용 엔드포인트입니다. CDC(Debezium + Kafka)를 통해 RDB(PostgreSQL)에서 동기화된 데이터를 조회하며, RDB 기반 기존 API(`/api/v1/products`, `/api/v1/categories`)와 무영향입니다.
+
+### 최신 상품 목록 조회
+
+**GET /api/v1/nosql/products/new**
+
+최신 상품 목록을 조회합니다. (MongoDB 기반, 5개 고정, createdAt 내림차순)
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 123,
+     "name": "슈퍼 편안한 소파",
+     "slug": "super-comfortable-sofa",
+     "shortDescription": "최고급 소재로 만든 편안한 소파",
+     "basePrice": 599000,
+     "salePrice": 499000,
+     "currency": "KRW",
+     "primaryImage": {
+       "url": "https://example.com/images/sofa1.jpg",
+       "altText": "브라운 소파 정면"
+     },
+     "brand": {
+       "id": 2,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.7,
+     "reviewCount": 128,
+     "inStock": true,
+     "status": "ACTIVE",
+     "createdAt": "2025-04-10T09:30:00Z"
+   },
+   // ... 추가 상품 항목
+ ],
+ "message": "최신 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 인기 상품 목록 조회
+
+**GET /api/v1/nosql/products/popular**
+
+인기 상품 목록을 조회합니다. (MongoDB 기반, 5개 고정, 리뷰 수 기준 내림차순)
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 456,
+     "name": "프리미엄 원목 식탁",
+     "slug": "premium-wood-table",
+     "shortDescription": "천연 원목으로 제작된 고급 식탁",
+     "basePrice": 890000,
+     "salePrice": 790000,
+     "currency": "KRW",
+     "primaryImage": {
+       "url": "https://example.com/images/table1.jpg",
+       "altText": "원목 식탁 정면"
+     },
+     "brand": {
+       "id": 3,
+       "name": "우드스토리"
+     },
+     "seller": {
+       "id": 2,
+       "name": "인테리어샵"
+     },
+     "rating": 4.9,
+     "reviewCount": 342,
+     "inStock": true,
+     "status": "ACTIVE",
+     "createdAt": "2025-04-08T14:20:00Z"
+   },
+   // ... 추가 상품 항목
+ ],
+ "message": "인기 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 카테고리별 상품 목록 조회
+
+**GET /api/v1/nosql/categories/{categoryId}/products**
+
+특정 카테고리에 속한 상품 목록을 조회합니다. (MongoDB 기반) `includeSubcategories` 파라미터를 통해 하위 카테고리의 상품 포함 여부를 결정할 수 있습니다.
+
+**요청 파라미터**
+```
+?page=1&size=10&sort=created_at:desc&includeSubcategories=true
+```
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| categoryId | Long | 예 | 조회할 카테고리 ID (URL 경로) |
+| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리의 상품 포함 여부 |
+| page | int | 아니오 (기본값: 1) | 페이지 번호 (1부터 시작) |
+| size | int | 아니오 (기본값: 10) | 페이지당 항목 수 |
+| sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc}. 지원 필드: created_at, price, name |
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": {
+   "category": {
+     "id": 5,
+     "name": "가구",
+     "slug": "furniture",
+     "description": "집을 아름답게 만드는 가구",
+     "level": 1,
+     "imageUrl": "https://example.com/images/category-furniture.jpg",
+     "parent": null
+   },
+   "items": [
+     {
+       "id": 123,
+       "name": "슈퍼 편안한 소파",
+       "slug": "super-comfortable-sofa",
+       "shortDescription": "최고급 소재로 만든 편안한 소파",
+       "basePrice": 599000,
+       "salePrice": 499000,
+       "currency": "KRW",
+       "primaryImage": {
+         "url": "https://example.com/images/sofa1.jpg",
+         "altText": "브라운 소파 정면"
+       },
+       "brand": {
+         "id": 2,
+         "name": "편안가구"
+       },
+       "seller": {
+         "id": 1,
+         "name": "홈퍼니처"
+       },
+       "rating": 4.7,
+       "reviewCount": 128,
+       "inStock": true,
+       "status": "ACTIVE",
+       "createdAt": "2025-04-10T09:30:00Z"
+     },
+     // ... 추가 상품 항목
+   ],
+   "pagination": {
+     "totalItems": 42,
+     "totalPages": 5,
+     "currentPage": 1,
+     "perPage": 10
+   }
+ },
+ "message": "카테고리 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+**에러 응답 예시 (404 Not Found)**
+```json
+{
+ "success": false,
+ "error": {
+   "code": "RESOURCE_NOT_FOUND",
+   "message": "Resource category with id 999 not found",
+   "details": {
+     "resourceType": "category",
+     "resourceId": "999"
+   }
  }
 }
 ```
