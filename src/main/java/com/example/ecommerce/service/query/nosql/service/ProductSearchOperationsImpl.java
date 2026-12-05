@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -89,6 +90,56 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts() {
+        Query query = new Query(new Criteria("status").ne("DELETED"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt")
+                        .and(Sort.by(Sort.Direction.DESC, "_id")))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts() {
+        Query query = new Query(Criteria.where("rating.count").gt(0))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        Criteria criteria = Criteria.where("categories.id").in(categoryIds)
+                .and("status").ne("DELETED");
+
+        Query query = new Query(criteria).with(PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), mapSortFields(pageable.getSort())));
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    /**
+     * pageable의 정렬 필드를 MongoDB 필드 경로로 치환한다.
+     * RDB 참조 구현(toOrderSpecifiers)과 동등하게 createdAt/price/name을 지원하며,
+     * price는 price.basePrice로 매핑한다. 그 외 필드는 그대로 통과한다.
+     */
+    private Sort mapSortFields(Sort sort) {
+        List<Sort.Order> orders = new ArrayList<>();
+        for (Sort.Order order : sort) {
+            String property = order.getProperty();
+            if ("price".equals(property)) {
+                property = "price.basePrice";
+            }
+            orders.add(new Sort.Order(order.getDirection(), property));
+        }
+        return Sort.by(orders);
     }
 }
 

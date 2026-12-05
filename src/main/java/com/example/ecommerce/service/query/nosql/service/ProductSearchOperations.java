@@ -4,10 +4,26 @@ import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import com.example.ecommerce.service.query.nosql.entity.ProductSearchDocument;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface ProductSearchOperations {
 
     Page<ProductDocument> searchProductsByConditions(ProductQuery.ListProducts query);
+
+    /**
+     * 최신 상품 조회 (createdAt 내림차순, 최대 5개)
+     */
+    List<ProductDocument> findNewProducts();
+
+    /**
+     * 인기 상품 조회 (리뷰 수 기준 내림차순, 최대 5개)
+     */
+    List<ProductDocument> findPopularProducts();
+
+    /**
+     * 카테고리 ID 목록에 속한 상품 조회 (페이징)
+     */
+    Page<ProductDocument> findByCategoryIds(List<Long> categoryIds, Pageable pageable);
 }

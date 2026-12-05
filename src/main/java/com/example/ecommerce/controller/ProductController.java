@@ -2,18 +2,24 @@ package com.example.ecommerce.controller;
 
 import com.example.ecommerce.common.ApiResponse;
 import com.example.ecommerce.controller.dto.*;
+import com.example.ecommerce.controller.mapper.CategoryRequestMapper;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
+import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +29,8 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService noSqlQueryService;
+    private final CategoryRequestMapper categoryRequestMapper;
 
     /**
      * 상품 등록
@@ -190,6 +198,61 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 null,
                 "상품 이미지가 성공적으로 삭제되었습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회 (NoSQL)
+     * GET /api/v1/products/new
+     * <p>
+     * 생성일 기준 최신 상품 5개를 조회합니다.
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = noSqlQueryService.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회 (NoSQL)
+     * GET /api/v1/products/popular
+     * <p>
+     * 리뷰 수 기준 인기 상품 5개를 조회합니다.
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = noSqlQueryService.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 조회 (NoSQL)
+     * GET /api/v1/products/category/{categoryId}
+     * <p>
+     * 특정 카테고리에 속한 상품 목록을 페이징으로 조회합니다.
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getCategoryProducts(
+            @PathVariable Long categoryId,
+            @RequestParam(required = false, defaultValue = "true") Boolean includeSubcategories,
+            @ModelAttribute PaginationDto.PaginationRequest request) {
+
+        CategoryQuery.CategoryProducts query = categoryRequestMapper.toCategoryProducts(
+                categoryId, includeSubcategories, request);
+
+        ProductResponse.CategoryProducts response = noSqlQueryService.getCategoryProducts(query);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 }
