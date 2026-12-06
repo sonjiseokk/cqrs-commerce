@@ -8,12 +8,15 @@ import com.example.ecommerce.service.command.ProductCommandHandler;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -23,6 +26,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     /**
      * 상품 등록
@@ -75,6 +79,38 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 상세 정보를 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/products/new
+     * <p>
+     * MongoDB에서 최신 상품을 조회합니다. (createdAt desc 기준 TOP 5)
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 조회
+     * GET /api/products/popular
+     * <p>
+     * MongoDB에서 인기 상품을 조회합니다. (리뷰 수 desc 기준 TOP 5)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        List<ProductDto.ProductSummary> response = productNoSqlQueryService.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품을 성공적으로 조회했습니다."
         ));
     }
 

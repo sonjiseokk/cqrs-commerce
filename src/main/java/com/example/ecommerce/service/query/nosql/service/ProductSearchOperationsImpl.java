@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -89,6 +90,30 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts() {
+        Query query = new Query(Criteria.where("status").ne("DELETED"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(5);
+
+        log.debug("MongoDB query (new products): {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts() {
+        // rating 필드가 없는 문서는 rating.count > 0 조건에 의해 자동 제외됨
+        Query query = new Query(Criteria.where("status").ne("DELETED")
+                        .and("rating.count").gt(0))
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                .limit(5);
+
+        log.debug("MongoDB query (popular products): {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
     }
 }
 

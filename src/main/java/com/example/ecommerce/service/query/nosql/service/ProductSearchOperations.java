@@ -10,4 +10,14 @@ import java.util.List;
 public interface ProductSearchOperations {
 
     Page<ProductDocument> searchProductsByConditions(ProductQuery.ListProducts query);
+
+    /**
+     * 최신 상품 TOP 5 조회 (createdAt desc, id desc / status != DELETED)
+     */
+    List<ProductDocument> findNewProducts();
+
+    /**
+     * 인기 상품 TOP 5 조회 (리뷰 수 rating.count desc, id desc / 리뷰 없는 상품 제외, status != DELETED)
+     */
+    List<ProductDocument> findPopularProducts();
 }
