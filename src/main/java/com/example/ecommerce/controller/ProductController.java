@@ -5,9 +5,11 @@ import com.example.ecommerce.controller.dto.*;
 import com.example.ecommerce.controller.mapper.ProductRequestMapper;
 import com.example.ecommerce.service.command.ProductCommand;
 import com.example.ecommerce.service.command.ProductCommandHandler;
+import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.dto.ProductDto;
 import com.example.ecommerce.service.query.ProductQuery;
 import com.example.ecommerce.service.query.ProductQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryHandler;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,7 @@ public class ProductController {
     private final ProductQueryHandler queryHandler;
     private final ProductCommandHandler commandHandler;
     private final ProductRequestMapper productRequestMapper;
+    private final ProductNoSqlQueryHandler nosqlQueryHandler;
 
     /**
      * 상품 등록
@@ -75,6 +78,58 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(
                 response,
                 "상품 상세 정보를 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 인기 상품 목록 조회 (MongoDB)
+     * GET /api/v1/products/popular
+     *
+     * 인기 상품 목록을 MongoDB에서 조회합니다.
+     *
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts(@ModelAttribute PaginationDto.PaginationRequest pagination) {
+        ProductResponse.GetProductList response = nosqlQueryHandler.getPopularProducts(pagination);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 최신 상품 목록 조회 (MongoDB)
+     * GET /api/v1/products/latest
+     *
+     * 최신 상품 목록을 MongoDB에서 조회합니다.
+     *
+     */
+    @GetMapping("/latest")
+    public ResponseEntity<ApiResponse<?>> getLatestProducts(@ModelAttribute PaginationDto.PaginationRequest pagination) {
+        ProductResponse.GetProductList response = nosqlQueryHandler.getLatestProducts(pagination);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품 목록을 성공적으로 조회했습니다."
+        ));
+    }
+
+    /**
+     * 카테고리별 상품 목록 조회 (MongoDB)
+     * GET /api/v1/products/category/{categoryId}
+     *
+     * 특정 카테고리에 속한 상품 목록을 MongoDB에서 조회합니다.
+     *
+     */
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<ApiResponse<?>> getProductsByCategory(@PathVariable Long categoryId,
+                                                                @ModelAttribute PaginationDto.PaginationRequest pagination) {
+        ProductResponse.GetProductList response = nosqlQueryHandler.getProductsByCategory(categoryId, pagination);
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "카테고리 상품 목록을 성공적으로 조회했습니다."
         ));
     }
 

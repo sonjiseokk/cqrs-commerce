@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ProductNoSqlQueryService implements ProductQueryHandler {
+public class ProductNoSqlQueryService implements ProductQueryHandler, ProductNoSqlQueryHandler {
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -97,5 +97,95 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
         return List.of();
+    }
+
+    /**
+     * 인기 상품을 조회한다. rating.count > 0 조건, rating.count DESC + id DESC 고정 정렬. MongoDB에서 서빙한다.
+     */
+    @Override
+    public ProductResponse.GetProductList getPopularProducts(PaginationDto.PaginationRequest pagination) {
+        Pageable pageable = pagination.toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findPopularProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    /**
+     * 최신 상품을 조회한다. createdAt DESC + id DESC 고정 정렬. MongoDB에서 서빙한다.
+     */
+    @Override
+    public ProductResponse.GetProductList getLatestProducts(PaginationDto.PaginationRequest pagination) {
+        Pageable pageable = pagination.toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findLatestProducts(pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
+    }
+
+    /**
+     * 카테고리별 상품을 조회한다. categories.id == categoryId 직속 매칭, createdAt DESC + id DESC 고정 정렬. MongoDB에서 서빙한다.
+     */
+    @Override
+    public ProductResponse.GetProductList getProductsByCategory(Long categoryId, PaginationDto.PaginationRequest pagination) {
+        Pageable pageable = pagination.toPageable();
+        Page<ProductDocument> productDocuments = productSearchOperations.findProductsByCategory(categoryId, pageable);
+
+        List<ProductDto.ProductSummary> productSummaries = productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        long totalItems = productDocuments.getTotalElements();
+        int totalPages = productDocuments.getTotalPages();
+        int currentPage = productDocuments.getNumber() + 1;
+        int perPage = productDocuments.getNumberOfElements();
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(currentPage)
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }

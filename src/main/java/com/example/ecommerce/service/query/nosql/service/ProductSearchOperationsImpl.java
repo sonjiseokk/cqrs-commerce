@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -89,6 +90,54 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findPopularProducts(Pageable pageable) {
+        Sort fixedSort = Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id"));
+        PageRequest pageRequest = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), fixedSort);
+
+        Query query = new Query(Criteria.where("rating.count").gt(0));
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query.with(pageRequest), ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageRequest, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findLatestProducts(Pageable pageable) {
+        Sort fixedSort = Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"));
+        PageRequest pageRequest = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), fixedSort);
+
+        Query query = new Query();
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query.with(pageRequest), ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageRequest, totalItems);
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategory(Long categoryId, Pageable pageable) {
+        Sort fixedSort = Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"));
+        PageRequest pageRequest = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), fixedSort);
+
+        Query query = new Query(Criteria.where("categories.id").is(categoryId));
+
+        log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query.with(pageRequest), ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageRequest, totalItems);
     }
 }
 
