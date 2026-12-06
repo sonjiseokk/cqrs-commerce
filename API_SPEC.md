@@ -723,9 +723,188 @@ Authorization: Bearer {token}
    "display_order": 3,
    "option_id": 35
  },
- "message": "상품 이미지가 성공적으로 추가되었습니다."
+  "message": "상품 이미지가 성공적으로 추가되었습니다."
 }
 ```
+
+### 최신 상품 조회
+
+**GET /api/v1/products/new**
+
+MongoDB에서 생성일 기준 최신 상품 상위 5개를 조회합니다. 페이징 파라미터를 받지 않으며, 소프트 삭제(DELETED) 상품은 제외됩니다.
+
+**요청 파라미터**
+
+없음
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 456,
+     "name": "최신 출시 의자",
+     "slug": "latest-chair",
+     "short_description": "최근 등록된 상품",
+     "base_price": 199000,
+     "sale_price": null,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/chair1.jpg",
+       "alt_text": "의자 정면"
+     },
+     "brand": {
+       "id": 3,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.5,
+     "review_count": 12,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-07-01T10:00:00Z"
+   }
+ ],
+ "message": "최신 상품을 성공적으로 조회했습니다."
+}
+```
+
+> 참고: 리뷰가 없는 상품은 `rating`, `review_count`가 `null`입니다.
+
+### 인기 상품 조회
+
+**GET /api/v1/products/popular**
+
+MongoDB에서 리뷰 수(`rating.count`) 기준 인기 상품 상위 5개를 조회합니다. 리뷰가 없는 상품은 제외되며, 페이징 파라미터를 받지 않습니다. 소프트 삭제(DELETED) 상품은 제외됩니다.
+
+**요청 파라미터**
+
+없음
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 123,
+     "name": "슈퍼 편안한 소파",
+     "slug": "super-comfortable-sofa",
+     "short_description": "최고급 소재로 만든 편안한 소파",
+     "base_price": 599000,
+     "sale_price": 499000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/sofa1.jpg",
+       "alt_text": "브라운 소파 정면"
+     },
+     "brand": {
+       "id": 2,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.7,
+     "review_count": 128,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-04-10T09:30:00Z"
+   }
+ ],
+ "message": "인기 상품을 성공적으로 조회했습니다."
+}
+```
+
+> 참고: 리뷰가 있는 상품이 없으면 `data`는 빈 배열(`[]`)입니다.
+
+### 카테고리별 상품 조회
+
+**GET /api/v1/products/category/{categoryId}**
+
+MongoDB에서 지정 카테고리에 속한 상품을 페이징으로 조회합니다. `includeSubcategories=true`(기본값)이면 지정 카테고리와 모든 하위 카테고리(완전 재귀)에 속한 상품을 포함합니다. 소프트 삭제(DELETED) 상품은 제외됩니다.
+
+**경로 파라미터**
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| categoryId | long | 예 | 조회할 카테고리 ID |
+
+**쿼리 파라미터**
+```
+?includeSubcategories=true&page=1&size=10&sort=created_at:desc
+```
+
+| 파라미터 | 타입 | 필수 여부 | 설명 |
+|---------|------|----------|------|
+| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 |
+| page | int | 아니오 (기본값: 1) | 페이지 번호 |
+| size | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
+| sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc}. 허용 필드: `created_at`, `updated_at`, `name`, `price.base_price`, `rating.average`, `rating.count`. 허용되지 않은 값은 기본값(`created_at:desc`)으로 폴백됩니다 |
+
+**응답 모델 (성공 - 200 OK)**
+```json
+{
+ "success": true,
+ "data": {
+   "category": {
+     "id": 5,
+     "name": "거실 가구",
+     "slug": "living-room-furniture",
+     "description": "거실에서 사용하는 가구",
+     "level": 1,
+     "image_url": "https://example.com/categories/living.jpg",
+     "parent": null
+   },
+   "items": [
+     {
+       "id": 123,
+       "name": "슈퍼 편안한 소파",
+       "slug": "super-comfortable-sofa",
+       "short_description": "최고급 소재로 만든 편안한 소파",
+       "base_price": 599000,
+       "sale_price": 499000,
+       "currency": "KRW",
+       "primary_image": {
+         "url": "https://example.com/images/sofa1.jpg",
+         "alt_text": "브라운 소파 정면"
+       },
+       "brand": {
+         "id": 2,
+         "name": "편안가구"
+       },
+       "seller": {
+         "id": 1,
+         "name": "홈퍼니처"
+       },
+       "rating": 4.7,
+       "review_count": 128,
+       "in_stock": true,
+       "status": "ACTIVE",
+       "created_at": "2025-04-10T09:30:00Z"
+     }
+   ],
+   "pagination": {
+     "total_items": 42,
+     "total_pages": 5,
+     "current_page": 1,
+     "per_page": 10
+   }
+ },
+ "message": "카테고리 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+**에러 응답**
+
+| HTTP 상태 코드 | 에러 코드 | 발생 조건 |
+|--------------|----------|----------|
+| 404 | RESOURCE_NOT_FOUND | 존재하지 않는 카테고리 ID 요청 |
 
 ## 카테고리 API
 

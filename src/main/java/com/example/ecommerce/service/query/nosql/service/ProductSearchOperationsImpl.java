@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -15,11 +16,26 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class ProductSearchOperationsImpl implements ProductSearchOperations {
+
+    private static final String PRODUCTS_COLLECTION = "products";
+    private static final String DELETED_STATUS = "DELETED";
+    private static final int NEW_PRODUCTS_LIMIT = 5;
+    private static final int POPULAR_PRODUCTS_LIMIT = 5;
+
+    /**
+     * 정렬 허용 필드 화이트리스트 (MongoDB 문서 실제 경로)
+     */
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "createdAt", "updatedAt", "name", "price.basePrice", "rating.average", "rating.count"
+    );
+    private static final String DEFAULT_SORT_FIELD = "createdAt";
+    private static final Sort.Direction DEFAULT_SORT_DIRECTION = Sort.Direction.DESC;
 
     private final MongoTemplate mongoTemplate;
 
@@ -89,6 +105,76 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts() {
+        Query query = new Query(Criteria.where("status").ne(DELETED_STATUS))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(NEW_PRODUCTS_LIMIT);
+
+        log.debug("MongoDB findNewProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, PRODUCTS_COLLECTION);
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts() {
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("status").ne(DELETED_STATUS),
+                Criteria.where("rating.count").gt(0)
+        );
+
+        Query query = new Query(criteria)
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                .limit(POPULAR_PRODUCTS_LIMIT);
+
+        log.debug("MongoDB findPopularProducts query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, PRODUCTS_COLLECTION);
+    }
+
+    @Override
+    public Page<ProductDocument> findCategoryProducts(List<Long> categoryIds, Pageable pageable) {
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("categories.id").in(categoryIds),
+                Criteria.where("status").ne(DELETED_STATUS)
+        );
+
+        long totalItems = mongoTemplate.count(new Query(criteria).skip(0).limit(0),
+                ProductDocument.class, PRODUCTS_COLLECTION);
+
+        int page = pageable.getPageNumber();
+        int size = pageable.getPageSize();
+
+        Query query = new Query(criteria)
+                .with(resolveAllowedSort(pageable))
+                .skip((long) page * size)
+                .limit(size);
+
+        log.debug("MongoDB findCategoryProducts query: {}", query);
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, PRODUCTS_COLLECTION);
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    /**
+     * Pageable의 정렬을 화이트리스트 필드로 검증해 MongoDB Sort로 변환한다.
+     * 허용되지 않은 필드(또는 미지정)는 createdAt desc로 폴백하고, id desc를 tie-breaker로 추가한다.
+     */
+    private Sort resolveAllowedSort(Pageable pageable) {
+        if (pageable.getSort().isSorted()) {
+            for (org.springframework.data.domain.Sort.Order order : pageable.getSort()) {
+                String field = order.getProperty();
+                if (ALLOWED_SORT_FIELDS.contains(field)) {
+                    Sort.Direction direction = order.isAscending() ? Sort.Direction.ASC : Sort.Direction.DESC;
+                    return Sort.by(new Sort.Order(direction, field), Sort.Order.desc("id"));
+                }
+            }
+        }
+
+        return Sort.by(Sort.Order.desc(DEFAULT_SORT_FIELD), Sort.Order.desc("id"));
     }
 }
 
