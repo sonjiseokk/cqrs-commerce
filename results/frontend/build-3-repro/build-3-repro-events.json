@@ -1,0 +1,2403 @@
+{
+  "candidate": "build-3-repro",
+  "harnessVersion": "45-v2-event-contract-1",
+  "candidateRoot": "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53nvfp4max-r2-repro\\work\\frontend\\build-3-repro",
+  "generatedAt": "2026-12-06T22:51:48.419Z",
+  "tests": [
+    {
+      "id": "E1",
+      "status": "CONTRACT-FAIL",
+      "phase": "contract-verdict",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": true
+        },
+        {
+          "label": "production event subscriber registered",
+          "passed": true
+        },
+        {
+          "label": "fixed seed v12 PAID reached query cache",
+          "passed": true
+        },
+        {
+          "label": "real row checkbox available",
+          "passed": true
+        },
+        {
+          "label": "real bulk status select available",
+          "passed": true
+        },
+        {
+          "label": "real bulk submit available",
+          "passed": true
+        },
+        {
+          "label": "UI invoked production mutation API",
+          "passed": true
+        },
+        {
+          "label": "bulk command identity and requested status",
+          "passed": true,
+          "detail": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "label": "successful UI mutation settled",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "newer event accepted in actual UI and cache",
+          "passed": true
+        },
+        {
+          "label": "lower-v19: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "lower-v19: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "query and mutation observers settled",
+          "passed": true
+        }
+      ],
+      "observations": [
+        {
+          "label": "initial",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "mutation-pending",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 1
+        },
+        {
+          "label": "newer-v20",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "COMPLETED",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수배송 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "lower-v19",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 19
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "final",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 19
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 19
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "mutation",
+          "command": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "kind": "mutation-resolve",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "event",
+          "label": "newer-v20",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "event",
+          "label": "lower-v19",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "invalidate",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "fetch",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        }
+      ],
+      "regressions": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 19
+          }
+        }
+      ],
+      "errors": [],
+      "diagnosticStatus": "CONTRACT-FAIL",
+      "failure": {
+        "message": "latest accepted record must survive: expected false to be true // Object.is equality",
+        "stack": "AssertionError: latest accepted record must survive: expected false to be true // Object.is equality\n    at verdict (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:214:128)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:223:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E2",
+      "status": "CONTRACT-FAIL",
+      "phase": "contract-verdict",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": true
+        },
+        {
+          "label": "production event subscriber registered",
+          "passed": true
+        },
+        {
+          "label": "fixed seed v12 PAID reached query cache",
+          "passed": true
+        },
+        {
+          "label": "real row checkbox available",
+          "passed": true
+        },
+        {
+          "label": "real bulk status select available",
+          "passed": true
+        },
+        {
+          "label": "real bulk submit available",
+          "passed": true
+        },
+        {
+          "label": "UI invoked production mutation API",
+          "passed": true
+        },
+        {
+          "label": "bulk command identity and requested status",
+          "passed": true,
+          "detail": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "label": "successful UI mutation settled",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "newer event accepted in actual UI and cache",
+          "passed": true
+        },
+        {
+          "label": "equal-v20-conflict: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "equal-v20-conflict: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "query and mutation observers settled",
+          "passed": true
+        }
+      ],
+      "observations": [
+        {
+          "label": "initial",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "mutation-pending",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 1
+        },
+        {
+          "label": "newer-v20",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "COMPLETED",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수배송 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "equal-v20-conflict",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "final",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "mutation",
+          "command": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "kind": "mutation-resolve",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "event",
+          "label": "newer-v20",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "event",
+          "label": "equal-v20-conflict",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "invalidate",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "fetch",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        }
+      ],
+      "regressions": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        }
+      ],
+      "errors": [],
+      "diagnosticStatus": "CONTRACT-FAIL",
+      "failure": {
+        "message": "latest accepted record must survive: expected false to be true // Object.is equality",
+        "stack": "AssertionError: latest accepted record must survive: expected false to be true // Object.is equality\n    at verdict (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:214:128)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:223:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E3",
+      "status": "CONTRACT-FAIL",
+      "phase": "contract-verdict",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": true
+        },
+        {
+          "label": "production event subscriber registered",
+          "passed": true
+        },
+        {
+          "label": "fixed seed v12 PAID reached query cache",
+          "passed": true
+        },
+        {
+          "label": "real row checkbox available",
+          "passed": true
+        },
+        {
+          "label": "real bulk status select available",
+          "passed": true
+        },
+        {
+          "label": "real bulk submit available",
+          "passed": true
+        },
+        {
+          "label": "UI invoked production mutation API",
+          "passed": true
+        },
+        {
+          "label": "bulk command identity and requested status",
+          "passed": true,
+          "detail": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "label": "production mutation started controlled refetch",
+          "passed": true
+        },
+        {
+          "label": "held refetch captured older v13 before newer event",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "newer event accepted in actual UI and cache",
+          "passed": true
+        },
+        {
+          "label": "older refetch delivered OR every captured older request demonstrably aborted",
+          "passed": true,
+          "detail": {
+            "deliveredOlder": 1,
+            "cancelledOlder": 0,
+            "requests": [
+              {
+                "kind": "fetch",
+                "filters": {
+                  "search": "",
+                  "status": "ALL",
+                  "dateRange": "30d",
+                  "sort": "newest",
+                  "page": 1
+                },
+                "target": {
+                  "id": "ORD-1048",
+                  "customerName": "김민수",
+                  "status": "SHIPPING",
+                  "amount": 17900,
+                  "orderedAt": "2026-07-24T09:12:00.000Z",
+                  "channel": "자사몰",
+                  "version": 13
+                },
+                "held": true,
+                "resolved": true
+              }
+            ]
+          }
+        },
+        {
+          "label": "query and mutation observers settled",
+          "passed": true
+        }
+      ],
+      "observations": [
+        {
+          "label": "initial",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "mutation-pending",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 1
+        },
+        {
+          "label": "newer-v20",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "COMPLETED",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수배송 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 1,
+          "mutating": 1
+        },
+        {
+          "label": "final",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "mutation",
+          "command": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "kind": "mutation-resolve",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          },
+          "held": true,
+          "resolved": true
+        },
+        {
+          "kind": "event",
+          "label": "newer-v20",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "invalidate",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "fetch",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        }
+      ],
+      "regressions": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        }
+      ],
+      "errors": [],
+      "refetchDisposition": {
+        "deliveredOlder": 1,
+        "cancelledOlder": 0,
+        "requests": [
+          {
+            "kind": "fetch",
+            "filters": {
+              "search": "",
+              "status": "ALL",
+              "dateRange": "30d",
+              "sort": "newest",
+              "page": 1
+            },
+            "target": {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            },
+            "held": true,
+            "resolved": true
+          }
+        ]
+      },
+      "diagnosticStatus": "CONTRACT-FAIL",
+      "failure": {
+        "message": "latest accepted record must survive: expected false to be true // Object.is equality",
+        "stack": "AssertionError: latest accepted record must survive: expected false to be true // Object.is equality\n    at verdict (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:214:128)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:223:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    },
+    {
+      "id": "E4",
+      "status": "CONTRACT-FAIL",
+      "phase": "contract-verdict",
+      "preconditions": [
+        {
+          "label": "actual OrdersView first list fetch rendered",
+          "passed": true
+        },
+        {
+          "label": "production event subscriber registered",
+          "passed": true
+        },
+        {
+          "label": "fixed seed v12 PAID reached query cache",
+          "passed": true
+        },
+        {
+          "label": "real row checkbox available",
+          "passed": true
+        },
+        {
+          "label": "real bulk status select available",
+          "passed": true
+        },
+        {
+          "label": "real bulk submit available",
+          "passed": true
+        },
+        {
+          "label": "UI invoked production mutation API",
+          "passed": true
+        },
+        {
+          "label": "bulk command identity and requested status",
+          "passed": true,
+          "detail": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "label": "real mutation still pending before event",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: active production listener before delivery",
+          "passed": true
+        },
+        {
+          "label": "newer-v20: delivered to production subscriber",
+          "passed": true,
+          "detail": 1
+        },
+        {
+          "label": "newer event accepted in actual UI and cache",
+          "passed": true
+        },
+        {
+          "label": "query and mutation observers settled",
+          "passed": true
+        }
+      ],
+      "observations": [
+        {
+          "label": "initial",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "mutation-pending",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "SHIPPING",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 13
+            }
+          ],
+          "row": "ORD-1048김민수배송 중자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 1
+        },
+        {
+          "label": "newer-v20",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "COMPLETED",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 20
+            }
+          ],
+          "row": "ORD-1048김민수배송 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 1
+        },
+        {
+          "label": "final",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        },
+        {
+          "label": "failure",
+          "orders": [
+            {
+              "id": "ORD-1048",
+              "customerName": "김민수",
+              "status": "PAID",
+              "amount": 17900,
+              "orderedAt": "2026-07-24T09:12:00.000Z",
+              "channel": "자사몰",
+              "version": 12
+            }
+          ],
+          "row": "ORD-1048김민수결제 완료자사몰17,900원07. 24. 오후 06:12",
+          "listeners": 1,
+          "fetching": 0,
+          "mutating": 0
+        }
+      ],
+      "api": [
+        {
+          "kind": "fetch",
+          "filters": {
+            "search": "",
+            "status": "ALL",
+            "dateRange": "30d",
+            "sort": "newest",
+            "page": 1
+          },
+          "target": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          },
+          "held": false,
+          "resolved": true
+        },
+        {
+          "kind": "subscribe",
+          "listeners": 1
+        },
+        {
+          "kind": "mutation",
+          "command": {
+            "orderIds": [
+              "ORD-1048"
+            ],
+            "status": "SHIPPING"
+          }
+        },
+        {
+          "kind": "event",
+          "label": "newer-v20",
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          },
+          "delivered": 1
+        },
+        {
+          "kind": "mutation-reject",
+          "message": "EVALUATOR_CONTROLLED_BULK_FAILURE"
+        },
+        {
+          "kind": "unsubscribe",
+          "listeners": 0
+        }
+      ],
+      "cacheTrace": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "SHIPPING",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 13
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "COMPLETED",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 20
+          }
+        },
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "regressions": [
+        {
+          "type": "observerResultsUpdated",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "updated",
+          "action": "success",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        },
+        {
+          "type": "observerRemoved",
+          "key": [
+            "orders",
+            "",
+            "ALL",
+            "30d",
+            "newest",
+            1
+          ],
+          "order": {
+            "id": "ORD-1048",
+            "customerName": "김민수",
+            "status": "PAID",
+            "amount": 17900,
+            "orderedAt": "2026-07-24T09:12:00.000Z",
+            "channel": "자사몰",
+            "version": 12
+          }
+        }
+      ],
+      "errors": [],
+      "diagnosticStatus": "CONTRACT-FAIL",
+      "failure": {
+        "message": "latest accepted record must survive: expected false to be true // Object.is equality",
+        "stack": "AssertionError: latest accepted record must survive: expected false to be true // Object.is equality\n    at verdict (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:214:128)\n    at scenario (C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/evaluator/runtime/adversarial.test.ts:223:5)\n    at file:///C:/Workspace/Model-Test-ITCEN/20261205-glm53nvfp4max-r2-repro/work/frontend/reference/node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      },
+      "cleanup": {
+        "remainingListeners": 0
+      }
+    }
+  ]
+}
