@@ -1,0 +1,28 @@
+import org.gradle.api.invocation.Gradle
+
+def logFile = new File('C:/TempFolder/eval-20261206-qwen38xhigh/backend/worker-2/project/build_verify.log')
+logFile.text = "INIT SCRIPT LOADED " + new Date() + "\n"
+
+gradle.settingsEvaluated { Settings s ->
+    logFile.append("settingsEvaluated rootProject=" + s.rootProject.name + "\n")
+}
+gradle.projectsLoaded { g ->
+    logFile.append("projectsLoaded projectDir=" + g.rootProject.projectDir + "\n")
+}
+gradle.projectsEvaluated { g ->
+    logFile.append("projectsEvaluated\n")
+}
+gradle.taskGraph.whenReady { graph ->
+    logFile.append("taskGraph: " + graph.allTasks*.name.join(", ") + "\n")
+}
+gradle.buildFinished { BuildResult r ->
+    logFile.append("buildFinished overallResult=" + r.overallResult + "\n")
+    if (r.failure != null) {
+        logFile.append("failureMessage=" + (r.failure.exception == null ? "null" : r.failure.exception.message) + "\n")
+        if (r.failure.exception != null) {
+            def sw = new StringWriter()
+            r.failure.exception.printStackTrace(new PrintWriter(sw))
+            logFile.append(sw.toString())
+        }
+    }
+}
