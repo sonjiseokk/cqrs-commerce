@@ -23,7 +23,6 @@ import java.util.List;
 @Slf4j
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
-@Primary
 public class ProductQueryService implements ProductQueryHandler {
     private final ProductRepository productRepository;
     private final ProductQueryRepository queryRepository;

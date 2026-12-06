@@ -30,7 +30,12 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@Primary
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+
+    private static final int NEW_PRODUCT_LIMIT = 5;
+    private static final int POPULAR_PRODUCT_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -91,11 +96,21 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // MongoDB에서 최신 상품 조회 (createdAt DESC, id DESC, limit 5)
+        List<ProductDocument> productDocuments = productDocumentOperations.findNewProductDocuments(NEW_PRODUCT_LIMIT);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // MongoDB에서 인기 상품 조회 (리뷰 수 rating.count DESC, limit 5)
+        List<ProductDocument> productDocuments = productDocumentOperations.findPopularProductDocuments(POPULAR_PRODUCT_LIMIT);
+
+        return productDocuments.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

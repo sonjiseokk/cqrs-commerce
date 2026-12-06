@@ -4,7 +4,13 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -41,6 +47,40 @@ public class ProductDocumentOperationsImpl implements ProductDocumentOperations 
 
             return null;
         }
+    }
+
+    @Override
+    public List<ProductDocument> findNewProductDocuments(int limit) {
+        // ACTIVE 상태 상품을 최신순으로 조회 (createdAt DESC, id DESC tie-break)
+        Query query = Query.query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "id"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProductDocuments(int limit) {
+        // 리뷰 수(rating.count)가 많은 순서로 조회 (리뷰가 없는 상품은 제외)
+        Query query = Query.query(Criteria.where("rating.count").gt(0))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        // 카테고리 ID 목록에 속한 상품 조회 (categories 배열 내 id 매칭)
+        Query query = Query.query(Criteria.where("categories.id").in(categoryIds))
+                .with(pageable);
+
+        // 카운트 쿼리 (페이징 조건 제외)
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
     }
 
     // 단일 상품을 위한 MongoDB Aggregation 파이프라인 구성
