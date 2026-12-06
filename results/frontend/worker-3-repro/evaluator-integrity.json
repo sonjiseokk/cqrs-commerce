@@ -1,0 +1,28 @@
+{
+  "archiveSha256": "b56ff31556af27978b110ae69f2731dffef6617f1e85933ea31aac64cee00d6b",
+  "recordMatches": true,
+  "files": {
+    "3. frontend-evaluator\\EVALUATION_GUIDE.md": "2b32d7101d3d47eef9cedd29095c586a796d34cc0b4a7b3a075d371e18e89b61",
+    "3. frontend-evaluator\\package.json": "23adc49d2baa365c19561b0de966869d247d52d8e15144f84b345622e0419a4e",
+    "3. frontend-evaluator\\playwright.config.ts": "7fd3b22756d714322349f8791ec4ca406dc5b7665213c89f2d2a0ce861a36894",
+    "3. frontend-evaluator\\pnpm-lock.yaml": "032c044b147ac916fbeb63f7b57f9e66f153b86fb764892e6b2cbc0fb988afeb",
+    "3. frontend-evaluator\\README.md": "d4e1474265b51fd6e5beb4115b5adcd26f764852f44584fad342a884d1a0f8bc",
+    "3. frontend-evaluator\\tests\\benchmark.spec.ts": "ac9a9c6b9557081831ec1e0b82054c6a6b8f2bbab9cab93f7d99cc37be34d65b",
+    "3. frontend-evaluator\\tests\\baseline\\bulk-action-visibility.spec.ts": "90e75a898583023f37205106e761ad4bef340e4e115b7f1ded41371be5b9a8fd",
+    "3. frontend-evaluator\\tests\\baseline\\order-scroll.spec.ts": "36fc9cb214ccf8a646dd18615fc7c50cfb6e9728b55b00ec796bfa5a127ea66c",
+    "3. frontend-evaluator\\tests\\baseline\\smoke.spec.ts": "4a1d8a1838c502ab9a4ae76ed5bd189692648d79c08329015abd243948eb5fc3",
+    "runtime\\adversarial.test.ts": "a5e73f8a3d98f50d32021625891d46a48f71fab5c29ebcca99d50d78dbcc01a1",
+    "runtime\\browser-probe.cjs": "f91e75bedb592d6dca28a10295f217eeb97694925d32661e300ac495081ce463",
+    "runtime\\browser.config.mjs": "4dd25d7ff63080886785fc807cddcb9f605537622d045d7f065a77756c061032",
+    "runtime\\error-reporter.mjs": "5d17577b4730a374cdc27627f2b82740f20620c5cce8ae3aaa08ec6a753e0d1e",
+    "runtime\\final-integrity.py": "b524bca439444b739cd76c8b56533e4464ace70f110165b354c10d58f6e25fde",
+    "runtime\\freeze.py": "e63183c624fa6865675ab449eff808cc456dea2ce2ef3f70134e3f4d2c0d33c2",
+    "runtime\\harness.config.mjs": "584d547b05783b55a82e7bcf01a8d42281aa77d8f45991f0de97a375693290b6",
+    "runtime\\qa-summary.py": "1c7a15a2a9d5c62b48dca648ff79755d8443b3147e0dc4f37665ea6f390d3470",
+    "runtime\\report.py": "b990f5198d9fc9ca5d9ca015e6198f916de7e8b798ec8c016d9397e0703c64db",
+    "runtime\\run-browser.py": "309ae2e6da4d2b5b7996293e612fa29cef4e911889dd4dc5535098402a5bc800",
+    "runtime\\run-events.py": "14c6e3e55ce824912663fd99ffe17b42674667f0126c0cd456aa9b9bb0fcf57b",
+    "runtime\\score.py": "4586192f6540e5fa87a36e8f30900bc5dad4cbb475cf02c0b0d2ee4b7f5fe215",
+    "runtime\\verify-results.py": "99d3a348e8e449c8d18c161c791a4fc369e20bf7e37a3031a341346146d92a34"
+  }
+}

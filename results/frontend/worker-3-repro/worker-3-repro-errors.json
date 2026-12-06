@@ -1,0 +1,11 @@
+{
+  "candidate": "worker-3-repro",
+  "reason": "failed",
+  "unhandledErrors": [],
+  "suiteErrors": [
+    {
+      "file": "C:/Workspace/Model-Test-ITCEN/20261205-glm53origmax-repro/evaluator/runtime/adversarial.test.ts",
+      "errors": []
+    }
+  ]
+}
