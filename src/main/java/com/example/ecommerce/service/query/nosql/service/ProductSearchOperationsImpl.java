@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -83,6 +84,38 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         Query query = new Query(finalCriteria).with(pageable);
 
         log.debug("MongoDB query: {}", query);
+
+        long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
+
+        List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        // 최신 상품 조회: createdAt 내림차순 (동일 시 _id 내림차순), 상위 N개
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", Sort.Direction.DESC, "_id"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // 인기 상품 조회: 리뷰 수(rating.count)가 있는 상품 기준 내림차순, 상위 N개
+        Query query = new Query(Criteria.where("rating.count").exists(true).gt(0))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count"))
+                .limit(limit);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        // 카테고리 ID 목록에 속한 상품 페이지네이션 조회
+        Query query = new Query(Criteria.where("categories.id").in(categoryIds)).with(pageable);
 
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 

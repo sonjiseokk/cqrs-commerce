@@ -7,6 +7,7 @@ import com.example.ecommerce.service.dto.CategoryDto;
 import com.example.ecommerce.service.dto.PaginationDto;
 import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.CategoryQueryHandler;
+import com.example.ecommerce.service.query.nosql.service.ProductNoSqlQueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ import java.util.List;
 public class CategoryController {
     private final CategoryQueryHandler categoryQueryHandler;
     private final CategoryRequestMapper categoryRequestMapper;
+    private final ProductNoSqlQueryService productNoSqlQueryService;
 
     @GetMapping()
     public ResponseEntity<ApiResponse<?>> getAllCategories(@RequestParam(required = false) Integer level) {
@@ -33,11 +35,9 @@ public class CategoryController {
 
     @GetMapping("/{categoryId}/products")
     public ResponseEntity<ApiResponse<?>> getProductsByCategoryId(@PathVariable Long categoryId,
-                                                                  @RequestParam(required = false, defaultValue = "true") Boolean includeSubcategories,
-                                                                  @ModelAttribute PaginationDto.PaginationRequest request) {
-        CategoryQuery.CategoryProducts query = categoryRequestMapper.toCategoryProducts(categoryId, includeSubcategories, request);
-
-        ProductResponse.CategoryProducts response = categoryQueryHandler.getCategoryProducts(query);
+                                                                   @RequestParam(required = false, defaultValue = "true") Boolean includeSubcategories,
+                                                                   @ModelAttribute PaginationDto.PaginationRequest request) {
+        ProductResponse.CategoryProducts response = productNoSqlQueryService.getCategoryProducts(categoryId, includeSubcategories, request);
 
         return ResponseEntity.ok(ApiResponse.success(
                 response,
