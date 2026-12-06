@@ -1,0 +1,11 @@
+{
+  "candidate": "build-2",
+  "reason": "failed",
+  "unhandledErrors": [],
+  "suiteErrors": [
+    {
+      "file": "C:/Workspace/Model-Test-ITCEN/20261206-qwen38xhigh-frontend/evaluator/runtime/adversarial.test.ts",
+      "errors": []
+    }
+  ]
+}
