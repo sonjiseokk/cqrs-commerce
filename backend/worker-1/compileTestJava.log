@@ -1,0 +1,46 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources
+> Task :classes
+
+> Task :compileTestJava
+/workspace/src/test/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImplTest.java:124: error: cannot find symbol
+        assertThat(captured.getCriteriaObject()).isNull();
+                           ^
+  symbol:   method getCriteriaObject()
+  location: variable captured of type Query
+/workspace/src/test/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImplTest.java:196: error: cannot find symbol
+        Sort sort = query.getSort();
+                         ^
+  symbol:   method getSort()
+  location: variable query of type Query
+2 errors
+
+> Task :compileTestJava FAILED
+
+[Incubating] Problems report is available at: file:///workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  /workspace/src/test/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImplTest.java:124: error: cannot find symbol
+          assertThat(captured.getCriteriaObject()).isNull();
+                             ^
+    symbol:   method getCriteriaObject()
+    location: variable captured of type Query
+  /workspace/src/test/java/com/example/ecommerce/service/query/nosql/service/ProductSearchOperationsImplTest.java:196: error: cannot find symbol
+          Sort sort = query.getSort();
+                           ^
+    symbol:   method getSort()
+    location: variable query of type Query
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 29s
+3 actionable tasks: 2 executed, 1 up-to-date
