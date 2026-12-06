@@ -34,35 +34,34 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         }
 
         if (command.getMinPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").gte(command.getMinPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").gte(command.getMinPrice()));
         }
 
         if (command.getMaxPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").lte(command.getMaxPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").lte(command.getMaxPrice()));
         }
 
         if (command.getCategory() != null && !command.getCategory().isEmpty()) {
-            criteriaList.add(Criteria.where("categoryIds").in(command.getCategory()));
+            criteriaList.add(Criteria.where("categories.id").in(command.getCategory()));
         }
 
         if (command.getSeller() != null) {
-            criteriaList.add(Criteria.where("sellerId").is(command.getSeller()));
+            criteriaList.add(Criteria.where("seller.id").is(command.getSeller()));
         }
 
         if (command.getBrand() != null) {
-            criteriaList.add(Criteria.where("brandId").is(command.getBrand()));
+            criteriaList.add(Criteria.where("brand.id").is(command.getBrand()));
         }
 
-        if (command.getInStock() != null) {
-            criteriaList.add(Criteria.where("inStock").is(command.getInStock()));
-        }
+        // inStock 필터는 ProductDocument 에 재고 필드가 없어 미지원
+        // (재고는 optionGroups[].options[].stock 에 분산되어 있어 단일 필드 필터링 불가)
 
         if (command.getSearch() != null && !command.getSearch().isEmpty()) {
             Criteria searchCriteria = new Criteria().orOperator(
                     Criteria.where("name").regex(command.getSearch(), "i"),
                     Criteria.where("shortDescription").regex(command.getSearch(), "i"),
                     Criteria.where("fullDescription").regex(command.getSearch(), "i"),
-                    Criteria.where("materials").regex(command.getSearch(), "i")
+                    Criteria.where("detail.materials").regex(command.getSearch(), "i")
             );
             criteriaList.add(searchCriteria);
         }

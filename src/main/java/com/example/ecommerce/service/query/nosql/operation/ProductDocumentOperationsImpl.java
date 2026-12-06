@@ -4,7 +4,13 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -16,6 +22,64 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductDocumentOperationsImpl implements ProductDocumentOperations {
     private final MongoTemplate mongoTemplate;
+
+    @Override
+    public List<ProductDocument> findNewProducts() {
+        try {
+            Query query = new Query(
+                    new Criteria("status").ne("DELETED"))
+                    .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("_id")))
+                    .limit(5);
+
+            return mongoTemplate.find(query, ProductDocument.class, "products");
+        } catch (Exception e) {
+            log.error("최신 상품 조회 실패: {}", e.getMessage(), e);
+            return List.of();
+        }
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts() {
+        try {
+            // RDB 구현과 동일하게 리뷰 수 기준 인기 상품 조회 (리뷰 0개 제외)
+            Query query = new Query(
+                    Criteria.where("rating.count").gt(0))
+                    .with(Sort.by(Sort.Order.desc("rating.count")))
+                    .limit(5);
+
+            return mongoTemplate.find(query, ProductDocument.class, "products");
+        } catch (Exception e) {
+            log.error("인기 상품 조회 실패: {}", e.getMessage(), e);
+            return List.of();
+        }
+    }
+
+    @Override
+    public Page<ProductDocument> findByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        try {
+            Query query = new Query(
+                    new Criteria().andOperator(
+                            Criteria.where("categories.id").in(categoryIds),
+                            Criteria.where("status").ne("DELETED")
+                    ))
+                    .with(pageable.getSort())
+                    .skip(pageable.getOffset())
+                    .limit(pageable.getPageSize());
+
+            long total = mongoTemplate.count(
+                    Query.of(query).skip(0).limit(0),
+                    ProductDocument.class,
+                    "products");
+
+            List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+            return new PageImpl<>(content, pageable, total);
+        } catch (Exception e) {
+            log.error("카테고리별 상품 조회 실패: {}", e.getMessage(), e);
+            return new PageImpl<>(List.of(), pageable, 0);
+        }
+    }
+
     @Override
     public ProductDocument findProductDocumentWithReferences(Long productId) {
         try {
