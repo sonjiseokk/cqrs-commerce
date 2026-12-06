@@ -1,0 +1,6 @@
+COMMAND: C:\Workspace\Model-Test-ITCEN\20261205-glm53origmax-frontend\evaluator\tools\node-v22.19.0-win-x64\node.EXE C:\Workspace\Model-Test-ITCEN\20261205-glm53origmax-frontend\evaluator\runtime\browser-probe.cjs worker-2 http://127.0.0.1:4390 C:\Workspace\Model-Test-ITCEN\20261205-glm53origmax-frontend\evaluator\qa\browser\worker-2.json
+C1 CONTRACT-FAIL
+U1 CONTRACT-FAIL
+U2 PASS
+S1 PASS
+S2 PASS

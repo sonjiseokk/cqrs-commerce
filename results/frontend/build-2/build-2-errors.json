@@ -1,0 +1,11 @@
+{
+  "candidate": "build-2",
+  "reason": "failed",
+  "unhandledErrors": [],
+  "suiteErrors": [
+    {
+      "file": "C:/Workspace/Model-Test-ITCEN/20261205-glm53origmax-frontend/evaluator/runtime/adversarial.test.ts",
+      "errors": []
+    }
+  ]
+}

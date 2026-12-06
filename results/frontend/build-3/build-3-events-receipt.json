@@ -1,0 +1,27 @@
+{
+  "candidate": "build-3",
+  "command": [
+    "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend\\evaluator\\tools\\node-v22.19.0-win-x64\\node.EXE",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend\\work\\frontend\\reference\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "--config",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend\\evaluator\\runtime\\harness.config.mjs",
+    "--configLoader",
+    "native",
+    "--reporter=json",
+    "--reporter=C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend\\evaluator\\runtime\\error-reporter.mjs",
+    "--outputFile=C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend\\evaluator\\qa\\events\\build-3-vitest.json"
+  ],
+  "stage": "C:\\Workspace\\Model-Test-ITCEN\\20261205-glm53origmax-frontend/work/frontend/build-3",
+  "startedAt": "2026-12-06T12:17:17.174869+09:00",
+  "scriptHashes": {
+    "adversarial.test.ts": "a5e73f8a3d98f50d32021625891d46a48f71fab5c29ebcca99d50d78dbcc01a1",
+    "harness.config.mjs": "584d547b05783b55a82e7bcf01a8d42281aa77d8f45991f0de97a375693290b6",
+    "run-events.py": "14c6e3e55ce824912663fd99ffe17b42674667f0126c0cd456aa9b9bb0fcf57b",
+    "error-reporter.mjs": "5d17577b4730a374cdc27627f2b82740f20620c5cce8ae3aaa08ec6a753e0d1e"
+  },
+  "pid": 14108,
+  "exitCode": 1,
+  "stopped": true,
+  "finishedAt": "2026-12-06T12:17:25.332331+09:00"
+}
