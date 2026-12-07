@@ -1,0 +1,167 @@
+{
+  "test": "frontend",
+  "candidate": "build-3",
+  "commit": "ad06ff46fb38c42bb89f33c3efc20d517efa875c",
+  "ancestryVerified": true,
+  "commands": [
+    {
+      "command": "pnpm check",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "check.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 2,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "typecheck.log"
+    },
+    {
+      "command": "pnpm test:unit",
+      "exitCode": 0,
+      "passed": true,
+      "classification": "PASS",
+      "log": "unit.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 2,
+      "passed": false,
+      "classification": "CODE-FAIL",
+      "log": "build.log"
+    },
+    {
+      "command": "private Playwright baseline",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "NOT-RUN",
+      "log": "baseline.log",
+      "reason": "Playwright webServer build failed before tests ran"
+    },
+    {
+      "command": "private Playwright benchmark",
+      "exitCode": 1,
+      "passed": false,
+      "classification": "NOT-RUN",
+      "log": "benchmark.log",
+      "reason": "Playwright webServer build failed before tests ran"
+    }
+  ],
+  "tests": [
+    {
+      "name": "baseline-B1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B3",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B4",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B5",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B6",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B7",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "baseline-B8",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-1",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-2",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-3",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "benchmark-4",
+      "status": "NOT-RUN",
+      "classification": "NOT-RUN"
+    },
+    {
+      "name": "C1",
+      "status": "PASS",
+      "classification": "PASS"
+    },
+    {
+      "name": "U1",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "U2",
+      "status": "PASS",
+      "classification": "PASS"
+    },
+    {
+      "name": "S1",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "S2",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "E1",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "E2",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "E3",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    },
+    {
+      "name": "E4",
+      "status": "CONTRACT-FAIL",
+      "classification": "CONTRACT-FAIL"
+    }
+  ],
+  "failureClassification": "CODE-FAIL",
+  "tools": {
+    "node": "22.19.0",
+    "pnpm": "10.14.0",
+    "playwright": "1.61.1",
+    "chrome": "158.0.8127.108"
+  },
+  "evaluatorZipSha256": "b56ff31556af27978b110ae69f2731dffef6617f1e85933ea31aac64cee00d6b"
+}
