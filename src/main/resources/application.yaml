@@ -1,6 +1,11 @@
 spring:
   application:
     name: ecommerce
+
+# 조회 소스 전환: rdb(기본) | nosql
+app:
+  query:
+    source: rdb
   messages:
     encoding: UTF-8
   datasource:

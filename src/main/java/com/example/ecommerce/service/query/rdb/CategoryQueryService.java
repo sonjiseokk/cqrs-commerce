@@ -14,6 +14,7 @@ import com.example.ecommerce.service.query.CategoryQuery;
 import com.example.ecommerce.service.query.CategoryQueryHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,7 @@ import java.util.Map;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@ConditionalOnProperty(name = "app.query.source", havingValue = "rdb", matchIfMissing = true)
 public class CategoryQueryService implements CategoryQueryHandler {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;

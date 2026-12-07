@@ -60,6 +60,36 @@ public class ProductController {
     }
 
     /**
+     * 인기 상품 조회
+     * GET /api/v1/products/popular
+     * <p>
+     * 인기 상품 목록을 조회합니다. (리뷰 수 기준 상위 5개)
+     */
+    @GetMapping("/popular")
+    public ResponseEntity<ApiResponse<?>> getPopularProducts() {
+        var response = queryHandler.getPopularProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "인기 상품을 성공적으로 조회했습니다."));
+    }
+
+    /**
+     * 최신 상품 조회
+     * GET /api/v1/products/new
+     * <p>
+     * 최신 상품 목록을 조회합니다. (등록일 기준 상위 5개)
+     */
+    @GetMapping("/new")
+    public ResponseEntity<ApiResponse<?>> getNewProducts() {
+        var response = queryHandler.getNewProducts();
+
+        return ResponseEntity.ok(ApiResponse.success(
+                response,
+                "최신 상품을 성공적으로 조회했습니다."));
+    }
+
+    /**
      * 상품 상세 조회
      * GET /api/products/{id}
      * <p>

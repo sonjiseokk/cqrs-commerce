@@ -17,6 +17,7 @@ import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepos
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -30,7 +31,10 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@ConditionalOnProperty(name = "app.query.source", havingValue = "nosql")
 public class ProductNoSqlQueryService implements ProductQueryHandler {
+    private static final int NEW_POPULAR_LIMIT = 5;
+
     private final ProductDocumentOperations productDocumentOperations;
     private final SellerDocumentRepository sellerDocumentRepository;
     private final ProductNoSqlMapper productNoSqlMapper;
@@ -91,11 +95,17 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // RDB 구현과 동일한 시맨틱: 최신 상품 5개
+        return productSearchOperations.findNewProducts(NEW_POPULAR_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // RDB 구현과 동일한 시맨틱: 인기(리뷰 수 기준) 상품 5개
+        return productSearchOperations.findPopularProducts(NEW_POPULAR_LIMIT).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }

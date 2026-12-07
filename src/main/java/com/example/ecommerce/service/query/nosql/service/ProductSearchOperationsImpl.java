@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -89,6 +90,34 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        // RDB 시맨틱 준용: createdAt desc, id desc 정렬 후 limit
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "createdAt")
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(limit);
+
+        log.debug("MongoDB new products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // RDB 시맨틱(리뷰 수 내림차순) 준용: rating.count desc, 동률 시 rating.average desc, id desc
+        // 리뷰가 없는 상품(count null)은 최하위로 정렬됨
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "rating.count")
+                        .and(Sort.by(Sort.Direction.DESC, "rating.average"))
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(limit);
+
+        log.debug("MongoDB popular products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
     }
 }
 
