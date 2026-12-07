@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -34,27 +35,31 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         }
 
         if (command.getMinPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").gte(command.getMinPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").gte(command.getMinPrice()));
         }
 
         if (command.getMaxPrice() != null) {
-            criteriaList.add(Criteria.where("basePrice").lte(command.getMaxPrice()));
+            criteriaList.add(Criteria.where("price.basePrice").lte(command.getMaxPrice()));
         }
 
         if (command.getCategory() != null && !command.getCategory().isEmpty()) {
-            criteriaList.add(Criteria.where("categoryIds").in(command.getCategory()));
+            criteriaList.add(Criteria.where("categories.id").in(command.getCategory()));
         }
 
         if (command.getSeller() != null) {
-            criteriaList.add(Criteria.where("sellerId").is(command.getSeller()));
+            criteriaList.add(Criteria.where("seller.id").is(command.getSeller()));
         }
 
         if (command.getBrand() != null) {
-            criteriaList.add(Criteria.where("brandId").is(command.getBrand()));
+            criteriaList.add(Criteria.where("brand.id").is(command.getBrand()));
         }
 
         if (command.getInStock() != null) {
-            criteriaList.add(Criteria.where("inStock").is(command.getInStock()));
+            if (command.getInStock()) {
+                criteriaList.add(Criteria.where("status").is("ACTIVE"));
+            } else {
+                criteriaList.add(Criteria.where("status").ne("ACTIVE"));
+            }
         }
 
         if (command.getSearch() != null && !command.getSearch().isEmpty()) {
@@ -89,6 +94,31 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
 
         return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "createdAt")
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(limit);
+
+        log.debug("MongoDB new products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Direction.DESC, "rating.count")
+                        .and(Sort.by(Sort.Direction.DESC, "rating.average"))
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(limit);
+
+        log.debug("MongoDB popular products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
     }
 }
 
