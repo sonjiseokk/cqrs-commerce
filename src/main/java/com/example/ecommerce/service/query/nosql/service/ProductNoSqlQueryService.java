@@ -19,7 +19,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +41,9 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
+
+    private static final int TOP_N_LIMIT = 5;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +99,62 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "createdAt")
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(TOP_N_LIMIT);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "rating.count")
+                        .and(Sort.by(Sort.Direction.DESC, "createdAt")))
+                .limit(TOP_N_LIMIT);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+    }
+
+    /**
+     * 카테고리별 상품 조회 (NoSQL)
+     * categories.id 경로로 매치되며, createdAt 내림차순 정렬 + 페이징을 지원한다.
+     */
+    public ProductResponse.GetProductList getCategoryProducts(Long categoryId,
+                                                              PaginationDto.PaginationRequest request) {
+        Pageable pageable = PageRequest.of(
+                Math.max(request.getPage() - 1, 0),
+                request.getSize(),
+                Sort.by(Sort.Direction.DESC, "createdAt"));
+
+        Query query = new Query(Criteria.where("categories.id").is(categoryId))
+                .with(pageable);
+
+        long totalItems = mongoTemplate.count(Query.of(query).limit(-1).skip(-1), ProductDocument.class);
+        List<ProductDocument> documents = mongoTemplate.find(query, ProductDocument.class);
+
+        List<ProductDto.ProductSummary> productSummaries = documents.stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
+
+        int perPage = request.getSize();
+        int totalPages = perPage > 0 ? (int) Math.ceil((double) totalItems / perPage) : 0;
+
+        PaginationDto.PaginationInfo paginationInfo = PaginationDto.PaginationInfo.builder()
+                .totalItems((int) totalItems)
+                .totalPages(totalPages)
+                .currentPage(request.getPage())
+                .perPage(perPage)
+                .build();
+
+        return ProductResponse.GetProductList.builder()
+                .items(productSummaries)
+                .pagination(paginationInfo)
+                .build();
     }
 }
