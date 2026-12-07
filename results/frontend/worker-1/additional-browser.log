@@ -1,0 +1,1 @@
+worker-1 [('C1', 'PASS'), ('U1', 'CONTRACT-FAIL'), ('U2', 'CONTRACT-FAIL'), ('S1', 'PASS'), ('S2', 'PASS')]
