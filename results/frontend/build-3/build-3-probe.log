@@ -1,0 +1,6 @@
+COMMAND: C:\Workspace\Model-Test-ITCEN\20261208-qwen4xhigh160-frontend\evaluator\tools\node-v22.19.0-win-x64\node.EXE C:\Workspace\Model-Test-ITCEN\20261208-qwen4xhigh160-frontend\evaluator\runtime\browser-probe.cjs build-3 http://127.0.0.1:4390 C:\Workspace\Model-Test-ITCEN\20261208-qwen4xhigh160-frontend\evaluator\qa\browser\build-3.json
+C1 PASS
+U1 CONTRACT-FAIL
+U2 PASS
+S1 PASS
+S2 PASS
