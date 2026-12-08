@@ -1,0 +1,41 @@
+{
+  "round": "20261208-qwen4xhigh160",
+  "test": "backend",
+  "candidate": "worker-3",
+  "commit": "776e808bac533e8fde3d15603e703ebebb0b3968",
+  "baseCommit": "e9f09d51aa26ea006b1077a58730c954b03daa23",
+  "ancestryVerified": true,
+  "environment": {
+    "os": "Windows host / Linux Docker",
+    "containerImage": "eclipse-temurin:17-jdk",
+    "containerDigest": "sha256:0a05b81b23c4695bbf6bfcd057feb642db27709891e77b97eedfd564800b4ffe",
+    "java": "Temurin 17 (container)",
+    "gradle": "wrapper 8.14",
+    "network": "online",
+    "limits": "4 CPUs, 8 GiB",
+    "gradleUserHome": "shared Docker volume reeval-20261205-gradle-online-final"
+  },
+  "commands": {
+    "compileJava": {
+      "exitCode": 0,
+      "passed": true,
+      "classification": "PASS",
+      "log": "compileJava.log"
+    },
+    "compileTestJava": {
+      "exitCode": 0,
+      "passed": true,
+      "classification": "PASS",
+      "log": "compileTestJava.log"
+    },
+    "test": {
+      "exitCode": null,
+      "passed": false,
+      "classification": "NOT-RUN",
+      "log": "test.log",
+      "reason": "채점에 안 씀",
+      "rootCause": null
+    }
+  },
+  "notes": "ENV-FAIL retries: 0. Unmodified one-hour cutoff snapshot."
+}
