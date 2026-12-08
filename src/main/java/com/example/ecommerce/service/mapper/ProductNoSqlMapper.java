@@ -9,8 +9,8 @@ import org.mapstruct.Mapping;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -179,12 +179,16 @@ public class ProductNoSqlMapper {
 
         // 대표 이미지 설정
         if (document.getImages() != null && !document.getImages().isEmpty()) {
-            Optional<ProductDocument.Image> primaryImage = document.getImages().stream()
+            List<ProductDocument.Image> images = document.getImages();
+            ProductDocument.Image chosen = images.stream()
                     .filter(ProductDocument.Image::isPrimary)
-                    .findFirst();
-
-            if (primaryImage.isPresent()) {
-                builder.primaryImage(toImageSummaryDto(primaryImage.get()));
+                    .findFirst()
+                    .orElseGet(() -> images.stream()
+                            .min(Comparator.comparing(ProductDocument.Image::getDisplayOrder,
+                                    Comparator.nullsLast(Comparator.naturalOrder())))
+                            .orElse(null));
+            if (chosen != null) {
+                builder.primaryImage(toImageSummaryDto(chosen));
             }
         }
 

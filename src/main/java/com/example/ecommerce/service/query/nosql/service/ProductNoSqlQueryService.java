@@ -20,6 +20,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +40,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +96,27 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // 최신 상품 조회: createdAt DESC, id DESC (tie-break), limit 5 — status 필터 없음
+        Query query = Query.query(new Criteria())
+                .with(Sort.by(Sort.Direction.DESC, "createdAt")
+                        .and(Sort.by(Sort.Direction.DESC, "id")))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // 인기 상품 조회: 리뷰 수(rating.count) DESC, id ASC (결정적 tie-break), limit 5
+        Query query = Query.query(new Criteria())
+                .with(Sort.by(Sort.Direction.DESC, "rating.count")
+                        .and(Sort.by(Sort.Direction.ASC, "id")))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
