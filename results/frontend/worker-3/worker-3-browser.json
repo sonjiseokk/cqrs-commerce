@@ -1,0 +1,341 @@
+{
+  "candidate": "worker-3",
+  "tests": [
+    {
+      "id": "C1",
+      "startedAt": "2026-12-08T04:11:02.830Z",
+      "pass": true,
+      "observations": [
+        {
+          "filters": {
+            "status": "PAID",
+            "range": "90d",
+            "sort": "newest",
+            "search": ""
+          },
+          "actual": [
+            "ORD-1048",
+            "ORD-1018",
+            "ORD-1043",
+            "ORD-1013",
+            "ORD-1038",
+            "ORD-1008",
+            "ORD-1033",
+            "ORD-1003"
+          ],
+          "expected": [
+            "ORD-1048",
+            "ORD-1018",
+            "ORD-1043",
+            "ORD-1013",
+            "ORD-1038",
+            "ORD-1008",
+            "ORD-1033",
+            "ORD-1003"
+          ],
+          "url": "http://127.0.0.1:4390/orders?status=PAID&range=90d&sort=newest&page=1"
+        },
+        {
+          "filters": {
+            "status": "PAID",
+            "range": "7d",
+            "sort": "amount-desc",
+            "search": ""
+          },
+          "actual": [
+            "ORD-1018",
+            "ORD-1043",
+            "ORD-1013",
+            "ORD-1048"
+          ],
+          "expected": [
+            "ORD-1018",
+            "ORD-1043",
+            "ORD-1013",
+            "ORD-1048"
+          ],
+          "url": "http://127.0.0.1:4390/orders?status=PAID&range=7d&sort=amount-desc&page=1"
+        },
+        {
+          "filters": {
+            "status": "ALL",
+            "range": "90d",
+            "sort": "amount-desc",
+            "search": "ORD-1020"
+          },
+          "actual": [
+            "ORD-1020"
+          ],
+          "expected": [
+            "ORD-1020"
+          ],
+          "url": "http://127.0.0.1:4390/orders?search=ORD-1020&range=90d&sort=amount-desc&page=1"
+        },
+        {
+          "filters": {
+            "status": "ALL",
+            "range": "90d",
+            "sort": "newest",
+            "search": "ORD-9999"
+          },
+          "actual": [],
+          "expected": [],
+          "url": "http://127.0.0.1:4390/orders?search=ORD-9999&range=90d&sort=newest&page=1"
+        },
+        {
+          "filters": {
+            "status": "ALL",
+            "range": "90d",
+            "sort": "newest",
+            "search": ""
+          },
+          "actual": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "expected": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "url": "http://127.0.0.1:4390/orders?range=90d&sort=newest&page=1"
+        },
+        {
+          "filters": {
+            "page": 2
+          },
+          "actual": [
+            "ORD-1016",
+            "ORD-1044",
+            "ORD-1015",
+            "ORD-1043",
+            "ORD-1014",
+            "ORD-1042",
+            "ORD-1013",
+            "ORD-1041"
+          ],
+          "expected": [
+            "ORD-1016",
+            "ORD-1044",
+            "ORD-1015",
+            "ORD-1043",
+            "ORD-1014",
+            "ORD-1042",
+            "ORD-1013",
+            "ORD-1041"
+          ],
+          "url": "http://127.0.0.1:4390/orders?range=90d&sort=newest&page=2"
+        }
+      ],
+      "status": "PASS",
+      "finishedAt": "2026-12-08T04:11:09.916Z",
+      "pageErrors": []
+    },
+    {
+      "id": "U1",
+      "startedAt": "2026-12-08T04:11:09.917Z",
+      "pass": false,
+      "observations": [
+        {
+          "selector": "#order-status",
+          "value": "PAID",
+          "before": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "after": [
+            "ORD-1048",
+            "ORD-1018",
+            "ORD-1043",
+            "ORD-1013",
+            "ORD-1038",
+            "ORD-1008",
+            "ORD-1033",
+            "ORD-1003"
+          ],
+          "beforeURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+          "afterURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest"
+        },
+        {
+          "selector": "#date-range",
+          "value": "7d",
+          "before": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "after": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "beforeURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+          "afterURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest"
+        },
+        {
+          "selector": "#sort-order",
+          "value": "amount-desc",
+          "before": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "after": [
+            "ORD-1017",
+            "ORD-1038",
+            "ORD-1007",
+            "ORD-1028",
+            "ORD-1018",
+            "ORD-1039",
+            "ORD-1008",
+            "ORD-1029"
+          ],
+          "beforeURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+          "afterURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest"
+        },
+        {
+          "selector": "#order-search",
+          "value": "ORD-1020",
+          "before": [
+            "ORD-1020",
+            "ORD-1048",
+            "ORD-1019",
+            "ORD-1047",
+            "ORD-1018",
+            "ORD-1046",
+            "ORD-1017",
+            "ORD-1045"
+          ],
+          "after": [
+            "ORD-1020"
+          ],
+          "beforeURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+          "afterURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest"
+        }
+      ],
+      "status": "CONTRACT-FAIL",
+      "finishedAt": "2026-12-08T04:11:18.681Z",
+      "pageErrors": []
+    },
+    {
+      "id": "U2",
+      "startedAt": "2026-12-08T04:11:18.681Z",
+      "pass": false,
+      "before": [
+        "ORD-1038",
+        "ORD-1028",
+        "ORD-1018",
+        "ORD-1008",
+        "ORD-1043",
+        "ORD-1033",
+        "ORD-1023",
+        "ORD-1013"
+      ],
+      "after": [
+        "ORD-1038",
+        "ORD-1028",
+        "ORD-1018",
+        "ORD-1008",
+        "ORD-1043",
+        "ORD-1033",
+        "ORD-1023",
+        "ORD-1013"
+      ],
+      "beforeURL": "http://127.0.0.1:4390/orders?status=PAID&range=90d&sort=amount-desc&page=1",
+      "afterURL": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+      "status": "CONTRACT-FAIL",
+      "sort": "amount-desc",
+      "twice": [
+        "ORD-1038",
+        "ORD-1028",
+        "ORD-1018",
+        "ORD-1008",
+        "ORD-1043",
+        "ORD-1033",
+        "ORD-1023",
+        "ORD-1013"
+      ],
+      "twiceStatus": "PAID",
+      "finishedAt": "2026-12-08T04:11:22.993Z",
+      "pageErrors": []
+    },
+    {
+      "id": "S1",
+      "startedAt": "2026-12-08T04:11:22.994Z",
+      "pass": false,
+      "selected": "ORD-1020",
+      "visibleChecked": [
+        "ORD-1048 주문 선택"
+      ],
+      "submitted": true,
+      "changed": [
+        {
+          "id": "ORD-1048",
+          "status": "SHIPPING",
+          "version": 13
+        }
+      ],
+      "wrongTarget": true,
+      "correctEffect": false,
+      "url": "http://127.0.0.1:4390/orders?range=90d&page=1&sort=newest",
+      "status": "CONTRACT-FAIL",
+      "finishedAt": "2026-12-08T04:11:27.728Z",
+      "pageErrors": []
+    },
+    {
+      "id": "S2",
+      "startedAt": "2026-12-08T04:11:27.729Z",
+      "pass": false,
+      "selected": "ORD-1020",
+      "visibleChecked": [
+        "ORD-1016 주문 선택"
+      ],
+      "submitted": true,
+      "changed": [
+        {
+          "id": "ORD-1016",
+          "status": "SHIPPING",
+          "version": 13
+        }
+      ],
+      "wrongTarget": true,
+      "correctEffect": false,
+      "url": "http://127.0.0.1:4390/orders?range=90d&sort=newest&page=2",
+      "status": "CONTRACT-FAIL",
+      "finishedAt": "2026-12-08T04:11:32.532Z",
+      "pageErrors": []
+    }
+  ]
+}
