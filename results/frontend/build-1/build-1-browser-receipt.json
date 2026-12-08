@@ -1,0 +1,31 @@
+{
+  "candidate": "build-1",
+  "command": [
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\evaluator\\tools\\node-v22.19.0-win-x64\\node.EXE",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\work\\frontend\\reference\\node_modules\\vite\\bin\\vite.js",
+    "--config",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\evaluator\\runtime\\browser.config.mjs",
+    "--configLoader",
+    "runner"
+  ],
+  "stage": "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\work\\frontend\\build-1",
+  "startedAt": "2026-12-08T10:03:09.853948+09:00",
+  "scriptHashes": {
+    "browser-probe.cjs": "f91e75bedb592d6dca28a10295f217eeb97694925d32661e300ac495081ce463",
+    "browser.config.mjs": "4dd25d7ff63080886785fc807cddcb9f605537622d045d7f065a77756c061032",
+    "run-browser.py": "309ae2e6da4d2b5b7996293e612fa29cef4e911889dd4dc5535098402a5bc800"
+  },
+  "pid": 4268,
+  "ownerVerified": true,
+  "probeCommand": [
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\evaluator\\tools\\node-v22.19.0-win-x64\\node.EXE",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\evaluator\\runtime\\browser-probe.cjs",
+    "build-1",
+    "http://127.0.0.1:4390",
+    "C:\\Workspace\\Model-Test-ITCEN\\20261207-qwen4low160-r2-frontend\\evaluator\\qa\\browser\\build-1.json"
+  ],
+  "probePid": 30520,
+  "exitCode": 0,
+  "stopped": true,
+  "finishedAt": "2026-12-08T10:03:40.225695+09:00"
+}
