@@ -17,12 +17,16 @@ import com.example.ecommerce.service.query.nosql.repository.ProductDocumentRepos
 import com.example.ecommerce.service.query.nosql.repository.SellerDocumentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +40,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,11 +96,58 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // 최신 상품 순: createdAt 내림차순, 타이브레이크 _id 내림차순 (RDB 패리티: 상태 필터 없음)
+        Query query = Query.query(Criteria.empty())
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "_id"))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(this::toProductSummaryWithDefaults)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // 리뷰 수 상위 상품: rating.count > 0 (리뷰 없는 상품 제외), count 내림차순, 타이브레이크 _id 오름차순
+        Query query = Query.query(Criteria.where("rating.count").gt(0))
+                .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.asc("_id")))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class).stream()
+                .map(this::toProductSummaryWithDefaults)
+                .toList();
+    }
+
+    /**
+     * ProductDocument를 ProductSummary로 매핑한 뒤 기본값 보정을 수행한다.
+     * - rating 정보가 없으면 rating 0.0, reviewCount 0으로 보정
+     * - primary 이미지가 없으면 displayOrder 기준 첫 이미지로 폴백
+     */
+    private ProductDto.ProductSummary toProductSummaryWithDefaults(ProductDocument document) {
+        ProductDto.ProductSummary summary = productNoSqlMapper.toProductSummaryDto(document);
+        if (summary == null) {
+            return null;
+        }
+
+        if (summary.getRating() == null) {
+            summary.setRating(0.0);
+            summary.setReviewCount(0);
+        }
+
+        if (summary.getPrimaryImage() == null && document.getImages() != null && !document.getImages().isEmpty()) {
+            Comparator<ProductDocument.Image> byDisplayOrder = Comparator.comparing(
+                    ProductDocument.Image::getDisplayOrder,
+                    Comparator.nullsLast(Comparator.naturalOrder()));
+
+            document.getImages().stream()
+                    .min(byDisplayOrder)
+                    .ifPresent(image -> summary.setPrimaryImage(
+                            ProductDto.ImageSummary.builder()
+                                    .url(image.getUrl())
+                                    .altText(image.getAltText())
+                                    .build()));
+        }
+
+        return summary;
     }
 }
