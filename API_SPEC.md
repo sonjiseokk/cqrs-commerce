@@ -292,6 +292,9 @@ Authorization: Bearer {token}
 
 특정 상품의 상세 정보를 조회합니다.
 
+> **참고**
+> - `related_products`는 해당 상품의 첫 번째 카테고리와 동일한 카테고리의 상품 중 최대 5개를 무작위로 구성한다.
+
 **응답 모델 (성공 - 200 OK)**
 ```json
 {
@@ -803,6 +806,10 @@ Authorization: Bearer {token}
 | sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc} |
 | includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 |
 
+> **참고**
+> - 응답의 `pagination.current_page`는 1-base다 (`page=1` 요청 시 `current_page: 1`).
+> - `includeSubcategories=false`인 경우 요청한 카테고리 자체에 속한 상품만 조회한다 (하위 카테고리 제외).
+
 **응답 모델 (성공 - 200 OK)**
 ```json
 {
@@ -868,6 +875,10 @@ Authorization: Bearer {token}
 **GET /api/main**
 
 메인 페이지용 상품 및 카테고리 목록을 조회합니다.
+
+> **참고**
+> - `new_products`(생성일 내림차순)와 `popular_products`(리뷰 수, `rating.count` 내림차순)는 MongoDB(NoSQL)에서 조회하며 각각 최대 5개다.
+> - `featured_categories`는 PostgreSQL(RDB)에서 조회한다.
 
 **응답 모델 (성공 - 200 OK)**
 ```json
