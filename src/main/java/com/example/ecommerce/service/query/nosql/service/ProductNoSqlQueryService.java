@@ -20,6 +20,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +39,7 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
     private final ProductNoSqlMapper productNoSqlMapper;
     private final BrandDocumentRepository brandDocumentRepository;
     private final ProductSearchOperations productSearchOperations;
+    private final MongoTemplate mongoTemplate;
 
     @Override
     public ProductResponse.GetProductList getProducts(ProductQuery.ListProducts query) {
@@ -91,7 +95,15 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // RDB 원본(ProductQueryRepository.getNewProducts)과 동일한 시맨틱 미러링:
+        // 상태 필터 없이 createdAt 내림차순 + id 내림차순 타이브레이커로 상위 5건 조회
+        Query query = new Query()
+                .with(Sort.by(Sort.Direction.DESC, "createdAt", "id"))
+                .limit(5);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products").stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
