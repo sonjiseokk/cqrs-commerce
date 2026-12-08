@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -87,6 +88,53 @@ public class ProductSearchOperationsImpl implements ProductSearchOperations {
         long totalItems = mongoTemplate.count(query.skip(0).limit(0), ProductDocument.class, "products");
 
         List<ProductDocument> content = mongoTemplate.find(query, ProductDocument.class, "products");
+
+        return new PageImpl<>(content, pageable, totalItems);
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        // 최신 상품: 활성 상품 중 createdAt 내림차순 (동률 시 id 내림차순)
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                .limit(limit);
+
+        log.debug("MongoDB new products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        // 인기 상품: 활성 상품 중 리뷰 수(rating.count) 내림차순
+        // rating이 누락된 문서는 정렬 시 후순위로 배치됨 (수용)
+        Query query = new Query(Criteria.where("status").is("ACTIVE"))
+                .with(Sort.by(
+                        Sort.Order.desc("rating.count"),
+                        Sort.Order.desc("rating.average"),
+                        Sort.Order.desc("id")
+                ))
+                .limit(limit);
+
+        log.debug("MongoDB popular products query: {}", query);
+
+        return mongoTemplate.find(query, ProductDocument.class, "products");
+    }
+
+    @Override
+    public Page<ProductDocument> findProductsByCategoryIds(List<Long> categoryIds, Pageable pageable) {
+        // 카테고리 문서의 중첩 경로는 categories._id (Spring Data가 중첩 id를 _id로 매핑)
+        Criteria criteria = Criteria.where("categories._id").in(categoryIds)
+                .and("status").is("ACTIVE");
+
+        // count용과 find용 Query를 별개로 생성 (skip/limit 유출 방지)
+        Query countQuery = new Query(criteria);
+        long totalItems = mongoTemplate.count(countQuery, ProductDocument.class, "products");
+
+        Query findQuery = new Query(criteria).with(pageable);
+        List<ProductDocument> content = mongoTemplate.find(findQuery, ProductDocument.class, "products");
+
+        log.debug("MongoDB category products query: {}, total: {}", findQuery, totalItems);
 
         return new PageImpl<>(content, pageable, totalItems);
     }
