@@ -40,6 +40,24 @@ public class MongoDBInitService {
             mongoTemplate.createCollection(ProductDocument.class);
             log.info("Created products collection");
         }
+
+        // 인기 상품 조회 인덱스 (status != DELETED 필터 + rating.count 정렬/필터용)
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index().on("status", Sort.Direction.ASC)
+                        .on("rating.count", Sort.Direction.DESC)
+                        .named("product_status_rating_count_idx"));
+
+        // 최신 상품 조회 인덱스 (status != DELETED 필터 + createdAt 정렬용)
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index().on("status", Sort.Direction.ASC)
+                        .on("createdAt", Sort.Direction.DESC)
+                        .named("product_status_created_at_idx"));
+
+        // 카테고리별 상품 조회 인덱스 (status != DELETED 필터 + categories.id $in 필터용)
+        mongoTemplate.indexOps(ProductDocument.class)
+                .ensureIndex(new Index().on("status", Sort.Direction.ASC)
+                        .on("categories.id", Sort.Direction.ASC)
+                        .named("product_status_categories_idx"));
     }
 
     private void initSellerCollection() {
