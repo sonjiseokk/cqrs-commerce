@@ -4,7 +4,10 @@ import com.example.ecommerce.service.query.nosql.entity.ProductDocument;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -40,6 +43,39 @@ public class ProductDocumentOperationsImpl implements ProductDocumentOperations 
             log.error("product document 찾기 실패: {}", e.getMessage(), e);
 
             return null;
+        }
+    }
+
+    @Override
+    public List<ProductDocument> findNewProducts(int limit) {
+        try {
+            // 생성일 내림차순, tie-break id 내림차순 — RDB getNewProducts 정렬과 parity
+            Query query = new Query()
+                    .with(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))
+                    .limit(limit);
+
+            return mongoTemplate.find(query, ProductDocument.class, "products");
+        } catch (Exception e) {
+            log.error("최신 상품 조회 실패: {}", e.getMessage(), e);
+
+            return List.of();
+        }
+    }
+
+    @Override
+    public List<ProductDocument> findPopularProducts(int limit) {
+        try {
+            // RDB getPopularProducts는 리뷰가 존재하는 상품만 group-by 하므로
+            // rating.count >= 1 필터로 parity 유지
+            Query query = new Query(Criteria.where("rating.count").gte(1))
+                    .with(Sort.by(Sort.Order.desc("rating.count"), Sort.Order.desc("id")))
+                    .limit(limit);
+
+            return mongoTemplate.find(query, ProductDocument.class, "products");
+        } catch (Exception e) {
+            log.error("인기 상품 조회 실패: {}", e.getMessage(), e);
+
+            return List.of();
         }
     }
 
