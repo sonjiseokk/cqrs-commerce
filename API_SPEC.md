@@ -7,6 +7,8 @@
 1. [공통 응답 포맷](#공통-응답-포맷)
 2. [에러 응답 모델](#에러-응답-모델)
 3. [상품 관리 API](#상품-관리-api)
+   - [신규 상품 목록 조회](#신규-상품-목록-조회)
+   - [인기 상품 목록 조회](#인기-상품-목록-조회)
 4. [카테고리 API](#카테고리-api)
 5. [메인 페이지 API](#메인-페이지-api)
 6. [리뷰 API](#리뷰-api)
@@ -283,6 +285,72 @@ Authorization: Bearer {token}
    }
  },
  "message": "상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 신규 상품 목록 조회
+
+**GET /api/products/new**
+
+최신 상품 목록을 조회합니다. 생성일시(createdAt) 내림차순으로 최대 5건을 반환하며, 소프트 삭제된(DELETED) 상품은 제외됩니다. 요청 파라미터는 없습니다.
+
+**응답 모델 (성공 - 200 OK)**
+
+`data`는 페이징 래퍼 없는 상품 요약 배열입니다.
+
+```json
+{
+ "success": true,
+ "data": [
+   {
+     "id": 123,
+     "name": "슈퍼 편안한 소파",
+     "slug": "super-comfortable-sofa",
+     "short_description": "최고급 소재로 만든 편안한 소파",
+     "base_price": 599000,
+     "sale_price": 499000,
+     "currency": "KRW",
+     "primary_image": {
+       "url": "https://example.com/images/sofa1.jpg",
+       "alt_text": "브라운 소파 정면"
+     },
+     "brand": {
+       "id": 2,
+       "name": "편안가구"
+     },
+     "seller": {
+       "id": 1,
+       "name": "홈퍼니처"
+     },
+     "rating": 4.7,
+     "review_count": 128,
+     "in_stock": true,
+     "status": "ACTIVE",
+     "created_at": "2025-04-10T09:30:00Z"
+   }
+   // ... 추가 상품 항목 (최대 5건)
+ ],
+ "message": "신규 상품 목록을 성공적으로 조회했습니다."
+}
+```
+
+### 인기 상품 목록 조회
+
+**GET /api/products/popular**
+
+리뷰 수 기준 인기 상품 목록을 조회합니다. 리뷰 수(rating.count) 내림차순으로 최대 5건을 반환하며, 리뷰가 없는 상품은 제외됩니다. 소프트 삭제된(DELETED) 상품도 제외됩니다. 요청 파라미터는 없습니다.
+
+**응답 모델 (성공 - 200 OK)**
+
+`data`는 페이징 래퍼 없는 상품 요약 배열이며, 항목 형식은 [신규 상품 목록 조회](#신규-상품-목록-조회)와 동일합니다.
+
+```json
+{
+ "success": true,
+ "data": [
+   // ... 상품 요약 항목 (최대 5건, 리뷰 수 내림차순)
+ ],
+ "message": "인기 상품 목록을 성공적으로 조회했습니다."
 }
 ```
 
@@ -801,7 +869,7 @@ Authorization: Bearer {token}
 | page | int | 아니오 (기본값: 1) | 페이지 번호 |
 | perPage | int | 아니오 (기본값: 10) | 페이지당 아이템 수 |
 | sort | string | 아니오 (기본값: created_at:desc) | 정렬 기준. 형식: {필드}:{asc\|desc} |
-| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부 |
+| includeSubcategories | boolean | 아니오 (기본값: true) | 하위 카테고리 포함 여부. true면 자기 자신 + 직계 하위 카테고리의 상품을 조회하며, false면 자기 카테고리의 상품만 조회 |
 
 **응답 모델 (성공 - 200 OK)**
 ```json

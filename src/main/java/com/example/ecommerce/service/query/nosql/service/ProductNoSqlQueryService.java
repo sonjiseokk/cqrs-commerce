@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Primary
 @Slf4j
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -91,11 +92,17 @@ public class ProductNoSqlQueryService implements ProductQueryHandler {
 
     @Override
     public List<ProductDto.ProductSummary> getNewProducts() {
-        return List.of();
+        // MongoDB 조회: createdAt 내림차순 최신 상품 최대 5건 (RDB getNewProducts parity)
+        return productDocumentOperations.findNewProducts().stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 
     @Override
     public List<ProductDto.ProductSummary> getPopularProducts() {
-        return List.of();
+        // MongoDB 조회: 리뷰 수(rating.count) 상위 5건, 리뷰 없는 상품 제외 (RDB getPopularProducts parity)
+        return productDocumentOperations.findPopularProducts().stream()
+                .map(productNoSqlMapper::toProductSummaryDto)
+                .toList();
     }
 }
